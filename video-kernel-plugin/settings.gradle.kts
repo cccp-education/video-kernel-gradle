@@ -46,6 +46,15 @@ dependencyResolutionManagement {
         mavenLocal()
         mavenCentral()
     }
+    versionCatalogs {
+        create("ws") {
+            if (publicationChannel == "central") {
+                from("education.cccp:workspace-catalog:0.0.137")
+            } else {
+                from("com.github.cccp-education.workspace-bom:workspace-catalog:0.0.136")
+            }
+        }
+    }
 }
 
 rootProject.name = "video-kernel"

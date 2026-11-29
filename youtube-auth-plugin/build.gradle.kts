@@ -15,6 +15,11 @@ group = "education.cccp"
 // CNV-16 — JitPack derives the published version from the git tag.
 version = providers.gradleProperty("version").getOrElse("0.9.2")
 
+// GBL-014 — the Central BOM is a real platform; the JitPack BOM POM loses
+// `dependencyManagement` (not a valid platform) so the platform coordinate is
+// channel-projected (same pattern as bakery-gradle, S-272).
+val centralChannel = providers.gradleProperty("channel").getOrElse("jitpack") == "central"
+
 repositories {
     mavenCentral()
     gradlePluginPortal()
@@ -22,7 +27,12 @@ repositories {
 
 dependencies {
     // Cross-borough versions (kotlin/cucumber/junit) ride the workspace BOM.
-    implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+    // GBL-014 — channel-projected platform (Central = real platform, JitPack = POM-only).
+    if (centralChannel) {
+        implementation(platform("education.cccp:workspace-bom:0.0.136"))
+    } else {
+        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+    }
     implementation(kotlin("stdlib-jdk8"))
 
     testImplementation(kotlin("test-junit5"))

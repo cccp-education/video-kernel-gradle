@@ -23,7 +23,7 @@ repositories {
 
 dependencies {
     // Neutral ports/model expose the pure N0 i18n contract (SupportedLanguage).
-    api(libs.i18n.contracts)
+    api(ws.i18n.contracts)
     implementation(kotlin("stdlib-jdk8"))
 
     testImplementation(kotlin("test-junit5"))
