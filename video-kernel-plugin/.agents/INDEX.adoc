@@ -80,3 +80,7 @@ porte une copie N2 verbatim du contrat. **Adoption réelle au reset Central**
 (`education.cccp:video-kernel:0.8.0` + BOM MEMPHIS), puis suppression de la copie
 et ré-import `video.kernel.music.*`. Rapport
 `.agents/sessions/202-music-contract-adoption-deferred.adoc`. Aucun code modifié.
+
+== Session 209 (2026-11-30) — canal dual (Central + Portal)
+
+Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut `central`. Rapports : `.agents/sessions/`.

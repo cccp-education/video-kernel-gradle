@@ -117,3 +117,7 @@ les tests s'exécutent en CI (`./gradlew build`).
 |===
 
 Total session : 27 tests. Local = Build ; CI `Test` `43143503043` verte.
+
+== Session 209 (2026-11-30) — canal dual
+
+Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.
