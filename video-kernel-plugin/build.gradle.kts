@@ -2,8 +2,8 @@ plugins {
     `java-library`
     `maven-publish`
     alias(libs.plugins.kotlin.jvm)
-    id("education.cccp.build.publishing") version "0.0.14"
-    id("education.cccp.build.lint") version "0.0.14"
+    id("education.cccp.build.publishing") version "0.0.20"
+    id("education.cccp.build.lint") version "0.0.20"
 }
 
 group = "education.cccp"
