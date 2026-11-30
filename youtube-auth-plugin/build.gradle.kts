@@ -18,7 +18,7 @@ version = providers.gradleProperty("version").getOrElse("0.9.2")
 // GBL-014 — the Central BOM is a real platform; the JitPack BOM POM loses
 // `dependencyManagement` (not a valid platform) so the platform coordinate is
 // channel-projected (same pattern as bakery-gradle, S-272).
-val centralChannel = providers.gradleProperty("channel").getOrElse("jitpack") == "central"
+val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
 
 repositories {
     mavenCentral()
