@@ -34,3 +34,7 @@ _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
 * **Local = Build, Tests = CI**. **Règle PUBLISH** : accord permanent.
 * Secrets : `youtube.yaml` gitignoré, jamais lu ni journalisé.
 * Client OAuth : **Desktop app** recommandé (loopback sans déclaration).
+
+== Session 006 — Adoption convention (clôture)
+
+Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `video-kernel-gradle/youtube-auth-plugin/.agents/sessions/006-conventions-adoption.adoc`.

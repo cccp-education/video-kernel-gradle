@@ -32,3 +32,5 @@ page « waiting ». `0.0.1 → 0.0.2`. Rapport `.agents/sessions/002-loopback-fa
 `YouTubeConsentUrl`, `YouTubeTokenParser`, `CredentialsFileRewriter` + plugin
 `education.cccp.video.auth` et tâche `obtainYouTubeRefreshToken` (loopback OAuth).
 Rapport `.agents/sessions/001-youtube-auth-plugin.adoc`.
+
+[2026-12-01] Session 006 — Adoption convention CNV-19 (clôture) : pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `video-kernel-gradle/youtube-auth-plugin/.agents/sessions/006-conventions-adoption.adoc`.
