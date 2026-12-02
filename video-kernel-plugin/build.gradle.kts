@@ -15,12 +15,6 @@ version = providers.gradleProperty("version").getOrElse("0.9.2")
 // for JVM 24 while the rest of the workspace targets 25.
 kotlin.jvmToolchain(25)
 
-repositories {
-    mavenLocal()
-    mavenCentral()
-    maven("https://jitpack.io")
-}
-
 dependencies {
     // Neutral ports/model expose the pure N0 i18n contract (SupportedLanguage).
     api(ws.i18n.contracts)

@@ -19,11 +19,6 @@ version = providers.gradleProperty("version").getOrElse("0.9.2")
 // channel-projected (same pattern as bakery-gradle, S-272).
 val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
 
-repositories {
-    mavenCentral()
-    gradlePluginPortal()
-}
-
 dependencies {
     // Cross-borough versions (kotlin/cucumber/junit) ride the workspace BOM.
     // GBL-014 — channel-projected platform (Central = real platform, JitPack = POM-only).
