@@ -111,19 +111,14 @@ gradlePlugin {
 
 publishingConventions {
     publicationType = "PLUGIN"
+    pomName = "YouTube Auth Gradle Plugin"
+    pomDescription =
+        "Plugin Gradle N1 fournissant la tache obtainYouTubeRefreshToken " +
+        "(flux OAuth 2.0 loopback) : obtention d'un refresh token YouTube, consomme " +
+        "par les boroughs video (capsule, hyperframes) via le port video.kernel.publish."
 }
 
 publishing {
-    publications.withType<MavenPublication> {
-        pom {
-            name.set("YouTube Auth Gradle Plugin")
-            description.set(
-                "Plugin Gradle N1 fournissant la tache obtainYouTubeRefreshToken " +
-                    "(flux OAuth 2.0 loopback) : obtention d'un refresh token YouTube, consomme " +
-                    "par les boroughs video (capsule, hyperframes) via le port video.kernel.publish.",
-            )
-        }
-    }
     repositories {
         mavenCentral()
     }

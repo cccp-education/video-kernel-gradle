@@ -41,6 +41,10 @@ tasks.withType<Test> {
 
 publishingConventions {
     publicationType = "LIBRARY"
+    pomName = "VideoKernel"
+    pomDescription =
+        "N1 shared library — engine-neutral video model and ports " +
+        "(segments, visual sources, production plan, video engine, segment source)."
 }
 
 java {
@@ -52,13 +56,6 @@ publishing {
     publications {
         create<MavenPublication>("maven") {
             from(components["java"])
-            pom {
-                name.set("VideoKernel")
-                description.set(
-                    "N1 shared library — engine-neutral video model and ports " +
-                        "(segments, visual sources, production plan, video engine, segment source).",
-                )
-            }
         }
     }
     repositories {
