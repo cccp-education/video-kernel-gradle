@@ -77,7 +77,7 @@ class VideoDescriptionComposerTest {
                                 listOf(
                                     VideoLink("Site", "https://cccp.education/"),
                                     VideoLink("Formations", "https://talaria.school/"),
-                                    VideoLink("Auteur", "https://cheroliv.com/"),
+                                    VideoLink("Auteur", "https://cccp.education/"),
                                 ),
                             previousVideo = "https://youtu.be/prev",
                             nextVideo = "https://youtu.be/next",
@@ -90,7 +90,7 @@ class VideoDescriptionComposerTest {
             Links
             Site: https://cccp.education/
             Formations: https://talaria.school/
-            Auteur: https://cheroliv.com/
+            Auteur: https://cccp.education/
             Previous video: https://youtu.be/prev
             Next video: https://youtu.be/next
             """.trimIndent(),
