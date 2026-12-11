@@ -97,7 +97,7 @@ gradlePlugin {
             description = "Plugin Gradle N1 fournissant la tache obtainYouTubeRefreshToken " +
                 "(flux OAuth 2.0 loopback) pour obtenir un refresh token YouTube, reutilisable " +
                 "par les boroughs consommateurs (video-kernel)."
-            tags.set(listOf("youtube", "oauth", "video", "gradle"))
+            tags.set(listOf("youtube", "oauth", "video", "authentication"))
         }
     }
     website = "https://github.com/cccp-education/video-kernel-gradle"
