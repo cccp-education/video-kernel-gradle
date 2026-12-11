@@ -94,9 +94,9 @@ gradlePlugin {
             id = "education.cccp.video.auth"
             implementationClass = "video.auth.YouTubeAuthPlugin"
             displayName = "YouTube Auth Plugin"
-            description = "Plugin Gradle N1 fournissant la tache obtainYouTubeRefreshToken " +
-                "(flux OAuth 2.0 loopback) pour obtenir un refresh token YouTube, reutilisable " +
-                "par les boroughs consommateurs (video-kernel)."
+            description = "Gradle N1 plugin providing the obtainYouTubeRefreshToken task " +
+                "(OAuth 2.0 loopback flow) to obtain a YouTube refresh token reusable " +
+                "by consumer boroughs (video-kernel)."
             tags.set(listOf("youtube", "oauth", "video", "authentication"))
         }
     }
@@ -108,9 +108,9 @@ publishingConventions {
     publicationType = "PLUGIN"
     pomName = "YouTube Auth Gradle Plugin"
     pomDescription =
-        "Plugin Gradle N1 fournissant la tache obtainYouTubeRefreshToken " +
-        "(flux OAuth 2.0 loopback) : obtention d'un refresh token YouTube, consomme " +
-        "par les boroughs video (capsule, hyperframes) via le port video.kernel.publish."
+        "Gradle N1 plugin providing the obtainYouTubeRefreshToken task " +
+        "(OAuth 2.0 loopback flow): obtains a YouTube refresh token consumed " +
+        "by video boroughs (capsule, hyperframes) through the video.kernel.publish port."
 }
 
 publishing {
