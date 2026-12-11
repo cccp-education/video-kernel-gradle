@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — video-kernel (Session 208 TERMINÉE → 209)
-:session: 209
+:session: 210
 :borough: video-kernel
 :date: 2026-12-11
 :session_precedente: 208 — US-3b version de dépôt unifiée 0.9.2 ✅
