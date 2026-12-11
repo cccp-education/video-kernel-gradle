@@ -1,6 +1,6 @@
 [versions]
 i18n-contracts = "0.0.136"
-kotlin = "2.4.10"
+kotlin = "2.5.0"
 junit = "5.10.1"
 
 [plugins]
