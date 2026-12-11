@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — video-kernel (Session 208 TERMINÉE → 209)
 :session: 209
 :borough: video-kernel
-:date: 2026-11-18
+:date: 2026-12-11
 :session_precedente: 208 — US-3b version de dépôt unifiée 0.9.2 ✅
 _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
 
@@ -58,3 +58,8 @@ Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementa
 == Session 210 — Adoption convention (clôture)
 
 Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `video-kernel-gradle/video-kernel-plugin/.agents/sessions/210-conventions-adoption.adoc`.
+
+== Kotlin 2.5.0 alignment (cross-borough)
+
+* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
+* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
