@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — youtube-auth-plugin (Session 005 TERMINÉE → 006)
-:session: 006
+:session: 007
 :borough: video-kernel — module `youtube-auth-plugin`
 :session_precedente: 005 — Preflight `verifyYouTubeCredentials` ✅
 _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
@@ -38,3 +38,8 @@ _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
 == Session 006 — Adoption convention (clôture)
 
 Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `video-kernel-gradle/youtube-auth-plugin/.agents/sessions/006-conventions-adoption.adoc`.
+
+== Session 007 — Plugin Portal (tag interdit corrige)
+
+* Tag `gradle` interdit retire (remplace par `authentication`) ; `publishPlugins` BUILD SUCCESSFUL.
+* `education.cccp.youtube-auth` publie sur le Gradle Plugin Portal (cccp.education). Central inchange.
