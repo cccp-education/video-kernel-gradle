@@ -34,3 +34,7 @@ page « waiting ». `0.0.1 → 0.0.2`. Rapport `.agents/sessions/002-loopback-fa
 Rapport `.agents/sessions/001-youtube-auth-plugin.adoc`.
 
 [2026-12-01] Session 006 — Adoption convention CNV-19 (clôture) : pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `video-kernel-gradle/youtube-auth-plugin/.agents/sessions/006-conventions-adoption.adoc`.
+
+== Session 388 — maintenance transverse (2026-12-12)
+
+Workspace Gradle 9.9.4 (wrapper + conventions 0.0.29), dépendances sûres alignées sur le BOM 0.0.183 (jackson 2.21.2, cucumber 7.34.3, junit-platform 1.14.3, testcontainers 1.21.4, logback 1.5.32, mockito 5.23/6.2.3, assertj 3.27.7, docker-java 3.7.0, jgit 7.8, rdbc-pool 1.0.2, xz 1.12, asciidoctorj-diagram 3.2.1/1.2026.2). Changements build-only.
