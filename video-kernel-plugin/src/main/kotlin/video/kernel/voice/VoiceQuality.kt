@@ -2,7 +2,7 @@ package video.kernel.voice
 
 import java.text.Normalizer
 
-/**
+/*
  * Pure narration-quality primitives (HF-VOICE-PROVIDER consolidation 0.11.0).
  *
  * Extracted from the two engines (capsule + hyperframes) so the WER / SNR logic
@@ -36,8 +36,23 @@ object NumberSpeller {
     private val NUMBER = Regex("\\d+")
     private val UNITS =
         arrayOf(
-            "zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf",
-            "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize",
+            "zéro",
+            "un",
+            "deux",
+            "trois",
+            "quatre",
+            "cinq",
+            "six",
+            "sept",
+            "huit",
+            "neuf",
+            "dix",
+            "onze",
+            "douze",
+            "treize",
+            "quatorze",
+            "quinze",
+            "seize",
         )
     private val TENS = arrayOf("", "", "vingt", "trente", "quarante", "cinquante", "soixante")
 

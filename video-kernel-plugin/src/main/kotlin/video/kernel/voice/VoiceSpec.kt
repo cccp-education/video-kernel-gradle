@@ -38,6 +38,5 @@ data class VoiceSpec(
     val cloud: Boolean get() = tier.cloud
 
     /** `true` when [candidate] is this voice's language code (case-insensitive). */
-    fun speaks(candidate: String): Boolean =
-        language.code.equals(candidate.trim(), ignoreCase = true)
+    fun speaks(candidate: String): Boolean = language.code.equals(candidate.trim(), ignoreCase = true)
 }

@@ -22,8 +22,7 @@ data class VoiceCatalog(
     fun find(id: String): VoiceSpec? = voices.firstOrNull { it.id == id.trim() }
 
     /** Voices that speak [languageCode] (case-insensitive), document order preserved. */
-    fun byLanguage(languageCode: String): List<VoiceSpec> =
-        voices.filter { it.speaks(languageCode) }
+    fun byLanguage(languageCode: String): List<VoiceSpec> = voices.filter { it.speaks(languageCode) }
 
     /** Voices of [tier], document order preserved. */
     fun byTier(tier: VoiceTier): List<VoiceSpec> = voices.filter { it.tier == tier }
