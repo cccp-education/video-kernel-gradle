@@ -38,6 +38,11 @@ import video.kernel.publish.VideoVisibility
 import video.kernel.segment.SegmentSource
 import video.kernel.segment.VideoScript
 import video.kernel.segment.VideoSegment
+import video.kernel.voice.VoiceCatalog
+import video.kernel.voice.VoiceSelection
+import video.kernel.voice.VoiceSelector
+import video.kernel.voice.VoiceSpec
+import video.kernel.voice.VoiceTier
 
 /**
  * Contract-freeze guard (video-kernel 0.9.0).
@@ -56,6 +61,9 @@ import video.kernel.segment.VideoSegment
  * HTTP seam). **0.9.0** (HF-SPEAKER-NOTES US-1) additively promotes the shared
  * speaker-note grammar (`SpeakerNoteBlock`, `SpeakerNoteBlockParser`), consumed
  * by capsule's reveal.js adapter and (next) hyperframes' section-based adapter.
+ * **0.10.0** (HF-VOICE-PROVIDER EPIC A US-A-1) additively promotes the shared
+ * voice catalog (`VoiceTier`, `VoiceSpec`, `VoiceCatalog`, `VoiceSelection`,
+ * `VoiceSelector`).
  * This guard pins the exported types, the ports and the model properties, so a
  * breaking change to the public surface cannot slip in silently — it must be a
  * deliberate manifest edit.
@@ -125,6 +133,13 @@ class KernelApiStabilityTest {
                 "video.kernel.music.SoundSequenceValidator",
                 "video.kernel.notes.SpeakerNoteBlock",
                 "video.kernel.notes.SpeakerNoteBlockParser",
+                "video.kernel.voice.VoiceTier",
+                "video.kernel.voice.VoiceSpec",
+                "video.kernel.voice.VoiceCatalog",
+                "video.kernel.voice.VoiceSelection",
+                "video.kernel.voice.VoiceSelection\$Selected",
+                "video.kernel.voice.VoiceSelection\$Rejected",
+                "video.kernel.voice.VoiceSelector",
             )
     }
 
@@ -377,5 +392,49 @@ class KernelApiStabilityTest {
     fun `the speaker note block parser exposes only parse`() {
         assertThat(KernelApiSurface.functionNames(SpeakerNoteBlockParser::class.java))
             .containsExactlyInAnyOrder("parse")
+    }
+
+    @Test
+    fun `the voice tier enum exposes the frozen constants`() {
+        assertThat(VoiceTier.entries.map { it.name })
+            .containsExactly("FORMANT", "NEURAL", "CLOUD")
+    }
+
+    @Test
+    fun `the voice spec data class exposes the frozen property set`() {
+        assertThat(KernelApiSurface.getterNames(VoiceSpec::class.java))
+            .containsExactlyInAnyOrder(
+                "getId",
+                "getName",
+                "getLanguage",
+                "getProvider",
+                "getTier",
+                "getNeural",
+                "getCloud",
+            )
+        assertThat(KernelApiSurface.functionNames(VoiceSpec::class.java))
+            .contains("speaks")
+    }
+
+    @Test
+    fun `the voice catalog exposes the frozen property set`() {
+        assertThat(KernelApiSurface.getterNames(VoiceCatalog::class.java))
+            .containsExactlyInAnyOrder("getSchemaVersion", "getVoices")
+        assertThat(KernelApiSurface.functionNames(VoiceCatalog::class.java))
+            .contains("find", "byLanguage", "byTier", "neural", "local")
+    }
+
+    @Test
+    fun `the voice selector exposes only select`() {
+        assertThat(KernelApiSurface.functionNames(VoiceSelector::class.java))
+            .containsExactlyInAnyOrder("select")
+    }
+
+    @Test
+    fun `the voice selection variants expose the frozen property set`() {
+        assertThat(KernelApiSurface.getterNames(VoiceSelection.Selected::class.java))
+            .containsExactlyInAnyOrder("getVoice")
+        assertThat(KernelApiSurface.getterNames(VoiceSelection.Rejected::class.java))
+            .containsExactlyInAnyOrder("getReason")
     }
 }

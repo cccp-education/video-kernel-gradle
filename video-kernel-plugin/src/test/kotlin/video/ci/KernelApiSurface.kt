@@ -51,6 +51,11 @@ import video.kernel.segment.SegmentSource
 import video.kernel.segment.VideoKind
 import video.kernel.segment.VideoScript
 import video.kernel.segment.VideoSegment
+import video.kernel.voice.VoiceCatalog
+import video.kernel.voice.VoiceSelection
+import video.kernel.voice.VoiceSelector
+import video.kernel.voice.VoiceSpec
+import video.kernel.voice.VoiceTier
 import java.lang.reflect.Method
 import java.lang.reflect.Modifier
 
@@ -77,7 +82,11 @@ import java.lang.reflect.Modifier
  * implementations stay N2. **0.9.0** (HF-SPEAKER-NOTES US-1) additively promotes
  * the shared **speaker-note grammar** ([SpeakerNoteBlock],
  * [SpeakerNoteBlockParser]), consumed by capsule's reveal.js adapter and (next)
- * hyperframes' section-based adapter.
+ * hyperframes' section-based adapter. **0.10.0** (HF-VOICE-PROVIDER EPIC A
+ * US-A-1) additively promotes the shared **voice catalog** ([VoiceTier],
+ * [VoiceSpec], [VoiceCatalog], [VoiceSelection], [VoiceSelector]), so that
+ * capsule and hyperframes resolve a narration voice through the same neutral
+ * model and deterministic selection.
  * Any change to the exported types, the ports, or the model properties is a
  * breaking change that must be intentional (update this manifest in the same
  * commit as the break).
@@ -146,6 +155,13 @@ object KernelApiSurface {
             SoundSequenceValidator::class.java,
             SpeakerNoteBlock::class.java,
             SpeakerNoteBlockParser::class.java,
+            VoiceTier::class.java,
+            VoiceSpec::class.java,
+            VoiceCatalog::class.java,
+            VoiceSelection::class.java,
+            VoiceSelection.Selected::class.java,
+            VoiceSelection.Rejected::class.java,
+            VoiceSelector::class.java,
         )
 
     /** Fully-qualified names of the exported types. */
