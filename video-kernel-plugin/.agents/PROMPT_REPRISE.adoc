@@ -1,41 +1,65 @@
-= PROMPT_REPRISE — video-kernel (Session 211 TERMINÉE → 212)
-:session: 212
-:date: 2026-12-13
-:session_precedente: 211 — cadrage EPIC VK-VOICE-PROVIDER (3 EPICs) ✅
-:epic_actif: VK-VOICE-PROVIDER — EPIC A (catalogue de voix)
+= PROMPT_REPRISE — video-kernel (Session 208 TERMINÉE → 209)
+:session: 210
+:borough: video-kernel
+:date: 2026-12-11
+:session_precedente: 208 — US-3b version de dépôt unifiée 0.9.2 ✅
 _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
 
-== Session 211 (TERMINÉE) — cadrage EPIC VK-VOICE-PROVIDER
+== Session 208 (TERMINÉE) — US-3b : version de dépôt unifiée
 
-* Gouvernance pure (zéro code) : cadrage
-  `.agents/CADRAGE_EPIC_VK_VOICE_PROVIDER.adoc` (5 constats, 7 décisions,
-  3 EPICs, risques, traçabilité).
-* 3 EPICs enregistrés dans `BACKLOG.adoc` : A (catalogue ~11), B (cloud ~13),
-  C (qualité ~9). `INDEX.adoc` mis à jour.
-* Constat : split-brain `TextToSpeech`/`capsule.TtsEngine`, moteurs dispersés,
-  espeak par défaut, 0 provider cloud mainstream JVM.
-* Rapport `.agents/sessions/211-voice-provider-cadrage.adoc`.
+* Un tag **`0.9.2`** (sans préfixe `v`) sert **les deux** sous-builds :
+  `jitpack.yml` construit `video-kernel-plugin` **et** `youtube-auth-plugin`
+  pour cette version ; les tags legacy (`0.9.1`, `0.0.5`…) gardent leur gate.
+* Défauts `0.9.2` dans les deux `build.gradle.kts` (`1f5628c`), tag annoté
+  `0.9.2`, poussés sur `origin`.
+* **Preuve JitPack** : repo-level `com.github.cccp-education:video-kernel-gradle:0.9.2`
+  (POM 200) + modules `…video-kernel-gradle:video-kernel:0.9.2` et
+  `…video-kernel-gradle:youtube-auth-plugin:0.9.2` (POM + JAR 200).
+* CI `Test` verte : `44220214325`.
+* Rapport `.agents/sessions/208-us-3b-unified-repository-version.adoc`.
+
+== Session 229 capsule (faite en parallèle) — adoptions N1
+
+* capsule : `video-kernel 0.7.0 → 0.9.2`, `RevealJsSpeakerNoteParser` délègue à
+  `SpeakerNoteBlockParser`, copie `capsule.audio.music.MusicLibrary` supprimée.
+* hyperframes : `v0.9.1 → 0.9.2`, `hyperframes.sound.MusicModel.kt` supprimé.
+* Aucune version consommateur bumpée → les artefacts **publiés** ne portent pas
+  encore l'adoption (dette de release, pas de code).
 
 == État
 
-* Source `0.9.2` (JitPack les deux modules) ; Central `0.7.0` (quota réouvert).
-* `VK-SPEAKER-NOTES` ✅ ; `video.kernel.music` ✅ adopté (copies N2 supprimées).
-* `VK-VOICE-PROVIDER` cadré — à exécuter.
+* Source `0.9.2` ; JitPack `0.9.2` (les deux modules) ; Central `0.7.0`
+  (quota org, reset **2026-12-01**).
+* `VK-SPEAKER-NOTES` : US-1 ✅ + US-1b ✅ (capsule S-229, hyperframes S-059).
+* Contrat `video.kernel.music` : adopté par hyperframes + capsule (copies N2
+  supprimées).
 
-== Mission Session 212 — EPIC A (VK-VOICE-CATALOG)
+== Mission Session 209 — release des consommateurs (DAG) puis `GBL-002`
 
-1. **US-A-1** : N1 `VoiceSpec` + `VoiceCatalog` (modèle pur + registre, filtres
-   langue/tier/cloud) — baby-step TDD.
-2. **US-A-2** : unifier le port — les engines capsule implémentent
-   `TextToSpeech`, suppression de `capsule.TtsEngine` (adaptateur conservé
-   pendant la transition).
-3. Puis US-A-3→A-5 ; ordre global recommandé : **A → C → B**.
+. **Servir les adoptions** : DAG MEMPHIS-first — catalogue `workspace-bom`
+   déclare `capsule-plugin 0.0.22` + `hyperframes-plugin 0.0.17`, puis bumps
+   `0.0.22`/`0.0.17` et tags JitPack ; vérifier POM/JAR 200.
+. Puis **`GBL-002`** (distribution) : `GBL-002-1` TikTok, `GBL-002-2` calendrier,
+   `GBL-002-3` analytics (cadrage racine `.agents/`).
+. Ne pas republier un tag existant ; `0.9.0`/`v0.9.0` restent des tags morts.
 
 == Points d'attention
 
-* Local = Build, Tests = CI ; Règle 2 publication accord permanent.
-* Frontière `video.kernel` : que `java/kotlin/contracts/video.kernel` ; pas de
-  `processbuilder` ni vocabulaire slide/deck/asciidoc/reveal en N1
-  (garde `video.ci.KernelBoundaryAudit`).
-* Canal = `-Pchannel`, jamais une branche ; version = tag.
+* **Local = Build, Tests = CI** ; **Règle 2** accord permanent (JitPack défaut,
+  `central` opt-in après le 2026-12-01).
+* Frontière : `video.kernel` n'importe que `java/kotlin/contracts/video.kernel` ;
+  pas de `processbuilder`, pas de vocabulaire `slide/deck/asciidoc/reveal`.
+* Canal = propriété du build (`-Pchannel`), jamais une branche ; version = tag.
 * Zéro secret ; zéro Python ; English only code/tests/features.
+
+== Canal dual (2026-11-30, S-209)
+Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut de resolution `central`. Detail : `.agents/sessions/209-canal-dual-*.adoc`.
+
+== Session 210 — Adoption convention (clôture)
+
+Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `video-kernel-gradle/video-kernel-plugin/.agents/sessions/210-conventions-adoption.adoc`.
+
+== Kotlin 2.5.0 alignment (cross-borough)
+
+* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
+* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.

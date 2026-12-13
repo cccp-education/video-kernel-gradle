@@ -3,11 +3,3 @@
 
 * Pins `education.cccp.build.*` → `0.0.25` ; config manuelle redondante supprimée.
 * `help` + ktlint VERTS ; CI poussée. Rapport `video-kernel-gradle/video-kernel-plugin/.agents/sessions/210-conventions-adoption.adoc`.
-
-== Session 211 — 2026-12-13 — cadrage EPIC VK-VOICE-PROVIDER
-
-* Gouvernance pure : cadrage `.agents/CADRAGE_EPIC_VK_VOICE_PROVIDER.adoc`
-  (3 EPICs : A catalogue ~11, B cloud ~13, C qualité ~9) + `BACKLOG.adoc` +
-  `INDEX.adoc`.
-* Constat : split-brain `TextToSpeech`/`capsule.TtsEngine`, espeak par défaut,
-  0 provider cloud mainstream JVM. Rapport `.agents/sessions/211-voice-provider-cadrage.adoc`.
