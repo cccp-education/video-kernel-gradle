@@ -1,5 +1,15 @@
 = BACKLOG — video-kernel
-:last_update: 2026-12-13 (S-212 — HF-VOICE-PROVIDER A-1 : catalogue de voix N1 `video.kernel.voice` ; version source `0.10.0`.)
+:last_update: 2026-12-13 (S-214 — CI verte : `ktlintFormat` voix + `VoiceSelectorTest` aligné sur le tie-break par `id` ; run `49127454123` ✓ 194 tests.)
+
+== ✅ CI ktlint + test latent `VoiceSelectorTest` (S-214)
+
+* `ktlintFormat` sur les fichiers voix (commit `2bff1bd`) ; `VoiceQuality.kt`
+  KDoc de fichier → commentaire bloc (`no-consecutive-comments`).
+* `VoiceSelectorTest` : attente `fr-neural` → `en-neural` (tie-break par `id`
+  documenté) + assertions neural/local (commit `973af3c`, test-only).
+* **CI verte** run `49127454123` (194 tests, 0 échec). YouTube **gelé, inchangé**.
+  Rapport `.agents/sessions/214-ci-ktlint-selector-test-fix.adoc`.
+
 
 == ✅ EPIC HF-VOICE-PROVIDER A-1 — catalogue de voix N1 (video-kernel, S-212)
 

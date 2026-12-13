@@ -3,3 +3,10 @@
 
 * Pins `education.cccp.build.*` → `0.0.25` ; config manuelle redondante supprimée.
 * `help` + ktlint VERTS ; CI poussée. Rapport `video-kernel-gradle/video-kernel-plugin/.agents/sessions/210-conventions-adoption.adoc`.
+
+== Session 214 — 2026-12-13 — CI ktlint verte + alignement VoiceSelectorTest
+
+* `ktlintFormat` voix + KDoc fichier → commentaire bloc (`2bff1bd`).
+* `VoiceSelectorTest` aligné sur le tie-break par `id` (`973af3c`, test-only).
+* **CI verte** run `49127454123` (194 tests, 0 échec). YouTube gelé.
+  Rapport `.agents/sessions/214-ci-ktlint-selector-test-fix.adoc`.

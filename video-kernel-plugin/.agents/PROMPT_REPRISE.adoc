@@ -1,10 +1,10 @@
-= PROMPT_REPRISE — video-kernel (Session 213 TERMINÉE → 214)
-:session: 214
-:borough: video-kernel
+= PROMPT_REPRISE — video-kernel (Session 214 TERMINÉE → 215)
+:session: 215
 :date: 2026-12-13
-:session_precedente: 213 — consolidation N1 du code voix partagé (0.11.0 + 0.11.1) ✅
-:etat: source `0.11.1` ; Central `0.11.1` (bundle `41891d8e`) ; adopté par hyperframes `0.0.24` + capsule `0.0.23`.
-:epic_suivant: adoption QC `capsule.voice.*` → `video.kernel.voice.*` (côté capsule) ; prochains bumps en `0.11.z` (règle patch).
+:borough: video-kernel
+:session_precedente: 214 — CI ktlint verte + alignement `VoiceSelectorTest` ✅
+:etat: source `0.11.1` ; Central `0.11.1` (bundle `41891d8e`) ; **CI verte** (run `49127454123`, 194 tests) ; adopté par hyperframes `0.0.24` + capsule `0.0.24`.
+:epic_suivant: backlog N1 consommé (hors YouTube, gelé) ; prochains bumps en `0.11.z` (règle patch) au fil des demandes ; porter les tests de comportement QC au noyau (dette notée capsule S-236).
 
 == Session 213 (TERMINÉE) — consolidation N1 du code voix
 

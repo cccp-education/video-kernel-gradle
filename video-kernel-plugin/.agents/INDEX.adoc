@@ -3,7 +3,9 @@
 
 _Règles absolues_ : voir `AGENT.adoc`
 _DAG_ : N1 — lib utilitaire partagée (noyau vidéo engine-agnostique)
-_Coordonnées_ : `education.cccp:video-kernel:0.10.0` (source ; package neutre `video.kernel.*`) — Central `0.7.0` ; **JitPack repo-level `com.github.cccp-education:video-kernel-gradle:0.10.0`** (tag sans préfixe `v`, sert aussi `youtube-auth-plugin:0.10.0`) + `com.github.cccp-education.video-kernel-gradle:video-kernel:0.10.0`
+_Coordonnées_ : `education.cccp:video-kernel:0.11.1` (source ; package neutre `video.kernel.*`) — Central `0.11.1` ; JitPack désactivé (implémentation conservée).
+
+ _Derniere mise a jour_ : 2026-12-13 (S-214 — **CI verte** ✅ : `ktlintFormat` voix + KDoc fichier en commentaire bloc (`2bff1bd`) ; test latent `VoiceSelectorTest` aligné sur le tie-break par `id` documenté (`973af3c`) → run `49127454123` ✓ 194 tests, 0 échec. YouTube gelé. Rapport `.agents/sessions/214-ci-ktlint-selector-test-fix.adoc`.)
 
  _Derniere mise a jour_ : 2026-12-13 (S-212 — **HF-VOICE-PROVIDER A-1** ✅ — catalogue de voix N1 `video.kernel.voice` (`VoiceTier`/`VoiceSpec`/`VoiceCatalog`/`VoiceSelection`/`VoiceSelector`), manifeste +7 types, 20 unit, version source `0.10.0`. Cadrage EPIC A·B·C piloté hyperframes. CI `Test` verte du commit poussé. Rapport `.agents/sessions/212-voice-catalog-a1.adoc`.)
 

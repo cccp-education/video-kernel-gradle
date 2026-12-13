@@ -1,0 +1,43 @@
+= Session 214 — CI ktlint verte + alignement `VoiceSelectorTest`
+:date: 2026-12-13
+:borough: video-kernel (N1)
+:score: 9/10
+
+== Mission
+
+Réparer la CI du borough (rouge depuis S-212) et vérifier que le backlog reste
+consommé (hors déploiement YouTube, gelé).
+
+== CI — deux causes successives
+
+. **`ktlintMainSourceSetCheck`** (fail-fast, masquait les tests depuis S-212) :
+   `ktlintFormat` sur `voice/VoiceCatalog.kt`, `voice/VoiceQuality.kt`,
+   `voice/VoiceSpec.kt` ; plus un correctif manuel dans `VoiceQuality.kt` — le
+   KDoc de fichier précédait le KDoc de l'objet (`no-consecutive-comments`,
+   non auto-corrigeable) → converti en **commentaire bloc** `/* … */`. Commit
+   `2bff1bd`.
+. **Test latent révélé** une fois le lint levé : `194 tests, 1 failed` —
+   `VoiceSelectorTest > without a language the neural local voice is selected`
+   attendait `fr-neural`, alors que le contrat documenté de `VoiceSelector`
+   départage les ex æquo **par `id`** → `en-neural` (`en-neural` < `fr-neural`).
+   Correctif **test-only** : attente alignée sur le contrat (`en-neural`) +
+   assertions `neural == true`, `cloud == false` (le nom du test devient
+   « … by id tie-break »). Commit `973af3c`.
+
+== Preuve CI
+
+Run **`49127454123` ✓** (1m21s) : `test` (194 tests, 0 échec), `ktlintMain/Test/KotlinScript`,
+`verifyChannel`, `verifyGradleWrapper`, `verifyNoDeprecatedBuildScripts`,
+`youtube-auth (plugin)` ✓. Deuxième consumer du noyau inchangé.
+
+== Backlog
+
+Le `BACKLOG.adoc` video-kernel n'a **aucun item ouvert** (`[ ]`/🟡 hors YouTube) :
+l'EPIC `HF-VOICE-PROVIDER` côté N1 (A-1 catalogue, C-1 extraction QC, voice
+consolidation 0.11.0/0.11.1) est **consommé**. Reste au backlog : uniquement des
+bumps `0.11.z` au fil des demandes (règle patch). YouTube **gelé, inchangé**.
+
+== Gates (Local = Build, Tests = CI)
+
+`compileKotlin`/`compileTestKotlin` + `ktlintCheck` VERTS ; preuve = run CI vert
+`49127454123`. Zéro secret, zéro Python, English only.
