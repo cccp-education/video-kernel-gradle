@@ -71,10 +71,15 @@ class VoiceSelectorTest {
     }
 
     @Test
-    fun `without a language the neural local voice is selected`() {
+    fun `without a language a neural local voice is selected by id tie-break`() {
         val selection = VoiceSelector.select(catalog)
 
-        assertThat((selection as VoiceSelection.Selected).voice.id).isEqualTo("fr-neural")
+        // Both fr-neural and en-neural are neural + local; the documented
+        // tie-break is by id (stable, locale-independent) → "en-neural".
+        val chosen = (selection as VoiceSelection.Selected).voice
+        assertThat(chosen.id).isEqualTo("en-neural")
+        assertThat(chosen.neural).isTrue()
+        assertThat(chosen.cloud).isFalse()
     }
 
     @Test
