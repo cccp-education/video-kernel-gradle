@@ -1,0 +1,39 @@
+= Session 213 — consolidation N1 du code voix partagé (0.11.0 + 0.11.1)
+:date: 2026-12-13
+:borough: video-kernel (N1)
+:score: 9/10
+
+== Mission
+
+Remonter au noyau le code voix **pur** dupliqué entre capsule et hyperframes
+(doctrine « factoriser à 2 », S-195), puis préparer l'adoption capsule.
+
+== 0.11.0 — N1 `video.kernel.voice` enrichi
+
+`VoiceMapping` (table 22 langues Piper/espeak + `voiceCatalog()`), QC
+(`TextNormalizer`, `NumberSpeller`, `WordAligner`/`Alignment`, `FidelityScorer`/
+`VoiceScore`, `SnrEstimator`, `VoiceQualityGate`/`VoiceQualityVerdict`), seam
+binaire `TtsHttpTransport`/`TtsHttpResponse`. Manifeste étendu ; `0.10.0 → 0.11.0`
+(consolidation). Publié Central bundle `ea59682f` + tag `0.11.0`.
+
+== 0.11.1 — reverse lookups (patch)
+
+`VoiceMapping.codeByPiperModel(model)` / `codeByEspeakVoice(voice)` — requis par
+`capsule.MultiLanguageResolver`. Test `VoiceMappingTest`. Publié Central bundle
+`41891d8e` + tag `0.11.1`. Gate `jitpack.yml` étendue à `0.11.x`.
+
+== Règle versioning (décision pilote 2026-12-13)
+
+`video-kernel` incrémente le **patch** (`z`), jamais le mineur (`y`) : `0.10.0 →
+0.10.1`, pas `0.11.0`. Encodé dans `AGENT.adoc`. (La consolidation a été faite en
+`0.11.0` avant la règle, conservée ; prochains bumps en `0.11.z`.)
+
+== Frontière
+
+Les engines (process/HTTP) et les runners ffmpeg/process restent **N2** (S-162) ;
+le noyau ne porte que le pur (aucun token `processbuilder`/réseau). Manifeste
+`KernelApiSurface` + `KernelApiStabilityTest` cohérents ; compile vert.
+
+== Suite
+
+Adoption QC `capsule.voice.*` → `video.kernel.voice.*` (dédiée, côté capsule).

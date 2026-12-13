@@ -1,8 +1,19 @@
-= PROMPT_REPRISE — video-kernel (Session 212 TERMINÉE → 213)
-:session: 213
+= PROMPT_REPRISE — video-kernel (Session 213 TERMINÉE → 214)
+:session: 214
 :borough: video-kernel
 :date: 2026-12-13
-:session_precedente: 212 — HF-VOICE-PROVIDER A-1 (catalogue de voix N1) ✅
+:session_precedente: 213 — consolidation N1 du code voix partagé (0.11.0 + 0.11.1) ✅
+:etat: source `0.11.1` ; Central `0.11.1` (bundle `41891d8e`) ; adopté par hyperframes `0.0.24` + capsule `0.0.23`.
+:epic_suivant: adoption QC `capsule.voice.*` → `video.kernel.voice.*` (côté capsule) ; prochains bumps en `0.11.z` (règle patch).
+
+== Session 213 (TERMINÉE) — consolidation N1 du code voix
+
+* `0.11.0` : `video.kernel.voice` enrichi (`VoiceMapping` + QC + seam
+  `TtsHttpTransport`) → hyperframes `0.0.24` supprime ses copies locales.
+* `0.11.1` : reverse lookups `VoiceMapping` → capsule `0.0.23` adopte `VoiceMapping`.
+* Règle versioning : incrémenter le **patch** (`z`), jamais le mineur (`y`)
+  (`AGENT.adoc`).
+* Rapport `.agents/sessions/213-consolidation-n1-voice.adoc`.
 
 == Session 212 (TERMINÉE) — A-1 catalogue de voix N1
 
