@@ -1,0 +1,47 @@
+= Session 211 — cadrage EPIC VK-VOICE-PROVIDER (voix / TTS transverse)
+
+:date: 2026-12-13
+:statut: CLÔTURÉE
+:epic: VK-VOICE-PROVIDER (cadrage — 3 EPICs)
+
+== Mission
+
+Cadrer l'industrialisation de la **voix** (TTS) — catalogue de voix naturelles,
+providers cloud, qualité de synthèse — en réponse au constat d'immaturité du
+« voice provider » (split-brain d'abstraction, moteurs dispersés, espeak par
+défaut, aucun provider cloud mainstream côté JVM).
+
+== Livré (gouvernance pure, zéro code)
+
+* Cadrage `.agents/CADRAGE_EPIC_VK_VOICE_PROVIDER.adoc` : 5 constats (audit
+  code), 7 décisions (D1 port unique `TextToSpeech`, D2 N1 `VoiceSpec`/
+  `VoiceCatalog`, D3 engines N2, D4 cloud N2 via `api-key-pool`, D5 QC pur N1,
+  D6 DAG, D7 défaut espeak), risques, hors scope, traçabilité.
+* 3 EPICs enregistrés dans `BACKLOG.adoc` :
+  - **A — VK-VOICE-CATALOG** (~11 pts) : N1 `VoiceSpec`/`VoiceCatalog`, unifier
+    le port (suppression `capsule.TtsEngine`), `resolveTtsEngine(voice)`,
+    hyperframes adopte Piper multi-voix.
+  - **B — VK-VOICE-CLOUD** (~13 pts) : `ElevenLabsTtsEngine` (+ HeyGen/Azure)
+    N2, clés `api-key-pool`, seam transport + retry/dégradé.
+  - **C — VK-VOICE-QUALITY** (~9 pts) : QC pur → N1 `video.kernel.voice`, ASR
+    narration hyperframes, gate WER/SNR, fidélité `hf:pron`.
+* `.agents/INDEX.adoc` : ligne « Derniere mise a jour ».
+
+== Constats (résumé)
+
+* Split-brain : `video.kernel.TextToSpeech` (N1) vs `capsule.TtsEngine` (N2
+  local, + `name`/`language`/`isAvailable`), bridés par `CapsuleTextToSpeech`.
+* Moteurs : capsule = Piper/espeak/NoOp/FishAudio ; hyperframes = espeak seul.
+* `VoiceMapping` (22 langues Piper/espeak) capsule-only ; QC `capsule.voice`
+  mature mais non partagé.
+* Aucun provider cloud mainstream (ElevenLabs/HeyGen/Azure/OpenAI) côté JVM.
+
+== Preuves
+
+* Aucun test (gouvernance pure) ; compilation non affectée.
+* Cadrage + BACKLOG + INDEX poussés (commit `4e6329b`).
+
+== Suivi
+
+* Priorisation pilote attendue — recommandation : **A → C → B** (unifier/catalogue
+  d'abord, qualité ensuite, cloud metered en dernier).
