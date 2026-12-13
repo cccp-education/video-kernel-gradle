@@ -48,6 +48,15 @@ object VoiceMapping {
 
     fun supportedCodes(): Set<String> = piperModelByCode.keys
 
+    private val piperCodeByModel: Map<String, String> =
+        piperModelByCode.entries.associate { (code, model) -> model to code }
+
+    /** The language code whose Piper model is [model], or `null` (reverse lookup). */
+    fun codeByPiperModel(model: String): String? = piperCodeByModel[model]
+
+    /** The language code whose espeak voice is [voice] (identity), or `null`. */
+    fun codeByEspeakVoice(voice: String): String? = voice.takeIf { piperModelByCode.containsKey(it) }
+
     /**
      * Exposes the mapping as the neutral [VoiceCatalog]: one Piper (`NEURAL`) +
      * one espeak (`FORMANT`) voice per [LanguageCatalog] language.

@@ -12,7 +12,7 @@ plugins {
 group = "education.cccp"
 // HF-YOUTUBE-AUTH — US-4: isolated cookie-free browser profile.
 // CNV-16 — JitPack derives the published version from the git tag.
-version = providers.gradleProperty("version").getOrElse("0.11.0")
+version = providers.gradleProperty("version").getOrElse("0.11.1")
 
 // GBL-014 — the Central BOM is a real platform; the JitPack BOM POM loses
 // `dependencyManagement` (not a valid platform) so the platform coordinate is
