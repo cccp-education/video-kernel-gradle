@@ -20,6 +20,9 @@ Gradle. Un second moteur (HyperFrames) peut l'implémenter.
 . COMMITS/GIT — autorisés (décision pilote 2026-09-17), zéro secret commité.
 . PUBLISH — accord pilote permanent, toujours granted (décision pilote 2026-10-31 ; Règle 2 du workspace révisée).
 . DAG N1 — importable par N2/N3, ne dépend d'aucun N2/N3.
+. **VERSIONING** — incrémenter le **patch** (Z de `X.Y.Z`) pour tout changement
+  additif/consolidation ; le mineur (Y) reste fixe. Ex : `0.10.0 → 0.10.1`
+  (jamais `0.10.0 → 0.11.0`). Décision pilote 2026-12-13.
 . ZÉRO secret/token/api key en dur.
 . **Frontière du noyau** — `video.kernel` n'importe que
   `java.`/`kotlin.`/`contracts.` ; jamais `slide`/`deck`/`reveal`/`playwright`
