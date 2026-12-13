@@ -1,0 +1,49 @@
+= Session 212 — HF-VOICE-PROVIDER A-1 (catalogue de voix N1)
+:date: 2026-12-13
+:borough: video-kernel (N1)
+:pilot: hyperframes (EPIC transverse HF-VOICE-PROVIDER)
+:score: 9/10
+
+== Mission
+
+US **A-1** de l'EPIC transverse `HF-VOICE-PROVIDER` (cadré hyperframes S-077 /
+S-078) : promouvoir le **catalogue de voix** au noyau `video.kernel`, afin que
+capsule et hyperframes résolvent une voix de narration via le **même modèle
+neutre** et la même **sélection déterministe** (doctrine « factoriser à 2 »).
+
+== Livré
+
+. `video.kernel.voice.VoiceTier` — enum `FORMANT` / `NEURAL` / `CLOUD`
+  (progression D7 : espeak → Piper → cloud). `neural`/`cloud` en getters dérivés,
+  zéro état redondant (anti split-brain — le motif que l'EPIC supprime).
+. `video.kernel.voice.VoiceSpec` — `(id, name, language: SupportedLanguage,
+  provider, tier)` + `speaks(code)`.
+. `video.kernel.voice.VoiceCatalog` — registre (ids uniques) + filtres
+  `byLanguage` / `byTier` / `neural` / `local`.
+. `video.kernel.voice.VoiceSelection` (sealed `Selected`/`Rejected`) +
+  `VoiceSelector` — déterministe : id explicite → langue (neural local > cloud >
+  formant) → toute voix locale ; cloud **opt-in** (`allowCloud`).
+. Manifeste d'API gelé étendu : `KernelApiSurface` +7 types,
+  `KernelApiStabilityTest` +6 tests de gel (enum/ports/getters/fonctions).
+. **20 unit** (VoiceSpec 7, VoiceCatalog 7, VoiceSelector 6).
+. Version source `0.9.2 → 0.10.0` (additif) sur les deux sous-builds +
+  `jitpack.yml` `0.10.0`.
+
+== Frontière
+
+Aucun token interdit (`slide`/`deck`/`reveal`/`asciidoc`/`processbuilder`) —
+vérifié. Imports limités à `contracts.i18n.SupportedLanguage` (N0) + stdlib.
+
+== Gates (Local = Build)
+
+`./gradlew compileKotlin compileTestKotlin` **VERT** (x2). Tests exécutés en CI
+(commit `de673ce` poussé). Aucune publication (release = US dédiée DAG
+MEMPHIS → N2).
+
+== Suites EPIC A (prochaines sessions, piloté hyperframes)
+
+* A-2 — unifier le port (`TextToSpeech`), supprimer `capsule.TtsEngine`.
+* A-3 — `VoiceMapping` → `VoiceCatalog` exposé (Piper 22, espeak, Fish).
+* A-4 — `resolveTtsEngine(voice)` + sélection (langue/tier/dispo).
+* A-5 — hyperframes adopte le catalogue (fin espeak-only).
+* EPIC B (cloud ElevenLabs…) · EPIC C (qualité WER/SNR → N1 `video.kernel.voice`).

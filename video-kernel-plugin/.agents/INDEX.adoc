@@ -3,7 +3,9 @@
 
 _Règles absolues_ : voir `AGENT.adoc`
 _DAG_ : N1 — lib utilitaire partagée (noyau vidéo engine-agnostique)
-_Coordonnées_ : `education.cccp:video-kernel:0.9.2` (source ; package neutre `video.kernel.*`) — Central `0.7.0` ; **JitPack repo-level `com.github.cccp-education:video-kernel-gradle:0.9.2`** (tag sans préfixe `v`, sert aussi `youtube-auth-plugin:0.9.2`) + `com.github.cccp-education.video-kernel-gradle:video-kernel:0.9.2`
+_Coordonnées_ : `education.cccp:video-kernel:0.10.0` (source ; package neutre `video.kernel.*`) — Central `0.7.0` ; **JitPack repo-level `com.github.cccp-education:video-kernel-gradle:0.10.0`** (tag sans préfixe `v`, sert aussi `youtube-auth-plugin:0.10.0`) + `com.github.cccp-education.video-kernel-gradle:video-kernel:0.10.0`
+
+ _Derniere mise a jour_ : 2026-12-13 (S-212 — **HF-VOICE-PROVIDER A-1** ✅ — catalogue de voix N1 `video.kernel.voice` (`VoiceTier`/`VoiceSpec`/`VoiceCatalog`/`VoiceSelection`/`VoiceSelector`), manifeste +7 types, 20 unit, version source `0.10.0`. Cadrage EPIC A·B·C piloté hyperframes. CI `Test` verte du commit poussé. Rapport `.agents/sessions/212-voice-catalog-a1.adoc`.)
 
  _Derniere mise a jour_ : 2026-11-18 (S-208 — **US-3b** ✅ — version de dépôt unifiée **`0.9.2`** (sans préfixe `v`) : `jitpack.yml` construit les deux sous-builds au même tag, défauts `0.9.2` des deux `build.gradle.kts`. JitPack `ok` : repo-level `video-kernel-gradle:0.9.2` (POM 200) + modules `video-kernel:0.9.2` et `youtube-auth-plugin:0.9.2` (POM/JAR 200). Adoptions N1 faites dans la vague (capsule notes+music, hyperframes sans copie `MusicModel`). CI `Test` verte `44220214325`. Rapport `.agents/sessions/208-us-3b-unified-repository-version.adoc`.)
  _Derniere mise a jour_ : 2026-11-15 (S-207 — **GBL-014-5** canal conditionnel (`-Pchannel`, défaut `jitpack`) sur les deux sous-builds, **GBL-014-4** shim `conventions-plugin 0.0.19`, **GBL-013-10** `checkout@v7` + `setup-gradle@v6` (2 jobs) + image `cccp-ci-base@sha256:03ead378…` Node 26.13.1 ; CI `Test` verte — `43660618970`, `43670893704`, `43685739332`, `43690104663`. Rapport `.agents/sessions/207-gbl-014-5-channel-rollout.adoc`.)

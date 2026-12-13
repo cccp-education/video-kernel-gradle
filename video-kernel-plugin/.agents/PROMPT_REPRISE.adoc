@@ -1,9 +1,30 @@
-= PROMPT_REPRISE — video-kernel (Session 208 TERMINÉE → 209)
-:session: 210
+= PROMPT_REPRISE — video-kernel (Session 212 TERMINÉE → 213)
+:session: 213
 :borough: video-kernel
-:date: 2026-12-11
-:session_precedente: 208 — US-3b version de dépôt unifiée 0.9.2 ✅
-_note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
+:date: 2026-12-13
+:session_precedente: 212 — HF-VOICE-PROVIDER A-1 (catalogue de voix N1) ✅
+
+== Session 212 (TERMINÉE) — A-1 catalogue de voix N1
+
+* `video.kernel.voice` : `VoiceTier`/`VoiceSpec`/`VoiceCatalog`/
+  `VoiceSelection`/`VoiceSelector` (déterministe, cloud opt-in) ; manifeste +7,
+  20 unit ; version `0.10.0`. Rapport `.agents/sessions/212-voice-catalog-a1.adoc`.
+
+== Mission Session 213
+
+. **Release des consommateurs** (DAG MEMPHIS-first) : catalogue `workspace-bom`
+  déclare `video-kernel 0.10.0`, puis tags JitPack des consommateurs qui
+  adoptent le catalogue (`capsule`, `hyperframes`).
+. **Suites EPIC A** (piloté hyperframes) : A-2 (unifier `TextToSpeech`, kill
+  `capsule.TtsEngine`), A-3 (`VoiceMapping` → `VoiceCatalog`), A-4
+  (`resolveTtsEngine`), A-5 (hyperframes adopte Piper).
+
+== Points d'attention
+
+* **Local = Build, Tests = CI** ; **Règle 2** accord permanent.
+* Frontière : `video.kernel` n'importe que `java/kotlin/contracts/video.kernel` ;
+  pas de `processbuilder`, pas de vocabulaire `slide/deck/asciidoc/reveal`.
+* Canal = propriété du build (`-Pchannel`) ; version = tag ; un tag = un commit.
 
 == Session 208 (TERMINÉE) — US-3b : version de dépôt unifiée
 
