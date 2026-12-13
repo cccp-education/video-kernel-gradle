@@ -1,0 +1,141 @@
+= CADRAGE — EPIC VK-VOICE-PROVIDER (voix / TTS transverse)
+:date: 2026-12-13
+:statut: 🟡 CADRAGE — 3 EPICs à prioriser (A · B · C)
+:toc:
+
+== Objectif
+
+Unifier et industrialiser la **voix** (synthèse TTS) derrière un **catalogue de
+voix naturelles**, des **providers cloud** et une **qualité de synthèse**
+mesurable, consommés par `capsule` et `hyperframes` via le port N1
+`video.kernel.TextToSpeech`. Trois EPICs.
+
+But : passer d'**espeak (robotique)** + une pile `capsule.voice` éparse, à un
+**catalogue de voix sélectionnable** (locale + cloud) avec **QC** — crédible
+pour une narration de formation professionnelle.
+
+== Constats (audit code)
+
+=== C1 — Split-brain d'abstraction TTS
+
+. `video.kernel.TextToSpeech` (N1) : `fun interface` `synthesize(text, output):
+  Boolean` — ne jette jamais, dégrade à `false`.
+. `capsule.TtsEngine` (interface locale N2) : `synthesize(text, outputFile)` +
+  `isAvailable()` + `name()` + `language()`.
+. L'adaptateur `capsule.adapter.kernel.CapsuleTextToSpeech` traduit l'un vers
+  l'autre. **Deux contrats pour la même chose.**
+
+=== C2 — Moteurs dispersés, pas partagés
+
+* `capsule` : `PiperTtsEngine`, `EspeakTtsEngine`, `NoOpTtsEngine`,
+  `FishAudioTtsEngine` (cloud cloné).
+* `hyperframes` : `EspeakTextToSpeech` **seul** (défaut `espeak`), narration
+  opt-in (`muxHyperframesNarration`, hors `hyperframesPipeline`).
+* Aucun catalogue/registre de voix partagé.
+
+=== C3 — `VoiceMapping` (capsule) déjà riche, mais capsule-only
+
+22 langues → (modèle Piper, voix espeak), validées contre rhasspy/piper-voices.
+Non réutilisable par hyperframes.
+
+=== C4 — QC voix mature mais capsule-only
+
+`capsule.voice` (`VoiceQualityGate`, `VoiceVerifier`, `FidelityScorer` WER,
+`SnrEstimator`, `WordAligner`) + ASR whisper. hyperframes n'a **pas** de boucle
+de vérification de sa narration.
+
+=== C5 — Pas de provider cloud mainstream côté JVM
+
+ElevenLabs / HeyGen / Azure / OpenAI TTS absents ; seul `FishAudioTtsEngine`.
+Les voix naturelles du skill `hyperframes-media` relèvent du **CLI Node**, hors
+plugin Gradle.
+
+== Décisions
+
+. **D1 — `video.kernel.TextToSpeech` = LE port TTS (N1).** Supprimer
+  `capsule.TtsEngine` ; les engines implémentent le port. Si un engine a besoin
+  de s'auto-décrire (`name`/`language`/voix), le port s'enrichit d'une méthode
+  `voices(): VoiceCatalog` (additive) — jamais de retour au double contrat.
+. **D2 — N1 `VoiceSpec` + `VoiceCatalog`** (modèle pur + registre). Voix =
+  `(id, name, language: SupportedLanguage, provider, tier, neural, cloud)`.
+  Justifié par le seuil « factoriser à 2 » : capsule **et** hyperframes
+  consomment.
+. **D3 — Engines N2** implémentent le port et exposent leur `VoiceCatalog`
+  (Piper 22, espeak, Fish, ElevenLabs, HeyGen, Azure). Sélection =
+  `resolveTtsEngine(voice: VoiceSpec)` partagé.
+. **D4 — Providers cloud = N2.** `HttpClient` JDK + JSON + `Bearer` + cache
+  `sha1(texte)` + retry borné + dégradation (miroir LLM-RESILIENCE). Clés via
+  le pool N0 `api-key-pool` ; zéro secret commité ; **pas de réseau ni
+  processbuilder en N1** (garde `video.ci.KernelBoundaryAudit`).
+. **D5 — Qualité** : extraire le QC pur (`FidelityScorer`, `WordAligner`,
+  `SnrEstimator`) vers N1 `video.kernel.voice` (seuil 2 : hyperframes l'adopte) ;
+  la boucle ASR (whisper) reste N2.
+. **D6 — DAG** : N1 `video-kernel` → N2 `capsule` + `hyperframes` ; N0 déjà
+  servis (`contracts.i18n` `SupportedLanguage`, `api-key-pool`). Zéro cycle.
+. **D7 — Défaut** : `espeak` (local, partout) ; Piper neural si dispo ; cloud
+  **opt-in** (coût metered). Dégradation silencieuse jamais bloquante.
+
+== EPIC A — VK-VOICE-CATALOG (sélection / catalogue de voix) ~11 pts
+
+[cols="1,3,1,1", options="header"]
+|===
+| US | Livrable | Effort
+| A-0 | Cadrage (ce document) + roadmap | —
+| A-1 | N1 `VoiceSpec` + `VoiceCatalog` (modèle pur + registre, filtres langue/tier/cloud) | M
+| A-2 | Unifier le port : engines capsule implémentent `TextToSpeech` ; supprimer `capsule.TtsEngine` (baby-step, adaptateur pendant transition) | L
+| A-3 | `VoiceMapping` → `VoiceCatalog` exposé par les engines (Piper 22, espeak, Fish) | M
+| A-4 | `resolveTtsEngine(voice)` + sélection par (langue, tier, dispo) | M
+| A-5 | hyperframes adopte le catalogue (Piper multi-voix, fin de l'espeak-only) + narration dans `hyperframesPipeline` (opt-in) | M
+|===
+
+== EPIC B — VK-VOICE-CLOUD (provider cloud) ~13 pts
+
+[cols="1,3,1,1", options="header"]
+|===
+| US | Livrable | Effort
+| B-0 | Cadrage provider + choix du premier (ElevenLabs) | —
+| B-1 | `ElevenLabsTtsEngine` (N2) : `HttpClient` + JSON + `Bearer` + cache `sha1(texte)` + retry + dégradé | M
+| B-2 | Clés via le pool N0 `api-key-pool` (rotation, quota, audit) — jamais en dur | M
+| B-3 | Providers supplémentaires : HeyGen, Azure/OpenAI (même seam) | L
+| B-4 | Seam transport commun + retry/dégradé (miroir LLM-RESILIENCE) + garde « zéro réseau N1 » | M
+| B-5 | Adoption hyperframes/capsule + BDD `@voice-cloud` (transport stub, jamais de réel) | M
+|===
+
+== EPIC C — VK-VOICE-QUALITY (qualité de synthèse) ~9 pts
+
+[cols="1,3,1,1", options="header"]
+|===
+| US | Livrable | Effort
+| C-0 | Cadrage qualité (métriques WER/SNR, seuils, politique dégradée) | —
+| C-1 | Extraire le QC pur → N1 `video.kernel.voice` (`FidelityScorer`, `WordAligner`, `SnrEstimator`) ; `capsule.voice` consomme N1 | M
+| C-2 | Boucle ASR vérif. narration hyperframes (réutilise `VoiceVerifier`) — opt-in | M
+| C-3 | Gate WER/SNR + politique dégradée (warning vs échec strict) | S
+| C-4 | Fidélité prononciation : vérifier `hf:pron[…]` (texte *dit* vs ASR) | M
+| C-5 | BDD + dogfooding réel (Piper/espeak/1 provider cloud, accord pilote) | M
+|===
+
+== Risques
+
+* **Coût/réseau cloud (metered)** → stub HTTP en CI, dogfooding = accord pilote.
+* **Secrets** → pool N0, zéro secret commité, redaction dans `VoiceSpec`/config.
+* **Régression capsule** (suppression `TtsEngine`) → baby-step, adaptateur
+  conservé pendant la transition, non-régression stricte.
+* **Pureté N1** → `KernelBoundaryAudit` interdit processbuilder/réseau en N1 ;
+  le QC N1 est pur (fonctions), l'ASR et les providers restent N2.
+
+== Hors scope
+
+* Le **LLM** (koog/langchain4j) — autre canal de génération.
+* Sous-titres / audio-post — déjà des ports N1 (`SubtitleBurnIn`,
+  `AudioPostProduction`).
+* Le **CLI HyperFrames (Node)** et ses skills HeyGen/ElevenLabs/Kokoro — hors
+  plugin Gradle.
+
+== Traçabilité
+
+* Contrats : `video-kernel/video-kernel-plugin/.../video/kernel/TextToSpeech.kt`
+  (port N1), `capsule/.../capsule/TtsManager.kt` (`TtsEngine` + engines),
+  `capsule/.../capsule/adapter/kernel/CapsuleKernelPorts.kt` (adaptateur),
+  `capsule/.../capsule/multilang/VoiceMapping.kt` (22 langues),
+  `capsule/.../capsule/voice/*` (QC), `hyperframes/.../post/EspeakTextToSpeech.kt`.
+* N0 : `contracts.i18n.SupportedLanguage`, `api-key-pool`.

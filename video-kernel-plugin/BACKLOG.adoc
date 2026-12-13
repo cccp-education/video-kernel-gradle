@@ -1,6 +1,22 @@
 = BACKLOG — video-kernel
 :last_update: 2026-11-18 (S-208 — US-3b : version de dépôt unifiée `0.9.2` ; adoptions N1 capsule + hyperframes faites.)
 
+== 🟡 EPIC VK-VOICE-PROVIDER — voix / TTS transverse (3 EPICs)
+
+*Cadrage* : `.agents/CADRAGE_EPIC_VK_VOICE_PROVIDER.adoc` (constats : split-brain
+`TextToSpeech`/`capsule.TtsEngine`, moteurs dispersés, espeak par défaut, pas de
+provider cloud mainstream côté JVM).
+
+* **EPIC A — VK-VOICE-CATALOG** (~11 pts) : N1 `VoiceSpec`/`VoiceCatalog`,
+  unification du port (suppression `capsule.TtsEngine`), `resolveTtsEngine(voice)`,
+  hyperframes adopte Piper multi-voix (fin de l'espeak-only).
+* **EPIC B — VK-VOICE-CLOUD** (~13 pts) : `ElevenLabsTtsEngine` (+ HeyGen/Azure)
+  N2, clés via `api-key-pool`, seam transport + retry/dégradé.
+* **EPIC C — VK-VOICE-QUALITY** (~9 pts) : QC pur → N1 `video.kernel.voice`,
+  boucle ASR narration hyperframes, gate WER/SNR, fidélité `hf:pron`.
+
+*Statut* : 🟡 CADRAGE (aucun US livré) — priorisation pilote attendue.
+
 == ✅ US-3b — version de dépôt unifiée `0.9.2` (S-208)
 
 * Le dépôt portait deux artefacts à versions distinctes (`video-kernel 0.9.1`
