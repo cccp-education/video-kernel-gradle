@@ -31,6 +31,8 @@ tasks.withType<Test> {
 
 publishingConventions {
     publicationType = "LIBRARY"
+    website = "https://github.com/cccp-education/video-kernel-gradle"
+    vcsUrl = "https://github.com/cccp-education/video-kernel-gradle.git"
     pomName = "VideoKernel"
     pomDescription =
         "N1 shared library — engine-neutral video model and ports " +
