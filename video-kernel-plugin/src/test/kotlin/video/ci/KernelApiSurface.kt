@@ -51,11 +51,26 @@ import video.kernel.segment.SegmentSource
 import video.kernel.segment.VideoKind
 import video.kernel.segment.VideoScript
 import video.kernel.segment.VideoSegment
+import video.kernel.voice.Alignment
+import video.kernel.voice.AlignmentOp
+import video.kernel.voice.FidelityScorer
+import video.kernel.voice.NumberSpeller
+import video.kernel.voice.OpKind
+import video.kernel.voice.SnrEstimator
+import video.kernel.voice.TextNormalizer
+import video.kernel.voice.TtsHttpResponse
+import video.kernel.voice.TtsHttpTransport
 import video.kernel.voice.VoiceCatalog
+import video.kernel.voice.VoiceMapping
+import video.kernel.voice.VoiceQualityGate
+import video.kernel.voice.VoiceQualityThresholds
+import video.kernel.voice.VoiceQualityVerdict
+import video.kernel.voice.VoiceScore
 import video.kernel.voice.VoiceSelection
 import video.kernel.voice.VoiceSelector
 import video.kernel.voice.VoiceSpec
 import video.kernel.voice.VoiceTier
+import video.kernel.voice.WordAligner
 import java.lang.reflect.Method
 import java.lang.reflect.Modifier
 
@@ -162,6 +177,24 @@ object KernelApiSurface {
             VoiceSelection.Selected::class.java,
             VoiceSelection.Rejected::class.java,
             VoiceSelector::class.java,
+            VoiceMapping::class.java,
+            TextNormalizer::class.java,
+            NumberSpeller::class.java,
+            OpKind::class.java,
+            AlignmentOp::class.java,
+            Alignment::class.java,
+            WordAligner::class.java,
+            VoiceScore::class.java,
+            FidelityScorer::class.java,
+            SnrEstimator::class.java,
+            VoiceQualityVerdict::class.java,
+            VoiceQualityVerdict.Pass::class.java,
+            VoiceQualityVerdict.Fail::class.java,
+            VoiceQualityVerdict.Degraded::class.java,
+            VoiceQualityThresholds::class.java,
+            VoiceQualityGate::class.java,
+            TtsHttpTransport::class.java,
+            TtsHttpResponse::class.java,
         )
 
     /** Fully-qualified names of the exported types. */
