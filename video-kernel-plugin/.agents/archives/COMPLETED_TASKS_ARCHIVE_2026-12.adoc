@@ -10,3 +10,8 @@
 * `VoiceSelectorTest` aligné sur le tie-break par `id` (`973af3c`, test-only).
 * **CI verte** run `49127454123` (194 tests, 0 échec). YouTube gelé.
   Rapport `.agents/sessions/214-ci-ktlint-selector-test-fix.adoc`.
+
+== Session 215 — 2026-12-15 — GBL-002-DIST-EXTRACT US-1 : TikTok pur (N1)
+
+* `video.kernel.publish` : `TikTokPublication`/`TikTokPublicationResult`, `TikTokCredentials`(+Loader), `TikTokPublishCommand` (portés verbatim du runner N3) + tests.
+* Release `video-kernel 0.11.2` (Central, tag `v0.11.2`) ; catalogue MEMPHIS `0.0.223` ; CI verte `49513293444`. Rapport `.agents/sessions/215-gbl-002-dist-extract-us1.adoc`.
