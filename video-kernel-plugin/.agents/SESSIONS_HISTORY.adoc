@@ -106,3 +106,14 @@ attendait `fr-neural` alors que le contrat documenté départage par `id`
 (`en-neural`) ; attente alignée + assertions neural/local (`973af3c`).
 **Run CI `49127454123` ✓** (194 tests, 0 échec), `youtube-auth` ✓. Backlog N1
 consommé (hors YouTube gelé). Rapport `.agents/sessions/214-ci-ktlint-selector-test-fix.adoc`.
+
+== Session 215 — GBL-002-DIST-EXTRACT US-1 : pièces TikTok pures (2026-12-15)
+
+Port au noyau `video.kernel.publish` des pièces **pures** TikTok portées verbatim
+du runner `buildSrc` : `TikTokPublishCommand` (builders/parsers de l'API Content
+Posting v2), `TikTokCredentials` + `TikTokCredentialsLoader` et le modèle
+`TikTokPublication`/`TikTokPublicationResult`, à côté de l'implémentation YouTube.
+Aucun I/O réseau, aucun Gradle. Tests migrés. `0.11.1 → 0.11.2` ; **CI `Test` verte
+`49513293444`** (commit `edc9825`) ; publication Central AUTOMATIC, propagation
+repo1 POM/JAR/module 200 ; tag `v0.11.2`. Catalogue MEMPHIS `0.0.223`.
+Rapport `.agents/sessions/215-gbl-002-dist-extract-us1.adoc`.

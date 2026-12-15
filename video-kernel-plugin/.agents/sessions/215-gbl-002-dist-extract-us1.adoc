@@ -1,0 +1,48 @@
+= Session 215 — GBL-002-DIST-EXTRACT US-1 : pièces TikTok pures au noyau (N1)
+:session: 215
+:date: 2026-12-15
+:borough: video-kernel
+:epic: GBL-002-DIST-EXTRACT (US-1)
+:statut: TERMINÉE
+
+== Mission
+
+Sortir la logique métier vidéo du `buildSrc` du runner (N3). US-1 : porter au
+noyau N1 (`video.kernel.publish`) les **pièces pures** TikTok, sœurs de
+l'implémentation YouTube déjà présente.
+
+== Livré
+
+[cols="2,3"]
+|===
+| Fichier | Contenu
+
+| `TikTokPublication.kt` | modèle `TikTokPublication` + `TikTokPublicationResult`
+| `TikTokCredentials.kt` | credentials OAuth TikTok (secret rédigé dans `toString`)
+| `TikTokCredentialsLoader.kt` | lecture du `tiktok.yaml` gitignoré
+| `TikTokPublishCommand.kt` | builders/parsers purs de l'API Content Posting v2
+|===
+
+Tests migrés verbatim : `TikTokPublishCommandTest`, `TikTokCredentialsLoaderTest`.
+Aucun I/O réseau, aucun Gradle, aucune lib JSON — seuls les octets vidéo sont lus
+pour le découpage des chunks, comme `YouTubePublishCommand`.
+
+== Preuves
+
+* `compileKotlin` / `compileTestKotlin` / `ktlintCheck` / `assemble` VERTS (local).
+* **CI `Test` verte `49513293444`** (commit `edc9825`).
+* Release **`education.cccp:video-kernel:0.11.2`** (Central, AUTOMATIC) ;
+  propagation repo1 POM/JAR/module **HTTP 200** ; tag annoté **`v0.11.2`**.
+* Catalogue MEMPHIS `0.0.223` déclare `video-kernel 0.11.2` (publié avant le N1).
+
+== Décisions
+
+* Package `video.kernel.publish` (pas de nouveau package) : les pièces TikTok
+  sont les sœurs exactes de YouTube.
+* Bump patch `0.11.1 → 0.11.2` (règle de versioning N1).
+* `ws` re-pin `0.0.140 → 0.0.223`.
+
+== Commits
+
+* `edc9825` — code + tests + bump + re-pin.
+* Tag `v0.11.2`.

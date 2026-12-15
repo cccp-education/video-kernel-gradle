@@ -1,10 +1,10 @@
-= PROMPT_REPRISE — video-kernel (Session 214 TERMINÉE → 215)
-:session: 215
-:date: 2026-12-13
+= PROMPT_REPRISE — video-kernel (Session 215 TERMINÉE → 216)
+:session: 216
+:date: 2026-12-15
 :borough: video-kernel
-:session_precedente: 214 — CI ktlint verte + alignement `VoiceSelectorTest` ✅
-:etat: source `0.11.1` ; Central `0.11.1` (bundle `41891d8e`) ; **CI verte** (run `49127454123`, 194 tests) ; adopté par hyperframes `0.0.24` + capsule `0.0.24`.
-:epic_suivant: backlog N1 consommé (hors YouTube, gelé) ; prochains bumps en `0.11.z` (règle patch) au fil des demandes ; porter les tests de comportement QC au noyau (dette notée capsule S-236).
+:session_precedente: 215 — GBL-002-DIST-EXTRACT US-1 (pièces TikTok pures) ✅
+:etat: source `0.11.2` ; Central `0.11.2` (AUTOMATIC) ; CI verte `49513293444` ; tag `v0.11.2`. Adopté par capsule `0.0.26` via catalogue `0.0.226`.
+:epic_suivant: backlog N1 consommé (hors YouTube, gelé) ; prochains bumps en `0.11.z`.
 
 == Session 213 (TERMINÉE) — consolidation N1 du code voix
 

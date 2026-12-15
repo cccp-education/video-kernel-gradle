@@ -3,7 +3,8 @@
 
 _Règles absolues_ : voir `AGENT.adoc`
 _DAG_ : N1 — lib utilitaire partagée (noyau vidéo engine-agnostique)
-_Coordonnées_ : `education.cccp:video-kernel:0.11.1` (source ; package neutre `video.kernel.*`) — Central `0.11.1` ; JitPack désactivé (implémentation conservée).
+_Coordonnées_ : `education.cccp:video-kernel:0.11.2` (source ; package neutre `video.kernel.*`) — Central `0.11.2` ; JitPack désactivé (implémentation conservée).
+ _Derniere mise a jour_ : 2026-12-15 (S-215 — **GBL-002-DIST-EXTRACT US-1** ✅ — pieces TikTok **pures** au noyau (`video.kernel.publish` : `TikTokPublishCommand`, `TikTokCredentials(+Loader)`, `TikTokPublication`/`TikTokPublicationResult`) ; `0.11.2` Central, tag `v0.11.2`, propagation repo1 200, CI verte `49513293444`. Rapport `.agents/sessions/215-gbl-002-dist-extract-us1.adoc`.)
 
  _Derniere mise a jour_ : 2026-12-13 (S-214 — **CI verte** ✅ : `ktlintFormat` voix + KDoc fichier en commentaire bloc (`2bff1bd`) ; test latent `VoiceSelectorTest` aligné sur le tie-break par `id` documenté (`973af3c`) → run `49127454123` ✓ 194 tests, 0 échec. YouTube gelé. Rapport `.agents/sessions/214-ci-ktlint-selector-test-fix.adoc`.)
 
