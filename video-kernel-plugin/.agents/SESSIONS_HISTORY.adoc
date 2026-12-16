@@ -117,3 +117,9 @@ Aucun I/O réseau, aucun Gradle. Tests migrés. `0.11.1 → 0.11.2` ; **CI `Test
 `49513293444`** (commit `edc9825`) ; publication Central AUTOMATIC, propagation
 repo1 POM/JAR/module 200 ; tag `v0.11.2`. Catalogue MEMPHIS `0.0.223`.
 Rapport `.agents/sessions/215-gbl-002-dist-extract-us1.adoc`.
+
+== Session 217 (2026-12-16) — Hygiène AsciiDoc
+
+`.agents/INDEX.adoc` et `.agents/SESSIONS_HISTORY.adoc` réparés (structure
+AsciiDoc), chargement **0 ERROR / 0 WARNING**. Aucun code/test/build.
+Commit `b169604`. Rapport `.agents/sessions/217-hygiene-asciidoc.adoc`.
