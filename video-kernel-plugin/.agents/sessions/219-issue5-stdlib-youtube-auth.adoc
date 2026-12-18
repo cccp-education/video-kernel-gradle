@@ -1,0 +1,25 @@
+= Session 219 — Issue #5 : frontière kotlin-stdlib (youtube-auth)
+:session: 219
+:borough: video-kernel — youtube-auth-plugin
+:date: 2026-12-18
+:commit: 51246e4
+
+== Mission
+Rollout issue #5 côté `youtube-auth-plugin` (le `video-kernel-plugin` lui-même
+n'a pas de dépendance stdlib publiée dans ce build). Le plugin publiait la
+plateforme BOM (contrainte `kotlin-stdlib 2.5.0`) et un `kotlin-stdlib-jdk8`
+direct. Développement **sans publication**.
+
+== Correctif
+* BOM → `compileOnly(platform(...))` + `testImplementation(platform(...))`.
+* `implementation(kotlin("stdlib-jdk8"))` → `compileOnly(...)`.
+* Garde `video.auth.PublishedKotlinStdBoundaryTest`.
+
+== Vérifications
+* POM : aucune dépendance `kotlin-stdlib`, aucun `dependencyManagement`.
+* CI `test.yml` `50244320541` (2 composants video-kernel + youtube-auth) :
+  **success**.
+* Zéro test local, zéro publication.
+
+== Suites
+Release au train `0.0.249`.
