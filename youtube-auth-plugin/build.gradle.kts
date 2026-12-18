@@ -22,12 +22,17 @@ val centralChannel = providers.gradleProperty("channel").getOrElse("central") ==
 dependencies {
     // Cross-borough versions (kotlin/cucumber/junit) ride the workspace BOM.
     // GBL-014 — channel-projected platform (Central = real platform, JitPack = POM-only).
+    // Issue #5 — build-time only: publishing the platform pushed its
+    // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
     if (centralChannel) {
-        implementation(platform("education.cccp:workspace-bom:0.0.248"))
+        compileOnly(platform("education.cccp:workspace-bom:0.0.248"))
+        testImplementation(platform("education.cccp:workspace-bom:0.0.248"))
     } else {
-        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.248"))
+        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.248"))
+        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.248"))
     }
-    implementation(kotlin("stdlib-jdk8"))
+    // Issue #5 — the stdlib is provided by the Gradle runtime; never publish it.
+    compileOnly(kotlin("stdlib-jdk8"))
 
     testImplementation(kotlin("test-junit5"))
     testRuntimeOnly(libs.junit.platform.launcher)
