@@ -48,6 +48,12 @@ dependencyResolutionManagement {
         mavenLocal()
         mavenCentral()
     }
+    // MEM-CAT-ROLLOUT — single workspace catalogue pin (the version is published state).
+    versionCatalogs {
+        create("ws") {
+            from("education.cccp:workspace-catalog:0.0.250")
+        }
+    }
 }
 
 rootProject.name = "youtube-auth-plugin"

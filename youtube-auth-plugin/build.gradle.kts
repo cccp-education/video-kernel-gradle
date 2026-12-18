@@ -11,8 +11,9 @@ plugins {
 
 group = "education.cccp"
 // HF-YOUTUBE-AUTH — US-4: isolated cookie-free browser profile.
-// CNV-16 — JitPack derives the published version from the git tag.
-version = providers.gradleProperty("version").getOrElse("0.11.1")
+// MEM-CAT-ROLLOUT — self version derived from the published workspace catalog.
+// A release may still pass -Pversion explicitly (JitPack tag-derived build).
+version = providers.gradleProperty("version").orElse(ws.versions.youtube.auth.plugin).get()
 
 // GBL-014 — the Central BOM is a real platform; the JitPack BOM POM loses
 // `dependencyManagement` (not a valid platform) so the platform coordinate is
