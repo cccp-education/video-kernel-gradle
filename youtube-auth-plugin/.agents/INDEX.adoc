@@ -1,6 +1,9 @@
 = INDEX — youtube-auth-plugin
+
 :toc:
 
+
+_Derniere mise a jour_ : 2026-12-18 — Session 007 — Release 0.0.6 (train 0.0.250). Correctif issue #5 publié Central + Portal (bundle 3ded45dd), tag v0.0.6 ; version dérivée du catalogue ; CI 50277484836 verte.
 _Règles absolues_ : voir `AGENT.adoc`
 _DAG_ : N1 — plugin Gradle utilitaire (tâche d'obtention du refresh token YouTube)
 _Coordonnées_ : `education.cccp:youtube-auth-plugin:0.0.2` (plugin id `education.cccp.video.auth`) — **publié Maven Central** (bundle `283d5451`) ; source locale **0.0.5** (US-5 preflight ; `0.0.4` US-4 sur **JitPack** via le tag `v0.0.4`)

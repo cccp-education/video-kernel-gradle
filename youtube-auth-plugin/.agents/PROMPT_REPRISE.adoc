@@ -43,3 +43,8 @@ Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante su
 
 * Tag `gradle` interdit retire (remplace par `authentication`) ; `publishPlugins` BUILD SUCCESSFUL.
 * `education.cccp.youtube-auth` publie sur le Gradle Plugin Portal (cccp.education). Central inchange.
+
+== Clôture S-007 — Release 0.0.6 (train 0.0.250)
+
+Correctif issue #5 publié Central + Portal (bundle 3ded45dd), tag v0.0.6 ; version dérivée du catalogue ; CI 50277484836 verte.
+Rapport : `.agents/sessions/007-release-0.0.6-train-0.0.250.adoc`.

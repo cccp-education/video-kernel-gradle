@@ -1,0 +1,20 @@
+= Session 007 — Release youtube-auth 0.0.6 (train 0.0.250)
+:session: 007
+:borough: video-kernel — youtube-auth-plugin
+:date: 2026-12-18
+
+== Mission
+Publier le correctif issue #5 côté `youtube-auth-plugin` au train `0.0.250`.
+Le tag `v0.0.5` existait déjà (JitPack, antérieur à issue #5) et 0.0.5 n'était
+pas servi par Central → cible **0.0.6**.
+
+== Livré
+* `ws` catalog `0.0.250` + version **dérivée du catalogue** (fin du fallback
+  `0.11.1`) ; BOM `0.0.250` (deux canaux).
+* `youtube-auth-plugin 0.0.6` publié **Central** (bundle `3ded45dd`) + **Portal**,
+  tag `v0.0.6`.
+* POM : aucune dépendance `kotlin-stdlib`, aucun `dependencyManagement`.
+
+== Preuves
+* `compileKotlin`/`compileTestKotlin` VERTS.
+* CI `test.yml` `50277484836` ✅.

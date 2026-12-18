@@ -1,5 +1,11 @@
 = SESSIONS_HISTORY — youtube-auth-plugin
+
 :toc:
+
+== Session 007 — 2026-12-18
+
+Titre:: Release 0.0.6 (train 0.0.250)
+Correctif issue #5 publié Central + Portal (bundle 3ded45dd), tag v0.0.6 ; version dérivée du catalogue ; CI 50277484836 verte.
 
 _Historique synthétique du module (le détail de chaque session est dans `.agents/sessions/`)._
 
