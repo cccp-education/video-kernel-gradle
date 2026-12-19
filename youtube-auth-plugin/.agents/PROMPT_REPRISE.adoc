@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — youtube-auth-plugin (Session 005 TERMINÉE → 006)
-:session: 007
+:session: 009
 :borough: video-kernel — module `youtube-auth-plugin`
 :session_precedente: 005 — Preflight `verifyYouTubeCredentials` ✅
 _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
