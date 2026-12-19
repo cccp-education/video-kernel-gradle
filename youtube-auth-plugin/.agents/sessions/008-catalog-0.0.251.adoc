@@ -19,3 +19,9 @@ Suivre le train `0.0.251` (bakery `0.0.85`) et aligner les pins du borough.
 
 * Train MEMPHIS `0.0.251` : 28 artefacts, tags 28/28, propagation 28/28 à 200.
 * Prochain delta bakery `0.0.86` uniquement si la surface change.
+
+== Correctif post-pin
+
+Le pin BOM `0.0.249` (les deux canaux) a été aligné `0.0.251` après audit
+(c'était une pin stale révélée par la garde codebase). `compileKotlin` reste
+VERT ; aucune publication.
