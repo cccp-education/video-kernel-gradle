@@ -15,3 +15,9 @@
 
 * `video.kernel.publish` : `TikTokPublication`/`TikTokPublicationResult`, `TikTokCredentials`(+Loader), `TikTokPublishCommand` (portés verbatim du runner N3) + tests.
 * Release `video-kernel 0.11.2` (Central, tag `v0.11.2`) ; catalogue MEMPHIS `0.0.223` ; CI verte `49513293444`. Rapport `.agents/sessions/215-gbl-002-dist-extract-us1.adoc`.
+
+== Session 220 — 2026-12-29 — CNV-21-5 adoption conventions 0.0.57 + settings plugin `build.workspace`
+
+* Settings plugin `education.cccp.build.workspace` `0.0.57` dans les deux sous-builds ; catalogue/BOM `0.0.268` ; ids conventions sans version ; `org.jetbrains.kotlin.jvm` sans version.
+* Local = Build VERTS (compiles ×3 + ktlint + validatePlugins) ; zéro code/test modifié ; surface consommateur **non** modifiée.
+* Rapport `.agents/sessions/220-cnv-21-5-adoption-conventions.adoc`.

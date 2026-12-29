@@ -278,8 +278,9 @@ défaut `jitpack`) sur `video-kernel-plugin` et `youtube-auth-plugin` +
 `0714bcb`). **✅ TERMINÉ (S-207)** — CI `Test` verte sur les 4 commits. Rapport
 `.agents/sessions/207-gbl-014-5-channel-rollout.adoc`.
 
-== 🟡 CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (planifié 2026-12-29)
+== ✅ CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (TERMINÉ S-220, 2026-12-29)
 
 * Cadré : `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`.
 * Périmètre : `video-kernel-plugin + youtube-auth-plugin` — settings plugin `education.cccp.build.workspace` 0.0.57, catalogue/BOM `0.0.268`, ids conventions sans version, gardes alignées, clôture session.
 * Priorité : P1 (généralisation CNV-21-4 ; vague 2 après les 10 boroughs CNV-21-2).
+* **Fait (S-220)** : les deux `settings.gradle.kts` migrés (bootstrap `pluginManagement`, `foojay 1.0.0`, `nmcp.settings 1.5.0`, `nmcpSettings` tolérant, `workspaceConventions` : `catalogVersion = "0.0.268"`, `jitpackCatalogVersion = "0.0.136"`, `jitpackConventionsVersion = "0.0.19"`, `projectName` conservé) ; canal/dépôts DRM/catalogue `ws`/shim/`rootProject.name` supprimés ; `education.cccp.build.*` et `org.jetbrains.kotlin.jvm` sans version ; `plugin-publish` versionné ; plateforme centrale `workspace-bom` `0.0.268` (JitPack `0.0.251` conservée). Local = Build VERTS (compiles ×3 + ktlint + validatePlugins) ; zéro code/test modifié ; surface consommateur **non** modifiée. Rapports `.agents/sessions/220-cnv-21-5-adoption-conventions.adoc` + `youtube-auth-plugin/.agents/sessions/009-cnv-21-5-adoption-conventions.adoc`.

@@ -1,50 +1,41 @@
-= PROMPT_REPRISE — youtube-auth-plugin (Session 005 TERMINÉE → 006)
-:session: 009
+= PROMPT_REPRISE — youtube-auth-plugin (Session 008 TERMINÉE → 009)
+:session: 010
+:date: 2026-12-29
 :borough: video-kernel — module `youtube-auth-plugin`
-:session_precedente: 005 — Preflight `verifyYouTubeCredentials` ✅
-_note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
+:session_precedente: 009 — CNV-21-5 adoption conventions 0.0.57 + settings plugin `build.workspace` ✅
+_note_ : fichier canonique `.agents/PROMPT_REPRISE.adoc`.
 
-== Session 005 (TERMINÉE)
+== Session 009 (TERMINÉE) — 2026-12-29
 
-* **US-5 preflight** : tâche `verifyYouTubeCredentials` (refresh du token +
-  `channels.list?mine=true` + comparaison de chaîne, lecture seule) ; rapport
-  `build/youtube-auth/verify.json` ; DSL `verifyChannelId`/`verifyStrict`/
-  `channelTransport`.
-* Domaine pur : `YouTubeChannelProbe`, `YouTubeChannelCheck`,
-  `YouTubeRefreshRequest` ; `CredentialsFileRewriter.channelId` ;
-  `GoogleTokenExchanger.refresh` ; seam `JsonGetTransport`.
-* Tests : 10 unit + 4 scénarios BDD + 3 fonctionnels TestKit (délégués CI).
-* Local = Build : compiles ×3 + `ktlintCheck` VERTS. Version `0.0.4 → 0.0.5`.
+* `settings.gradle.kts` : settings plugin `education.cccp.build.workspace`
+  `0.0.57` (`workspaceConventions` : `catalogVersion = "0.0.268"`,
+  `jitpackCatalogVersion = "0.0.136"`, `jitpackConventionsVersion = "0.0.19"`,
+  `projectName = "youtube-auth-plugin"`) ; `nmcpSettings` tolérant conservé.
+  Canal, dépôts DRM, catalogue `ws`, shim et `rootProject.name` supprimés.
+* `build.gradle.kts` : `id("org.jetbrains.kotlin.jvm")` sans version ;
+  conventions `education.cccp.build.*` sans version ; `plugin-publish` versionné ;
+  plateforme centrale `workspace-bom` `0.0.251 → 0.0.268` (JitPack `0.0.251`
+  conservée).
+* Local = Build : `compileKotlin compileTestKotlin compileFunctionalTestKotlin
+  ktlintCheck validatePlugins` ✅. Aucun test/check/build local, zéro publication,
+  zéro tag, zéro bump. Surface consommateur **non** modifiée.
+* Rapport : `.agents/sessions/009-cnv-21-5-adoption-conventions.adoc`.
 
 == État
 
-* Source **0.0.5** (non publiée) ; Central **0.0.2** ; JitPack **0.0.4**.
-* Déploiement YouTube réel **bloqué** : verrou Google ~48 h + `refreshToken`
-  vide dans les `youtube.yaml` des consommateurs.
+* Source **0.0.6** (publiée Central + Portal, tag `v0.0.6`, train `0.0.250`).
+* Déploiement YouTube réel **bloqué** : verrou Google + `refreshToken` vide dans
+  les `youtube.yaml` des consommateurs.
 
-== Mission Session 006 — au choix pilote
+== Mission Session 010 — au choix pilote
 
-. **Publication** `youtube-auth-plugin 0.0.5` (Central, DAG MEMPHIS) puis
-   adoption `hyperframes`/`capsule` (catalogue) — CI verte requise avant.
-. **Chromium snap** : cadrer/corriger la délégation (US-4 inopérante sur snap).
 . Reprise du consentement quand le lien Google arrive (voir rapport 005).
+. Consommer le backlog du module ; prochains bumps en `0.0.z`.
 
 == Points d'attention
 
 * **Local = Build, Tests = CI**. **Règle PUBLISH** : accord permanent.
 * Secrets : `youtube.yaml` gitignoré, jamais lu ni journalisé.
 * Client OAuth : **Desktop app** recommandé (loopback sans déclaration).
-
-== Session 006 — Adoption convention (clôture)
-
-Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `video-kernel-gradle/youtube-auth-plugin/.agents/sessions/006-conventions-adoption.adoc`.
-
-== Session 007 — Plugin Portal (tag interdit corrige)
-
-* Tag `gradle` interdit retire (remplace par `authentication`) ; `publishPlugins` BUILD SUCCESSFUL.
-* `education.cccp.youtube-auth` publie sur le Gradle Plugin Portal (cccp.education). Central inchange.
-
-== Clôture S-007 — Release 0.0.6 (train 0.0.250)
-
-Correctif issue #5 publié Central + Portal (bundle 3ded45dd), tag v0.0.6 ; version dérivée du catalogue ; CI 50277484836 verte.
-Rapport : `.agents/sessions/007-release-0.0.6-train-0.0.250.adoc`.
+* `PublishedKotlinStdBoundaryTest` lit `build.gradle.kts` : garder le BOM en
+  `compileOnly(platform(...))` et la stdlib en `compileOnly(kotlin("stdlib-jdk8"))`.

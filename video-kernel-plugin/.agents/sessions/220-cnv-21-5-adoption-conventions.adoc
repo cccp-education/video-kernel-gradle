@@ -1,0 +1,56 @@
+= Session 220 — CNV-21-5 : adoption conventions 0.0.57 + settings plugin `build.workspace`
+:date: 2026-12-29
+:session: 220
+:epic: CNV-21-5
+:statut: ✅ TERMINÉ
+
+== Mission
+
+Migrer les deux sous-builds (`video-kernel-plugin`, `youtube-auth-plugin`) vers le
+settings plugin `education.cccp.build.workspace` `0.0.57`, aligner le catalogue
+workspace `0.0.268` et les pins de conventions `0.0.57`, déclarer les plugins
+`education.cccp.build.*` sans version, aligner la plateforme `workspace-bom`
+centrale `0.0.268`.
+
+== Fait
+
+* `video-kernel-plugin/settings.gradle.kts` : réécrit sur le settings plugin
+  `education.cccp.build.workspace` `0.0.57` (bootstrap `pluginManagement`,
+  `foojay 1.0.0`, `nmcp.settings 1.5.0`, `nmcpSettings` tolérant conservé,
+  `workspaceConventions { catalogVersion = "0.0.268"; jitpackCatalogVersion = "0.0.136"; jitpackConventionsVersion = "0.0.19"; projectName = "video-kernel" }`).
+  Canal, dépôts DRM, catalogue `ws`, shim `useModule` et `rootProject.name`
+  supprimés (délégués au plugin). `projectName = "video-kernel"` conservé (nom
+  d'artefact publié `video-kernel`).
+* `youtube-auth-plugin/settings.gradle.kts` : réécrit de même,
+  `projectName = "youtube-auth-plugin"`.
+* `video-kernel-plugin/build.gradle.kts` : `alias(libs.plugins.kotlin.jvm)` →
+  `id("org.jetbrains.kotlin.jvm")` (sans version, classpath settings) ;
+  `publishing`/`lint` sans version.
+* `youtube-auth-plugin/build.gradle.kts` : `id("org.jetbrains.kotlin.jvm")` sans
+  version ; `gradle-plugin`/`publishing`/`lint`/`functional-test` sans version ;
+  `plugin-publish` conservé versionné ; plateforme centrale `workspace-bom`
+  `0.0.251 → 0.0.268` ; branche JitPack `0.0.251` conservée en donnée.
+* Gardes locales : aucune ne lit `settings.gradle.kts` du dépôt (le test
+  fonctionnel youtube-auth écrit sa propre fixture dans `@TempDir`) — rien à
+  adapter. `PublishedKotlinStdBoundaryTest` (lit `build.gradle.kts`) inchangé et
+  toujours compatible.
+
+== Vérifications locales (Local = Build)
+
+[cols="2,3"]
+|===
+| Sous-build | Commande / résultat
+| video-kernel-plugin | `./gradlew compileKotlin compileTestKotlin ktlintCheck` → ✅ BUILD SUCCESSFUL (10 tâches ; `validatePlugins` absent — bibliothèque)
+| youtube-auth-plugin | `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` → ✅ BUILD SUCCESSFUL (16 tâches)
+|===
+
+Aucun test/check/build local, aucune publication, aucun tag, aucun bump.
+Surface consommateur modifiée ? **non** (build/settings uniquement).
+
+== Blocages
+
+Aucun.
+
+== Rapports liés
+
+* youtube-auth : `.agents/sessions/009-cnv-21-5-adoption-conventions.adoc`

@@ -7,3 +7,8 @@
 
 === Prochaine session
 * Suivre le prochain delta bakery (`0.0.86`) si la surface change.
+
+== Session 009 — 2026-12-29 — CNV-21-5 adoption conventions 0.0.57 + settings plugin `build.workspace`
+
+* Settings plugin `education.cccp.build.workspace` `0.0.57` ; catalogue/BOM `0.0.268` ; ids conventions sans version ; `org.jetbrains.kotlin.jvm` sans version ; `plugin-publish` versionné.
+* Local = Build VERTS. Rapport `.agents/sessions/009-cnv-21-5-adoption-conventions.adoc`.

@@ -1,0 +1,41 @@
+= Session 009 — CNV-21-5 : adoption conventions 0.0.57 + settings plugin `build.workspace`
+:date: 2026-12-29
+:session: 009
+:epic: CNV-21-5
+:statut: ✅ TERMINÉ
+
+== Mission
+
+Migrer `youtube-auth-plugin/settings.gradle.kts` vers le settings plugin
+`education.cccp.build.workspace` `0.0.57`, pins conventions `0.0.57` sans version,
+plateforme `workspace-bom` centrale `0.0.268`.
+
+== Fait
+
+* `settings.gradle.kts` : settings plugin `education.cccp.build.workspace` `0.0.57`
+  (bootstrap `pluginManagement`, `foojay 1.0.0`, `nmcp.settings 1.5.0`,
+  `nmcpSettings` tolérant conservé, `workspaceConventions` :
+  `catalogVersion = "0.0.268"`, `jitpackCatalogVersion = "0.0.136"`,
+  `jitpackConventionsVersion = "0.0.19"`, `projectName = "youtube-auth-plugin"`).
+  Canal, dépôts DRM, catalogue `ws`, shim et `rootProject.name` supprimés.
+* `build.gradle.kts` : `id("org.jetbrains.kotlin.jvm")` sans version ;
+  `education.cccp.build.{gradle-plugin,publishing,lint,functional-test}` sans
+  version ; `plugin-publish` conservé versionné ; plateforme centrale
+  `workspace-bom` `0.0.251 → 0.0.268` (branche JitPack `0.0.251` conservée).
+* `PublishedKotlinStdBoundaryTest` inchangé (lit `build.gradle.kts`, compatible).
+
+== Vérifications locales (Local = Build)
+
+`./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins`
+→ ✅ BUILD SUCCESSFUL (16 tâches).
+
+Aucun test/check/build local, aucune publication, aucun tag, aucun bump.
+Surface consommateur modifiée ? **non**.
+
+== Blocages
+
+Aucun.
+
+== Rapport de clôture (canonique)
+
+`video-kernel-plugin/.agents/sessions/220-cnv-21-5-adoption-conventions.adoc`.
