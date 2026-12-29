@@ -25,7 +25,7 @@
   compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi` (YT) ✅ ;
   `verifyChannel` + `verifyNoDeprecatedBuildScripts` ✅ ×2 ; `validatePlugins`
   absent côté VK (bibliothèque pure).
-* CI manuelle : `test.yml` — run à consigner (voir rapport 221).
+* CI manuelle : `test.yml` run **`52470002153`** (commit `fc7fe4a`) — **success** (2 jobs).
 * Aucun test/check/build local, aucune publication, aucun tag, aucun bump.
 * Surface consommateur modifiée ? **non**.
 * Rapports : `video-kernel-plugin/.agents/sessions/221-cnv-21-4-quality-adoption.adoc`

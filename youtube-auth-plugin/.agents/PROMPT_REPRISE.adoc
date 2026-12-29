@@ -21,7 +21,7 @@ _note_ : fichier canonique `.agents/PROMPT_REPRISE.adoc`.
   `verifyNoDeprecatedBuildScripts` ✅. `PublishedKotlinStdBoundaryTest` inchangé.
 * Aucun test/check/build local, zéro publication, zéro tag, zéro bump.
 * Surface consommateur modifiée ? **non**.
-* CI manuelle `test.yml` (job `youtube-auth`) : run à consigner (rapport 010).
+* CI manuelle `test.yml` run **`52470002153`** (commit `fc7fe4a`) — **success** (jobs `video-kernel` + `youtube-auth`).
 * Rapport : `.agents/sessions/010-cnv-21-4-quality-adoption.adoc`.
 
 == État

@@ -58,7 +58,9 @@ sur `compileKotlin`, `abiValidation()` et `dependencyLocking.lockAllConfiguratio
 == CI manuelle
 
 * `gh workflow run test.yml --repo cccp-education/video-kernel-gradle` :
-  _à compléter après le run (run id, conclusion des deux jobs)._
+  run **`52470002153`** (commit `fc7fe4a`) — statut : **success** — job
+  `video-kernel (library)` ✓ 1m29s, job `youtube-auth (plugin)` ✓ 1m30s
+  (`ci/run.sh test` = `build` de chaque sous-build, qualité incluse).
 
 == Clôture
 
