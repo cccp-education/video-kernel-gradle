@@ -3,8 +3,8 @@ package video.kernel.publish
 import java.io.File
 
 /** Reads the gitignored `tiktok.yaml` (simple `key: value`, `#` comments). */
-object TikTokCredentialsLoader {
-    fun load(file: File?): TikTokCredentials? {
+public object TikTokCredentialsLoader {
+    public fun load(file: File?): TikTokCredentials? {
         if (file == null || !file.isFile) return null
         val values = linkedMapOf<String, String>()
         file.readLines().forEach { line ->

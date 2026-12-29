@@ -34,7 +34,7 @@ import java.io.File
  * @property publishAt     optional ISO-8601 instant to schedule the publication
  *                         (`null` = publish immediately per [visibility]).
  */
-data class VideoPublication(
+public data class VideoPublication(
     val videoFile: File,
     val title: String,
     val description: String = "",

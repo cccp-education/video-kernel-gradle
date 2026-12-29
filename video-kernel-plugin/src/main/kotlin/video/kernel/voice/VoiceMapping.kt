@@ -14,7 +14,7 @@ import contracts.i18n.LanguageCatalog
  * Covers all [LanguageCatalog] languages (22). Piper model keys are validated
  * against the rhasspy/piper-voices registry (`voices.json`).
  */
-object VoiceMapping {
+public object VoiceMapping {
     private val piperModelByCode: Map<String, String> =
         mapOf(
             "fr" to "fr_FR-siwis-medium",
@@ -41,27 +41,27 @@ object VoiceMapping {
             "fa" to "fa_IR-amir-medium",
         )
 
-    fun piperModel(code: String): String? = piperModelByCode[code]
+    public fun piperModel(code: String): String? = piperModelByCode[code]
 
     /** espeak accepts the bare ISO 639-1 code for every supported language. */
-    fun espeakVoice(code: String): String? = if (piperModelByCode.containsKey(code)) code else null
+    public fun espeakVoice(code: String): String? = if (piperModelByCode.containsKey(code)) code else null
 
-    fun supportedCodes(): Set<String> = piperModelByCode.keys
+    public fun supportedCodes(): Set<String> = piperModelByCode.keys
 
     private val piperCodeByModel: Map<String, String> =
         piperModelByCode.entries.associate { (code, model) -> model to code }
 
     /** The language code whose Piper model is [model], or `null` (reverse lookup). */
-    fun codeByPiperModel(model: String): String? = piperCodeByModel[model]
+    public fun codeByPiperModel(model: String): String? = piperCodeByModel[model]
 
     /** The language code whose espeak voice is [voice] (identity), or `null`. */
-    fun codeByEspeakVoice(voice: String): String? = voice.takeIf { piperModelByCode.containsKey(it) }
+    public fun codeByEspeakVoice(voice: String): String? = voice.takeIf { piperModelByCode.containsKey(it) }
 
     /**
      * Exposes the mapping as the neutral [VoiceCatalog]: one Piper (`NEURAL`) +
      * one espeak (`FORMANT`) voice per [LanguageCatalog] language.
      */
-    fun voiceCatalog(): VoiceCatalog =
+    public fun voiceCatalog(): VoiceCatalog =
         VoiceCatalog(
             voices =
                 LanguageCatalog.ALL.flatMap { language ->

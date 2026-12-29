@@ -14,21 +14,21 @@ import java.nio.charset.StandardCharsets
  * 2. `PUT <upload_url>` the video chunks (`Content-Range`);
  * 3. `POST /v2/post/publish/status/fetch/` → the publication status.
  */
-object TikTokPublishCommand {
-    const val INIT_URL: String = "https://open.tiktokapis.com/v2/post/publish/video/init/"
-    const val STATUS_URL: String = "https://open.tiktokapis.com/v2/post/publish/status/fetch/"
+public object TikTokPublishCommand {
+    public const val INIT_URL: String = "https://open.tiktokapis.com/v2/post/publish/video/init/"
+    public const val STATUS_URL: String = "https://open.tiktokapis.com/v2/post/publish/status/fetch/"
 
     /** TikTok requires a chunk size between 5 MB and 64 MB (last chunk excepted). */
-    const val MIN_CHUNK: Long = 5_000_000L
-    const val MAX_CHUNK: Long = 64_000_000L
+    public const val MIN_CHUNK: Long = 5_000_000L
+    public const val MAX_CHUNK: Long = 64_000_000L
 
-    data class Init(
+    public data class Init(
         val publishId: String,
         val uploadUrl: String,
     )
 
     /** The init request (metadata + source info) for [publication]. */
-    fun initRequest(
+    public fun initRequest(
         publication: TikTokPublication,
         credentials: TikTokCredentials,
     ): PublishHttpRequest {
@@ -58,14 +58,14 @@ object TikTokPublishCommand {
     }
 
     /** Extracts `publish_id` and `upload_url` from the init response. */
-    fun parseInit(response: PublishHttpResponse): Init? {
+    public fun parseInit(response: PublishHttpResponse): Init? {
         val publishId = field(response.body, "publish_id") ?: return null
         val uploadUrl = field(response.body, "upload_url") ?: response.headers["location"] ?: return null
         return Init(publishId, uploadUrl)
     }
 
     /** One `PUT` of the 0-based [index] chunk of [publication]. */
-    fun uploadRequest(
+    public fun uploadRequest(
         uploadUrl: String,
         publication: TikTokPublication,
         chunk: Long,
@@ -88,7 +88,7 @@ object TikTokPublishCommand {
     }
 
     /** The status-fetch request for [publishId]. */
-    fun statusRequest(
+    public fun statusRequest(
         publishId: String,
         credentials: TikTokCredentials,
     ): PublishHttpRequest =
@@ -100,10 +100,10 @@ object TikTokPublishCommand {
         )
 
     /** Extracts the `status` field (`PUBLISH_COMPLETE`, `FAILED`, …). */
-    fun parseStatus(body: String): String? = field(body, "status")
+    public fun parseStatus(body: String): String? = field(body, "status")
 
     /** A single-chunk upload for files up to [MIN_CHUNK], 64 MB chunks above. */
-    fun chunkSize(size: Long): Long =
+    public fun chunkSize(size: Long): Long =
         when {
             size <= MIN_CHUNK -> size.coerceAtLeast(1L)
             size >= MAX_CHUNK -> MAX_CHUNK

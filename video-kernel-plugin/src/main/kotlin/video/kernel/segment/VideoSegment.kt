@@ -20,7 +20,7 @@ package video.kernel.segment
  * @property scene     animation scene name when [kind] is
  *                     [VideoKind.ANIMATION], otherwise null.
  */
-data class VideoSegment(
+public data class VideoSegment(
     val index: Int,
     val title: String,
     val narration: String,

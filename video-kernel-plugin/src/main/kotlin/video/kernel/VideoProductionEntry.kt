@@ -25,7 +25,7 @@ import java.io.File
  * @property language    target [SupportedLanguage] (N0 contract).
  * @property outputVideo destination video file (not required to exist yet).
  */
-data class VideoProductionEntry(
+public data class VideoProductionEntry(
     val visual: VisualSource,
     val scriptFile: File,
     val language: SupportedLanguage,

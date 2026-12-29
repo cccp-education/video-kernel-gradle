@@ -13,7 +13,7 @@ package video.kernel.audio
  * @param peakRms      loudest frame in the take.
  * @param threshold    normalised RMS at or below which a frame is silent.
  */
-data class SilenceAnalysis(
+public data class SilenceAnalysis(
     val totalFrames: Int,
     val silentFrames: Int,
     val peakRms: Double,
@@ -59,7 +59,7 @@ data class SilenceAnalysis(
  * **Two consumers** (the promotion criterion): capsule `verifyCapsuleVoice`
  * and hyperframes `generateHyperframesNarration`.
  */
-object AudioSilenceDetector {
+public object AudioSilenceDetector {
     /**
      * Normalised RMS threshold (default `0.001`, about -60 dBFS).
      *
@@ -67,7 +67,7 @@ object AudioSilenceDetector {
      * digital silence is exactly `0.0`; the threshold therefore catches mute
      * takes without flagging quiet narration.
      */
-    const val DEFAULT_RMS_THRESHOLD: Double = 0.001
+    public const val DEFAULT_RMS_THRESHOLD: Double = 0.001
 
     /**
      * Analyses [frames].
@@ -76,7 +76,7 @@ object AudioSilenceDetector {
      * @param threshold normalised RMS at or below which a frame is silent.
      * @return the silence analysis (never throws for a finite envelope).
      */
-    fun analyze(
+    public fun analyze(
         frames: DoubleArray,
         threshold: Double = DEFAULT_RMS_THRESHOLD,
     ): SilenceAnalysis {

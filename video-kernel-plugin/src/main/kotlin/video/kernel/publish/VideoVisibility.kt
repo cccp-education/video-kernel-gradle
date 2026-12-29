@@ -7,7 +7,7 @@ package video.kernel.publish
  * link-only reachable upload, and a fully public one. Platform-specific extra
  * states (e.g. scheduled-only) are adapter concerns.
  */
-enum class VideoVisibility {
+public enum class VideoVisibility {
     /** Draft — visible only to the channel owner and its delegates. */
     PRIVATE,
 

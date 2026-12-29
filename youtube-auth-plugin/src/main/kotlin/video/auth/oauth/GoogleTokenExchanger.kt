@@ -15,15 +15,15 @@ import java.time.Duration
  * Test-injectable (pattern `HttpTransport`): unit tests inject a fake returning a
  * canned token JSON, so the exchange is exercised without the network.
  */
-fun interface HttpFormPoster {
-    fun post(
+public fun interface HttpFormPoster {
+    public fun post(
         url: String,
         form: Map<String, String>,
     ): String
 }
 
 /** Default [HttpFormPoster] built on the JDK `HttpClient` (no dependency). */
-class JdkHttpFormPoster(
+public class JdkHttpFormPoster(
     private val timeout: Duration = Duration.ofSeconds(30),
 ) : HttpFormPoster {
     private val client: HttpClient =
@@ -57,10 +57,10 @@ class JdkHttpFormPoster(
  * Returns the **raw JSON body**; parsing is [video.auth.YouTubeTokenParser]'s job
  * (pure, testable).
  */
-class GoogleTokenExchanger(
+public class GoogleTokenExchanger(
     private val poster: HttpFormPoster = JdkHttpFormPoster(),
 ) {
-    fun exchange(
+    public fun exchange(
         code: String,
         clientId: String,
         clientSecret: String,
@@ -81,14 +81,14 @@ class GoogleTokenExchanger(
      * Exchanges a stored refresh token for a short-lived access token
      * (HF-YOUTUBE-AUTH US-5 — preflight). Same endpoint, refresh-token grant.
      */
-    fun refresh(
+    public fun refresh(
         clientId: String,
         clientSecret: String,
         refreshToken: String,
     ): String = poster.post(TOKEN_ENDPOINT, YouTubeRefreshRequest.form(clientId, clientSecret, refreshToken))
 
-    companion object {
+    public companion object {
         /** Google OAuth 2.0 token endpoint. */
-        const val TOKEN_ENDPOINT: String = "https://oauth2.googleapis.com/token"
+        public const val TOKEN_ENDPOINT: String = "https://oauth2.googleapis.com/token"
     }
 }

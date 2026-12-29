@@ -32,46 +32,46 @@ import video.auth.oauth.OAuthRedirectReceiver
  * The secrets never appear in the logs. Interactive (never cacheable).
  */
 @DisableCachingByDefault(because = "Interactive OAuth flow (browser + loopback): never cacheable")
-abstract class ObtainYouTubeRefreshTokenTask : DefaultTask() {
+public abstract class ObtainYouTubeRefreshTokenTask : DefaultTask() {
     /** Gitignored credentials file carrying `clientId`/`clientSecret` and receiving the token. */
     @get:Input
-    abstract val credentialsFile: Property<String>
+    public abstract val credentialsFile: Property<String>
 
     /** Loopback port (its `http://localhost:<port>/` redirect URI must be registered). */
     @get:Input
-    abstract val port: Property<Int>
+    public abstract val port: Property<Int>
 
     @get:Input
     @get:Optional
-    abstract val scope: Property<String>
+    public abstract val scope: Property<String>
 
     @get:Input
-    abstract val openBrowser: Property<Boolean>
+    public abstract val openBrowser: Property<Boolean>
 
     /** Explicit Chrome/Chromium binary; blank auto-detects. */
     @get:Input
     @get:Optional
-    abstract val browserExecutable: Property<String>
+    public abstract val browserExecutable: Property<String>
 
     /** Isolated profile base directory; blank resolves to `<buildDir>/youtube-auth/browser-profile`. */
     @get:Internal
-    abstract val browserProfileDir: Property<String>
+    public abstract val browserProfileDir: Property<String>
 
     /** Start from a brand-new cookie-less session on every run (default `true`). */
     @get:Input
-    abstract val freshBrowserProfile: Property<Boolean>
+    public abstract val freshBrowserProfile: Property<Boolean>
 
     @get:Input
-    abstract val timeoutSeconds: Property<Long>
+    public abstract val timeoutSeconds: Property<Long>
 
     @get:Internal
-    abstract val receiver: Property<OAuthRedirectReceiver>
+    public abstract val receiver: Property<OAuthRedirectReceiver>
 
     @get:Internal
-    abstract val exchanger: Property<GoogleTokenExchanger>
+    public abstract val exchanger: Property<GoogleTokenExchanger>
 
     @TaskAction
-    fun obtain() {
+    public fun obtain() {
         val file = project.file(credentialsFile.get())
         if (!file.exists()) {
             throw GradleException(

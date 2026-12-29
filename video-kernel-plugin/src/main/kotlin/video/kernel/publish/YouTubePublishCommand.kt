@@ -20,23 +20,23 @@ import java.nio.charset.StandardCharsets
  * 3. `PUT` the video bytes to the session URL → the video resource (with `id`);
  * 4. set the thumbnail (`upload/youtube/v3/thumbnails/set?videoId=…`).
  */
-object YouTubePublishCommand {
+public object YouTubePublishCommand {
     /** OAuth 2.0 token endpoint (refresh-token grant). */
-    const val TOKEN_URL: String = "https://oauth2.googleapis.com/token"
+    public const val TOKEN_URL: String = "https://oauth2.googleapis.com/token"
 
     /** Resumable upload initiation endpoint. */
-    const val UPLOAD_INIT_URL: String =
+    public const val UPLOAD_INIT_URL: String =
         "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status"
 
     /** Thumbnail-set endpoint (the video id is appended). */
-    const val THUMBNAIL_SET_URL: String =
+    public const val THUMBNAIL_SET_URL: String =
         "https://www.googleapis.com/upload/youtube/v3/thumbnails/set"
 
     /** Public watch URL for a video id. */
-    fun watchUrl(videoId: String): String = "https://youtu.be/$videoId"
+    public fun watchUrl(videoId: String): String = "https://youtu.be/$videoId"
 
     /** Maps a neutral visibility to the YouTube `privacyStatus` value. */
-    fun privacyStatus(visibility: VideoVisibility): String =
+    public fun privacyStatus(visibility: VideoVisibility): String =
         when (visibility) {
             VideoVisibility.PRIVATE -> "private"
             VideoVisibility.UNLISTED -> "unlisted"
@@ -44,7 +44,7 @@ object YouTubePublishCommand {
         }
 
     /** `application/x-www-form-urlencoded` body for the refresh-token grant. */
-    fun tokenRequestBody(credentials: YouTubeCredentials): String =
+    public fun tokenRequestBody(credentials: YouTubeCredentials): String =
         listOf(
             "client_id" to credentials.clientId,
             "client_secret" to credentials.clientSecret,
@@ -53,7 +53,7 @@ object YouTubePublishCommand {
         ).joinToString("&") { (k, v) -> "$k=${encode(v)}" }
 
     /** The `snippet` + `status` JSON body sent in the resumable upload init. */
-    fun metadataJson(publication: VideoPublication): String {
+    public fun metadataJson(publication: VideoPublication): String {
         val snippet = mutableListOf<String>()
         snippet += """"title":${jsonString(publication.title)}"""
         if (publication.description.isNotBlank()) {
@@ -80,7 +80,7 @@ object YouTubePublishCommand {
     }
 
     /** Resumable-upload init request (JSON metadata, no bytes yet). */
-    fun initRequest(
+    public fun initRequest(
         accessToken: String,
         publication: VideoPublication,
     ): PublishHttpRequest =
@@ -98,7 +98,7 @@ object YouTubePublishCommand {
         )
 
     /** Content-upload request: `PUT` the whole video to the session URL. */
-    fun contentRequest(
+    public fun contentRequest(
         sessionUrl: String,
         videoFile: File,
     ): PublishHttpRequest =
@@ -110,7 +110,7 @@ object YouTubePublishCommand {
         )
 
     /** Thumbnail-set request (`POST` the image bytes with an auth header). */
-    fun thumbnailRequest(
+    public fun thumbnailRequest(
         accessToken: String,
         videoId: String,
         thumbnail: File,
@@ -127,10 +127,10 @@ object YouTubePublishCommand {
         )
 
     /** Extracts `access_token` from a token response body, or `null`. */
-    fun parseAccessToken(body: String): String? = readStringField(body, "access_token")
+    public fun parseAccessToken(body: String): String? = readStringField(body, "access_token")
 
     /** Extracts the created video `id` from an upload response body, or `null`. */
-    fun parseVideoId(body: String): String? = readStringField(body, "id")
+    public fun parseVideoId(body: String): String? = readStringField(body, "id")
 
     private fun readStringField(
         body: String,

@@ -9,7 +9,7 @@ import java.time.Duration
 /**
  * Status + body of an authenticated JSON `GET` (HF-YOUTUBE-AUTH US-5).
  */
-data class JsonGetResponse(
+public data class JsonGetResponse(
     val statusCode: Int,
     val body: String,
 )
@@ -22,15 +22,15 @@ data class JsonGetResponse(
  * network. Never returns a secret: only the response body of a public channel
  * resource.
  */
-fun interface JsonGetTransport {
-    fun get(
+public fun interface JsonGetTransport {
+    public fun get(
         url: String,
         bearerToken: String,
     ): JsonGetResponse
 }
 
 /** Default [JsonGetTransport] built on the JDK `HttpClient` (no dependency). */
-class JdkJsonGetTransport(
+public class JdkJsonGetTransport(
     private val timeout: Duration = Duration.ofSeconds(30),
 ) : JsonGetTransport {
     private val client: HttpClient =

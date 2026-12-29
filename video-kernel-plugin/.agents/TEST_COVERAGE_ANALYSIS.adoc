@@ -123,3 +123,10 @@ Total session : 27 tests. Local = Build ; CI `Test` `43143503043` verte.
 Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.
 
 _Session 215_ : **GBL-002-DIST-EXTRACT US-1** — pièces pures migrées du runner (iso-comportement) : `TikTokPublishCommandTest`, `TikTokCredentialsLoaderTest`, modèle publication. CI `49513293444` verte.
+
+== Session 221 (2026-12-29) — CNV-21-4 convention `quality` (build-only)
+
+Aucun test ajouté/modifié/supprimé. Seule la visibilité `public` explicite du
+`main` (202 déclarations) et la configuration de build (`quality` : explicit
+API, ABI, lockfiles) changent ; l'ABI Kotlin est vérifiée par `checkKotlinAbi`.
+Preuve = CI `test.yml`.

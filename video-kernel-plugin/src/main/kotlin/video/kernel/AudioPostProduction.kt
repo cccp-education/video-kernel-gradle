@@ -19,7 +19,7 @@ import java.io.File
  * `false` on any degradation (tool absent, missing background track) so the
  * caller keeps the original video instead of failing the build.
  */
-fun interface AudioPostProduction {
+public fun interface AudioPostProduction {
     /**
      * Applies post-production to [video] and writes the result to [output].
      *
@@ -28,7 +28,7 @@ fun interface AudioPostProduction {
      * @param settings the neutral post-production settings.
      * @return `true` when [output] was produced, `false` on degradation.
      */
-    fun process(
+    public fun process(
         video: File,
         output: File,
         settings: AudioPostSettings,
@@ -48,7 +48,7 @@ fun interface AudioPostProduction {
  * @property duckingEnabled       lower the background bed while the voice speaks.
  * @property twoPassLoudness      use a measure-then-normalize loudness pass.
  */
-data class AudioPostSettings(
+public data class AudioPostSettings(
     val bgmEnabled: Boolean = false,
     val bgmFile: String = "",
     val bgmLevelDb: Double = -18.0,

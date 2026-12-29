@@ -13,26 +13,26 @@ package video.kernel.publish
  * Kept as named constants so the adapter, the validator and the documentation
  * never drift apart.
  */
-object VideoPublicationLimits {
+public object VideoPublicationLimits {
     /** Maximum title length, in characters. */
-    const val TITLE_MAX_LENGTH: Int = 100
+    public const val TITLE_MAX_LENGTH: Int = 100
 
     /** Maximum description length, in characters. */
-    const val DESCRIPTION_MAX_LENGTH: Int = 5000
+    public const val DESCRIPTION_MAX_LENGTH: Int = 5000
 
     /** Maximum combined length of every tag, in characters. */
-    const val TAGS_TOTAL_MAX_LENGTH: Int = 500
+    public const val TAGS_TOTAL_MAX_LENGTH: Int = 500
 
     /** Minimum number of chapter markers when chapters are used. */
-    const val MIN_CHAPTERS: Int = 3
+    public const val MIN_CHAPTERS: Int = 3
 
     /** Minimum duration of a chapter, in seconds. */
-    const val MIN_CHAPTER_DURATION_SECONDS: Int = 10
+    public const val MIN_CHAPTER_DURATION_SECONDS: Int = 10
 
     /**
      * Characters the platform rejects verbatim in a description
      * (angle brackets — an HTML/XML-escaping hazard). Shared by the validator
      * and [VideoDescriptionComposer].
      */
-    val FORBIDDEN_CHARS: Set<Char> = setOf('<', '>')
+    public val FORBIDDEN_CHARS: Set<Char> = setOf('<', '>')
 }

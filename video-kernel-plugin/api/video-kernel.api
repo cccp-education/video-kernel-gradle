@@ -1,0 +1,1056 @@
+public abstract interface class video/kernel/AudioPostProduction {
+	public abstract fun process (Ljava/io/File;Ljava/io/File;Lvideo/kernel/AudioPostSettings;)Z
+}
+
+public final class video/kernel/AudioPostSettings {
+	public fun <init> ()V
+	public fun <init> (ZLjava/lang/String;DDZZ)V
+	public synthetic fun <init> (ZLjava/lang/String;DDZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()Z
+	public final fun component6 ()Z
+	public final fun copy (ZLjava/lang/String;DDZZ)Lvideo/kernel/AudioPostSettings;
+	public static synthetic fun copy$default (Lvideo/kernel/AudioPostSettings;ZLjava/lang/String;DDZZILjava/lang/Object;)Lvideo/kernel/AudioPostSettings;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBgmEnabled ()Z
+	public final fun getBgmFile ()Ljava/lang/String;
+	public final fun getBgmLevelDb ()D
+	public final fun getDuckingEnabled ()Z
+	public final fun getLoudnessTargetLufs ()D
+	public final fun getTwoPassLoudness ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/FfprobeDurationParser {
+	public static final field INSTANCE Lvideo/kernel/FfprobeDurationParser;
+	public final fun parse (Ljava/lang/String;)Ljava/lang/Double;
+}
+
+public final class video/kernel/FileVisualSource : video/kernel/VisualSource {
+	public fun <init> (Ljava/io/File;)V
+	public final fun component1 ()Ljava/io/File;
+	public final fun copy (Ljava/io/File;)Lvideo/kernel/FileVisualSource;
+	public static synthetic fun copy$default (Lvideo/kernel/FileVisualSource;Ljava/io/File;ILjava/lang/Object;)Lvideo/kernel/FileVisualSource;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getFile ()Ljava/io/File;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class video/kernel/SubtitleBurnIn {
+	public abstract fun burnIn (Ljava/io/File;Ljava/io/File;Ljava/io/File;)Z
+}
+
+public abstract interface class video/kernel/TextToSpeech {
+	public abstract fun synthesize (Ljava/lang/String;Ljava/io/File;)Z
+}
+
+public abstract interface class video/kernel/VideoDurationProbe {
+	public abstract fun probeSeconds (Ljava/io/File;)D
+}
+
+public abstract interface class video/kernel/VideoEngine {
+	public abstract fun close ()V
+	public abstract fun isAvailable ()Z
+	public abstract fun name ()Ljava/lang/String;
+	public abstract fun render (Lvideo/kernel/VideoRenderRequest;)Lvideo/kernel/VideoRenderResult;
+}
+
+public final class video/kernel/VideoOutcome {
+	public fun <init> ()V
+	public fun <init> (DIIJLjava/lang/String;)V
+	public synthetic fun <init> (DIIJLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()D
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()J
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (DIIJLjava/lang/String;)Lvideo/kernel/VideoOutcome;
+	public static synthetic fun copy$default (Lvideo/kernel/VideoOutcome;DIIJLjava/lang/String;ILjava/lang/Object;)Lvideo/kernel/VideoOutcome;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCodec ()Ljava/lang/String;
+	public final fun getDurationSeconds ()D
+	public final fun getHeight ()I
+	public final fun getSizeBytes ()J
+	public final fun getWidth ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/VideoProductionEntry {
+	public fun <init> (Lvideo/kernel/VisualSource;Ljava/io/File;Lcontracts/i18n/SupportedLanguage;Ljava/io/File;)V
+	public final fun component1 ()Lvideo/kernel/VisualSource;
+	public final fun component2 ()Ljava/io/File;
+	public final fun component3 ()Lcontracts/i18n/SupportedLanguage;
+	public final fun component4 ()Ljava/io/File;
+	public final fun copy (Lvideo/kernel/VisualSource;Ljava/io/File;Lcontracts/i18n/SupportedLanguage;Ljava/io/File;)Lvideo/kernel/VideoProductionEntry;
+	public static synthetic fun copy$default (Lvideo/kernel/VideoProductionEntry;Lvideo/kernel/VisualSource;Ljava/io/File;Lcontracts/i18n/SupportedLanguage;Ljava/io/File;ILjava/lang/Object;)Lvideo/kernel/VideoProductionEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLanguage ()Lcontracts/i18n/SupportedLanguage;
+	public final fun getOutputVideo ()Ljava/io/File;
+	public final fun getScriptFile ()Ljava/io/File;
+	public final fun getVisual ()Lvideo/kernel/VisualSource;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/VideoProductionPlan {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lvideo/kernel/VideoProductionPlan;
+	public static synthetic fun copy$default (Lvideo/kernel/VideoProductionPlan;Ljava/util/List;ILjava/lang/Object;)Lvideo/kernel/VideoProductionPlan;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEntries ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public final fun languages ()Ljava/util/List;
+	public final fun size ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/VideoRenderRequest {
+	public fun <init> (Ljava/lang/String;Lvideo/kernel/VisualSource;Ljava/io/File;J)V
+	public synthetic fun <init> (Ljava/lang/String;Lvideo/kernel/VisualSource;Ljava/io/File;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lvideo/kernel/VisualSource;
+	public final fun component3 ()Ljava/io/File;
+	public final fun component4 ()J
+	public final fun copy (Ljava/lang/String;Lvideo/kernel/VisualSource;Ljava/io/File;J)Lvideo/kernel/VideoRenderRequest;
+	public static synthetic fun copy$default (Lvideo/kernel/VideoRenderRequest;Ljava/lang/String;Lvideo/kernel/VisualSource;Ljava/io/File;JILjava/lang/Object;)Lvideo/kernel/VideoRenderRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getOutputDir ()Ljava/io/File;
+	public final fun getTimeoutMillis ()J
+	public final fun getVisual ()Lvideo/kernel/VisualSource;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/VideoRenderResult {
+	public fun <init> (Ljava/io/File;Lvideo/kernel/VideoOutcome;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/io/File;Lvideo/kernel/VideoOutcome;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/io/File;
+	public final fun component2 ()Lvideo/kernel/VideoOutcome;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/io/File;Lvideo/kernel/VideoOutcome;Ljava/util/List;)Lvideo/kernel/VideoRenderResult;
+	public static synthetic fun copy$default (Lvideo/kernel/VideoRenderResult;Ljava/io/File;Lvideo/kernel/VideoOutcome;Ljava/util/List;ILjava/lang/Object;)Lvideo/kernel/VideoRenderResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailedUnits ()Ljava/util/List;
+	public final fun getOutcome ()Lvideo/kernel/VideoOutcome;
+	public final fun getProduced ()Ljava/io/File;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class video/kernel/VisualSource {
+	public abstract fun getFile ()Ljava/io/File;
+}
+
+public final class video/kernel/audio/AudioSilenceDetector {
+	public static final field DEFAULT_RMS_THRESHOLD D
+	public static final field INSTANCE Lvideo/kernel/audio/AudioSilenceDetector;
+	public final fun analyze ([DD)Lvideo/kernel/audio/SilenceAnalysis;
+	public static synthetic fun analyze$default (Lvideo/kernel/audio/AudioSilenceDetector;[DDILjava/lang/Object;)Lvideo/kernel/audio/SilenceAnalysis;
+}
+
+public final class video/kernel/audio/RmsEnvelope {
+	public static final field INSTANCE Lvideo/kernel/audio/RmsEnvelope;
+	public final fun framesFromPcm ([BII)[D
+	public static synthetic fun framesFromPcm$default (Lvideo/kernel/audio/RmsEnvelope;[BIIILjava/lang/Object;)[D
+}
+
+public final class video/kernel/audio/SilenceAnalysis {
+	public fun <init> (IIDD)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun copy (IIDD)Lvideo/kernel/audio/SilenceAnalysis;
+	public static synthetic fun copy$default (Lvideo/kernel/audio/SilenceAnalysis;IIDDILjava/lang/Object;)Lvideo/kernel/audio/SilenceAnalysis;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPeakRms ()D
+	public final fun getSilentFraction ()D
+	public final fun getSilentFrames ()I
+	public final fun getThreshold ()D
+	public final fun getTotalFrames ()I
+	public fun hashCode ()I
+	public final fun isSilent ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/music/MusicLibrary {
+	public fun <init> ()V
+	public fun <init> (ILjava/util/List;)V
+	public synthetic fun <init> (ILjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun byMood (Ljava/lang/String;)Ljava/util/List;
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (ILjava/util/List;)Lvideo/kernel/music/MusicLibrary;
+	public static synthetic fun copy$default (Lvideo/kernel/music/MusicLibrary;ILjava/util/List;ILjava/lang/Object;)Lvideo/kernel/music/MusicLibrary;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun find (Ljava/lang/String;)Lvideo/kernel/music/MusicTrack;
+	public final fun getSchemaVersion ()I
+	public final fun getTracks ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun usable ()Ljava/util/List;
+}
+
+public final class video/kernel/music/MusicLicence : java/lang/Enum {
+	public static final field CC0 Lvideo/kernel/music/MusicLicence;
+	public static final field CC_BY Lvideo/kernel/music/MusicLicence;
+	public static final field Companion Lvideo/kernel/music/MusicLicence$Companion;
+	public static final field LICENSED Lvideo/kernel/music/MusicLicence;
+	public static final field OWN Lvideo/kernel/music/MusicLicence;
+	public static final field ROYALTY_FREE Lvideo/kernel/music/MusicLicence;
+	public static final field UNKNOWN Lvideo/kernel/music/MusicLicence;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getRequiresAttribution ()Z
+	public static fun valueOf (Ljava/lang/String;)Lvideo/kernel/music/MusicLicence;
+	public static fun values ()[Lvideo/kernel/music/MusicLicence;
+}
+
+public final class video/kernel/music/MusicLicence$Companion {
+	public final fun parse (Ljava/lang/String;)Lvideo/kernel/music/MusicLicence;
+}
+
+public abstract interface class video/kernel/music/MusicSelection {
+}
+
+public final class video/kernel/music/MusicSelection$Rejected : video/kernel/music/MusicSelection {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lvideo/kernel/music/MusicSelection$Rejected;
+	public static synthetic fun copy$default (Lvideo/kernel/music/MusicSelection$Rejected;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/music/MusicSelection$Rejected;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/music/MusicSelection$Selected : video/kernel/music/MusicSelection {
+	public fun <init> (Lvideo/kernel/music/MusicTrack;)V
+	public final fun component1 ()Lvideo/kernel/music/MusicTrack;
+	public final fun copy (Lvideo/kernel/music/MusicTrack;)Lvideo/kernel/music/MusicSelection$Selected;
+	public static synthetic fun copy$default (Lvideo/kernel/music/MusicSelection$Selected;Lvideo/kernel/music/MusicTrack;ILjava/lang/Object;)Lvideo/kernel/music/MusicSelection$Selected;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTrack ()Lvideo/kernel/music/MusicTrack;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/music/MusicTrack {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DLvideo/kernel/music/MusicLicence;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;I)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DLvideo/kernel/music/MusicLicence;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/util/List;
+	public final fun component11 ()Ljava/lang/String;
+	public final fun component12 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()D
+	public final fun component7 ()Lvideo/kernel/music/MusicLicence;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DLvideo/kernel/music/MusicLicence;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;I)Lvideo/kernel/music/MusicTrack;
+	public static synthetic fun copy$default (Lvideo/kernel/music/MusicTrack;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DLvideo/kernel/music/MusicLicence;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;IILjava/lang/Object;)Lvideo/kernel/music/MusicTrack;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArtist ()Ljava/lang/String;
+	public final fun getAttribution ()Ljava/lang/String;
+	public final fun getDurationSeconds ()D
+	public final fun getEnergy ()I
+	public final fun getFile ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLicence ()Lvideo/kernel/music/MusicLicence;
+	public final fun getMood ()Ljava/lang/String;
+	public final fun getSha256 ()Ljava/lang/String;
+	public final fun getSourceUrl ()Ljava/lang/String;
+	public final fun getTags ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun hasMood (Ljava/lang/String;)Z
+	public fun hashCode ()I
+	public final fun isUsable ()Z
+	public final fun requiresAttribution ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/music/MusicTrackSelector {
+	public static final field INSTANCE Lvideo/kernel/music/MusicTrackSelector;
+	public final fun select (Lvideo/kernel/music/MusicLibrary;Ljava/lang/String;Ljava/lang/String;)Lvideo/kernel/music/MusicSelection;
+	public static synthetic fun select$default (Lvideo/kernel/music/MusicTrackSelector;Lvideo/kernel/music/MusicLibrary;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/music/MusicSelection;
+}
+
+public final class video/kernel/music/SoundCue {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DDDZZ)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DDDZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun component6 ()D
+	public final fun component7 ()Z
+	public final fun component8 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DDDZZ)Lvideo/kernel/music/SoundCue;
+	public static synthetic fun copy$default (Lvideo/kernel/music/SoundCue;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DDDZZILjava/lang/Object;)Lvideo/kernel/music/SoundCue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFadeInSeconds ()D
+	public final fun getFadeOutSeconds ()D
+	public final fun getLoop ()Z
+	public final fun getMood ()Ljava/lang/String;
+	public final fun getSceneId ()Ljava/lang/String;
+	public final fun getStop ()Z
+	public final fun getTrackId ()Ljava/lang/String;
+	public final fun getVolume ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/music/SoundSequence {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lvideo/kernel/music/SoundSequence;
+	public static synthetic fun copy$default (Lvideo/kernel/music/SoundSequence;Ljava/util/List;ILjava/lang/Object;)Lvideo/kernel/music/SoundSequence;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCues ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public final fun ordered ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class video/kernel/music/SoundSequenceValidation {
+}
+
+public final class video/kernel/music/SoundSequenceValidation$Invalid : video/kernel/music/SoundSequenceValidation {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lvideo/kernel/music/SoundSequenceValidation$Invalid;
+	public static synthetic fun copy$default (Lvideo/kernel/music/SoundSequenceValidation$Invalid;Ljava/util/List;ILjava/lang/Object;)Lvideo/kernel/music/SoundSequenceValidation$Invalid;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReasons ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/music/SoundSequenceValidation$Valid : video/kernel/music/SoundSequenceValidation {
+	public static final field INSTANCE Lvideo/kernel/music/SoundSequenceValidation$Valid;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/music/SoundSequenceValidator {
+	public static final field INSTANCE Lvideo/kernel/music/SoundSequenceValidator;
+	public final fun validate (Lvideo/kernel/music/SoundSequence;Lvideo/kernel/music/MusicLibrary;)Lvideo/kernel/music/SoundSequenceValidation;
+}
+
+public final class video/kernel/notes/SpeakerNoteBlock {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lvideo/kernel/notes/SpeakerNoteBlock;
+	public static synthetic fun copy$default (Lvideo/kernel/notes/SpeakerNoteBlock;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/notes/SpeakerNoteBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getText ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/notes/SpeakerNoteBlockParser {
+	public static final field BLOCK_DELIMITER Ljava/lang/String;
+	public static final field DEFAULT_HEADING_LEVEL I
+	public static final field DEFAULT_NOTE_MARKER Ljava/lang/String;
+	public static final field INSTANCE Lvideo/kernel/notes/SpeakerNoteBlockParser;
+	public final fun parse (Ljava/lang/String;ILjava/lang/String;)Ljava/util/List;
+	public static synthetic fun parse$default (Lvideo/kernel/notes/SpeakerNoteBlockParser;Ljava/lang/String;ILjava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class video/kernel/publish/ChapterLineParser {
+	public static final field INSTANCE Lvideo/kernel/publish/ChapterLineParser;
+	public final fun parse (Ljava/util/List;)Ljava/util/List;
+	public final fun parseLine (Ljava/lang/String;)Lvideo/kernel/publish/VideoChapter;
+}
+
+public final class video/kernel/publish/DisabledVideoPublisher : video/kernel/publish/VideoPublisher {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun publish (Lvideo/kernel/publish/VideoPublication;)Lvideo/kernel/publish/VideoPublicationResult;
+}
+
+public abstract interface class video/kernel/publish/HttpTransport {
+	public abstract fun send (Lvideo/kernel/publish/PublishHttpRequest;)Lvideo/kernel/publish/PublishHttpResponse;
+}
+
+public final class video/kernel/publish/PublishHttpRequest {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;[B)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;[BILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()[B
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;[B)Lvideo/kernel/publish/PublishHttpRequest;
+	public static synthetic fun copy$default (Lvideo/kernel/publish/PublishHttpRequest;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;[BILjava/lang/Object;)Lvideo/kernel/publish/PublishHttpRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBody ()[B
+	public final fun getHeaders ()Ljava/util/Map;
+	public final fun getMethod ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/publish/PublishHttpResponse {
+	public fun <init> (ILjava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun copy (ILjava/lang/String;Ljava/util/Map;)Lvideo/kernel/publish/PublishHttpResponse;
+	public static synthetic fun copy$default (Lvideo/kernel/publish/PublishHttpResponse;ILjava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lvideo/kernel/publish/PublishHttpResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBody ()Ljava/lang/String;
+	public final fun getHeaders ()Ljava/util/Map;
+	public final fun getStatusCode ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/publish/TikTokCredentials {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun canPublish ()Z
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lvideo/kernel/publish/TikTokCredentials;
+	public static synthetic fun copy$default (Lvideo/kernel/publish/TikTokCredentials;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/publish/TikTokCredentials;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccessToken ()Ljava/lang/String;
+	public final fun getOpenId ()Ljava/lang/String;
+	public final fun getPrivacyLevel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun missingFields ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/publish/TikTokCredentialsLoader {
+	public static final field INSTANCE Lvideo/kernel/publish/TikTokCredentialsLoader;
+	public final fun load (Ljava/io/File;)Lvideo/kernel/publish/TikTokCredentials;
+}
+
+public final class video/kernel/publish/TikTokPublication {
+	public fun <init> (Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/io/File;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lvideo/kernel/publish/TikTokPublication;
+	public static synthetic fun copy$default (Lvideo/kernel/publish/TikTokPublication;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lvideo/kernel/publish/TikTokPublication;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCaption ()Ljava/lang/String;
+	public final fun getHashtags ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getVideoFile ()Ljava/io/File;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class video/kernel/publish/TikTokPublicationResult {
+}
+
+public final class video/kernel/publish/TikTokPublicationResult$Degraded : video/kernel/publish/TikTokPublicationResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lvideo/kernel/publish/TikTokPublicationResult$Degraded;
+	public static synthetic fun copy$default (Lvideo/kernel/publish/TikTokPublicationResult$Degraded;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/publish/TikTokPublicationResult$Degraded;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/publish/TikTokPublicationResult$Failed : video/kernel/publish/TikTokPublicationResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lvideo/kernel/publish/TikTokPublicationResult$Failed;
+	public static synthetic fun copy$default (Lvideo/kernel/publish/TikTokPublicationResult$Failed;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/publish/TikTokPublicationResult$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/publish/TikTokPublicationResult$Published : video/kernel/publish/TikTokPublicationResult {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lvideo/kernel/publish/TikTokPublicationResult$Published;
+	public static synthetic fun copy$default (Lvideo/kernel/publish/TikTokPublicationResult$Published;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/publish/TikTokPublicationResult$Published;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPublishId ()Ljava/lang/String;
+	public final fun getStatus ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/publish/TikTokPublishCommand {
+	public static final field INIT_URL Ljava/lang/String;
+	public static final field INSTANCE Lvideo/kernel/publish/TikTokPublishCommand;
+	public static final field MAX_CHUNK J
+	public static final field MIN_CHUNK J
+	public static final field STATUS_URL Ljava/lang/String;
+	public final fun chunkSize (J)J
+	public final fun initRequest (Lvideo/kernel/publish/TikTokPublication;Lvideo/kernel/publish/TikTokCredentials;)Lvideo/kernel/publish/PublishHttpRequest;
+	public final fun parseInit (Lvideo/kernel/publish/PublishHttpResponse;)Lvideo/kernel/publish/TikTokPublishCommand$Init;
+	public final fun parseStatus (Ljava/lang/String;)Ljava/lang/String;
+	public final fun statusRequest (Ljava/lang/String;Lvideo/kernel/publish/TikTokCredentials;)Lvideo/kernel/publish/PublishHttpRequest;
+	public final fun uploadRequest (Ljava/lang/String;Lvideo/kernel/publish/TikTokPublication;JI)Lvideo/kernel/publish/PublishHttpRequest;
+}
+
+public final class video/kernel/publish/TikTokPublishCommand$Init {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lvideo/kernel/publish/TikTokPublishCommand$Init;
+	public static synthetic fun copy$default (Lvideo/kernel/publish/TikTokPublishCommand$Init;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/publish/TikTokPublishCommand$Init;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPublishId ()Ljava/lang/String;
+	public final fun getUploadUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/publish/VideoChapter {
+	public fun <init> (ILjava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;)Lvideo/kernel/publish/VideoChapter;
+	public static synthetic fun copy$default (Lvideo/kernel/publish/VideoChapter;ILjava/lang/String;ILjava/lang/Object;)Lvideo/kernel/publish/VideoChapter;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStartSeconds ()I
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/publish/VideoDescriptionComposer {
+	public static final field CHAPTERS_LABEL Ljava/lang/String;
+	public static final field INSTANCE Lvideo/kernel/publish/VideoDescriptionComposer;
+	public static final field LINKS_LABEL Ljava/lang/String;
+	public final fun chapterTimestamp (I)Ljava/lang/String;
+	public final fun compose (Lvideo/kernel/publish/VideoPublication;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun compose$default (Lvideo/kernel/publish/VideoDescriptionComposer;Lvideo/kernel/publish/VideoPublication;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun sanitize (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class video/kernel/publish/VideoLink {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lvideo/kernel/publish/VideoLink;
+	public static synthetic fun copy$default (Lvideo/kernel/publish/VideoLink;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/publish/VideoLink;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/publish/VideoLinks {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)Lvideo/kernel/publish/VideoLinks;
+	public static synthetic fun copy$default (Lvideo/kernel/publish/VideoLinks;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/publish/VideoLinks;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEntries ()Ljava/util/List;
+	public final fun getNextVideo ()Ljava/lang/String;
+	public final fun getPreviousVideo ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/publish/VideoPublication {
+	public fun <init> (Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lvideo/kernel/publish/VideoLinks;Lvideo/kernel/publish/VideoVisibility;Ljava/lang/String;Ljava/lang/String;ZLjava/io/File;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lvideo/kernel/publish/VideoLinks;Lvideo/kernel/publish/VideoVisibility;Ljava/lang/String;Ljava/lang/String;ZLjava/io/File;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/io/File;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()Z
+	public final fun component12 ()Ljava/io/File;
+	public final fun component13 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Lvideo/kernel/publish/VideoLinks;
+	public final fun component8 ()Lvideo/kernel/publish/VideoVisibility;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lvideo/kernel/publish/VideoLinks;Lvideo/kernel/publish/VideoVisibility;Ljava/lang/String;Ljava/lang/String;ZLjava/io/File;Ljava/lang/String;)Lvideo/kernel/publish/VideoPublication;
+	public static synthetic fun copy$default (Lvideo/kernel/publish/VideoPublication;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lvideo/kernel/publish/VideoLinks;Lvideo/kernel/publish/VideoVisibility;Ljava/lang/String;Ljava/lang/String;ZLjava/io/File;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/publish/VideoPublication;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategoryId ()Ljava/lang/String;
+	public final fun getChapters ()Ljava/util/List;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getHashtags ()Ljava/util/List;
+	public final fun getLanguageCode ()Ljava/lang/String;
+	public final fun getLinks ()Lvideo/kernel/publish/VideoLinks;
+	public final fun getMadeForKids ()Z
+	public final fun getPublishAt ()Ljava/lang/String;
+	public final fun getTags ()Ljava/util/List;
+	public final fun getThumbnailFile ()Ljava/io/File;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getVideoFile ()Ljava/io/File;
+	public final fun getVisibility ()Lvideo/kernel/publish/VideoVisibility;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/publish/VideoPublicationLimits {
+	public static final field DESCRIPTION_MAX_LENGTH I
+	public static final field INSTANCE Lvideo/kernel/publish/VideoPublicationLimits;
+	public static final field MIN_CHAPTERS I
+	public static final field MIN_CHAPTER_DURATION_SECONDS I
+	public static final field TAGS_TOTAL_MAX_LENGTH I
+	public static final field TITLE_MAX_LENGTH I
+	public final fun getFORBIDDEN_CHARS ()Ljava/util/Set;
+}
+
+public abstract interface class video/kernel/publish/VideoPublicationResult {
+}
+
+public final class video/kernel/publish/VideoPublicationResult$Degraded : video/kernel/publish/VideoPublicationResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lvideo/kernel/publish/VideoPublicationResult$Degraded;
+	public static synthetic fun copy$default (Lvideo/kernel/publish/VideoPublicationResult$Degraded;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/publish/VideoPublicationResult$Degraded;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/publish/VideoPublicationResult$Failed : video/kernel/publish/VideoPublicationResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lvideo/kernel/publish/VideoPublicationResult$Failed;
+	public static synthetic fun copy$default (Lvideo/kernel/publish/VideoPublicationResult$Failed;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/publish/VideoPublicationResult$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/publish/VideoPublicationResult$Published : video/kernel/publish/VideoPublicationResult {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lvideo/kernel/publish/VideoPublicationResult$Published;
+	public static synthetic fun copy$default (Lvideo/kernel/publish/VideoPublicationResult$Published;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/publish/VideoPublicationResult$Published;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUrl ()Ljava/lang/String;
+	public final fun getVideoId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/publish/VideoPublicationValidation {
+	public static final field Companion Lvideo/kernel/publish/VideoPublicationValidation$Companion;
+	public fun <init> (ZLjava/util/List;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (ZLjava/util/List;)Lvideo/kernel/publish/VideoPublicationValidation;
+	public static synthetic fun copy$default (Lvideo/kernel/publish/VideoPublicationValidation;ZLjava/util/List;ILjava/lang/Object;)Lvideo/kernel/publish/VideoPublicationValidation;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReasons ()Ljava/util/List;
+	public final fun getValid ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/publish/VideoPublicationValidation$Companion {
+	public final fun getVALID ()Lvideo/kernel/publish/VideoPublicationValidation;
+	public final fun invalid (Ljava/util/List;)Lvideo/kernel/publish/VideoPublicationValidation;
+	public final fun invalid ([Ljava/lang/String;)Lvideo/kernel/publish/VideoPublicationValidation;
+}
+
+public final class video/kernel/publish/VideoPublicationValidator {
+	public static final field INSTANCE Lvideo/kernel/publish/VideoPublicationValidator;
+	public final fun validate (Lvideo/kernel/publish/VideoPublication;)Lvideo/kernel/publish/VideoPublicationValidation;
+}
+
+public abstract interface class video/kernel/publish/VideoPublisher {
+	public abstract fun publish (Lvideo/kernel/publish/VideoPublication;)Lvideo/kernel/publish/VideoPublicationResult;
+}
+
+public final class video/kernel/publish/VideoVisibility : java/lang/Enum {
+	public static final field PRIVATE Lvideo/kernel/publish/VideoVisibility;
+	public static final field PUBLIC Lvideo/kernel/publish/VideoVisibility;
+	public static final field UNLISTED Lvideo/kernel/publish/VideoVisibility;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lvideo/kernel/publish/VideoVisibility;
+	public static fun values ()[Lvideo/kernel/publish/VideoVisibility;
+}
+
+public final class video/kernel/publish/YouTubeCredentials {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun canUpload ()Z
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lvideo/kernel/publish/YouTubeCredentials;
+	public static synthetic fun copy$default (Lvideo/kernel/publish/YouTubeCredentials;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/publish/YouTubeCredentials;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getApiKey ()Ljava/lang/String;
+	public final fun getChannelId ()Ljava/lang/String;
+	public final fun getClientId ()Ljava/lang/String;
+	public final fun getClientSecret ()Ljava/lang/String;
+	public final fun getRefreshToken ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun missingUploadFields ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/publish/YouTubeCredentialsLoader {
+	public static final field INSTANCE Lvideo/kernel/publish/YouTubeCredentialsLoader;
+	public final fun load (Ljava/io/File;)Lvideo/kernel/publish/YouTubeCredentials;
+	public final fun parse (Ljava/lang/String;)Ljava/util/Map;
+}
+
+public final class video/kernel/publish/YouTubePublishCommand {
+	public static final field INSTANCE Lvideo/kernel/publish/YouTubePublishCommand;
+	public static final field THUMBNAIL_SET_URL Ljava/lang/String;
+	public static final field TOKEN_URL Ljava/lang/String;
+	public static final field UPLOAD_INIT_URL Ljava/lang/String;
+	public final fun contentRequest (Ljava/lang/String;Ljava/io/File;)Lvideo/kernel/publish/PublishHttpRequest;
+	public final fun initRequest (Ljava/lang/String;Lvideo/kernel/publish/VideoPublication;)Lvideo/kernel/publish/PublishHttpRequest;
+	public final fun metadataJson (Lvideo/kernel/publish/VideoPublication;)Ljava/lang/String;
+	public final fun parseAccessToken (Ljava/lang/String;)Ljava/lang/String;
+	public final fun parseVideoId (Ljava/lang/String;)Ljava/lang/String;
+	public final fun privacyStatus (Lvideo/kernel/publish/VideoVisibility;)Ljava/lang/String;
+	public final fun thumbnailRequest (Ljava/lang/String;Ljava/lang/String;Ljava/io/File;)Lvideo/kernel/publish/PublishHttpRequest;
+	public final fun tokenRequestBody (Lvideo/kernel/publish/YouTubeCredentials;)Ljava/lang/String;
+	public final fun watchUrl (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract interface class video/kernel/segment/SegmentSource {
+	public abstract fun name ()Ljava/lang/String;
+	public abstract fun segments (Ljava/io/File;)Ljava/util/List;
+}
+
+public final class video/kernel/segment/VideoKind : java/lang/Enum {
+	public static final field ANIMATION Lvideo/kernel/segment/VideoKind;
+	public static final field VISUAL Lvideo/kernel/segment/VideoKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lvideo/kernel/segment/VideoKind;
+	public static fun values ()[Lvideo/kernel/segment/VideoKind;
+}
+
+public final class video/kernel/segment/VideoScript {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lvideo/kernel/segment/VideoScript;
+	public static synthetic fun copy$default (Lvideo/kernel/segment/VideoScript;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lvideo/kernel/segment/VideoScript;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getSegments ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/segment/VideoSegment {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;Lvideo/kernel/segment/VideoKind;Ljava/lang/String;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;Lvideo/kernel/segment/VideoKind;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lvideo/kernel/segment/VideoKind;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;Lvideo/kernel/segment/VideoKind;Ljava/lang/String;)Lvideo/kernel/segment/VideoSegment;
+	public static synthetic fun copy$default (Lvideo/kernel/segment/VideoSegment;ILjava/lang/String;Ljava/lang/String;Lvideo/kernel/segment/VideoKind;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/segment/VideoSegment;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIndex ()I
+	public final fun getKind ()Lvideo/kernel/segment/VideoKind;
+	public final fun getManimScene ()Ljava/lang/String;
+	public final fun getNarration ()Ljava/lang/String;
+	public final fun getScene ()Ljava/lang/String;
+	public final fun getSpeakerNote ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/voice/Alignment {
+	public fun <init> (ILjava/util/List;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (ILjava/util/List;)Lvideo/kernel/voice/Alignment;
+	public static synthetic fun copy$default (Lvideo/kernel/voice/Alignment;ILjava/util/List;ILjava/lang/Object;)Lvideo/kernel/voice/Alignment;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDistance ()I
+	public final fun getOperations ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/voice/AlignmentOp {
+	public fun <init> (Lvideo/kernel/voice/OpKind;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Lvideo/kernel/voice/OpKind;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Lvideo/kernel/voice/OpKind;Ljava/lang/String;Ljava/lang/String;)Lvideo/kernel/voice/AlignmentOp;
+	public static synthetic fun copy$default (Lvideo/kernel/voice/AlignmentOp;Lvideo/kernel/voice/OpKind;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/voice/AlignmentOp;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHypothesis ()Ljava/lang/String;
+	public final fun getKind ()Lvideo/kernel/voice/OpKind;
+	public final fun getReference ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/voice/FidelityScorer {
+	public static final field INSTANCE Lvideo/kernel/voice/FidelityScorer;
+	public final fun score (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lvideo/kernel/voice/VoiceScore;
+	public final fun score (Ljava/util/List;Ljava/util/List;)Lvideo/kernel/voice/VoiceScore;
+	public static synthetic fun score$default (Lvideo/kernel/voice/FidelityScorer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/voice/VoiceScore;
+}
+
+public final class video/kernel/voice/NumberSpeller {
+	public static final field INSTANCE Lvideo/kernel/voice/NumberSpeller;
+	public final fun french (J)Ljava/lang/String;
+	public final fun spell (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun spell$default (Lvideo/kernel/voice/NumberSpeller;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class video/kernel/voice/OpKind : java/lang/Enum {
+	public static final field DELETE Lvideo/kernel/voice/OpKind;
+	public static final field INSERT Lvideo/kernel/voice/OpKind;
+	public static final field MATCH Lvideo/kernel/voice/OpKind;
+	public static final field SUBSTITUTE Lvideo/kernel/voice/OpKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lvideo/kernel/voice/OpKind;
+	public static fun values ()[Lvideo/kernel/voice/OpKind;
+}
+
+public final class video/kernel/voice/SnrEstimator {
+	public static final field INSTANCE Lvideo/kernel/voice/SnrEstimator;
+	public static final field VOICE_PERCENTILE D
+	public final fun estimate ([D)D
+}
+
+public final class video/kernel/voice/TextNormalizer {
+	public static final field INSTANCE Lvideo/kernel/voice/TextNormalizer;
+	public final fun normalize (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class video/kernel/voice/TtsHttpResponse {
+	public fun <init> (I[B)V
+	public synthetic fun <init> (I[BILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()[B
+	public final fun copy (I[B)Lvideo/kernel/voice/TtsHttpResponse;
+	public static synthetic fun copy$default (Lvideo/kernel/voice/TtsHttpResponse;I[BILjava/lang/Object;)Lvideo/kernel/voice/TtsHttpResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBody ()[B
+	public final fun getStatusCode ()I
+	public fun hashCode ()I
+	public final fun isSuccess ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class video/kernel/voice/TtsHttpTransport {
+	public abstract fun post (Ljava/lang/String;Ljava/util/Map;[B)Lvideo/kernel/voice/TtsHttpResponse;
+}
+
+public final class video/kernel/voice/VoiceCatalog {
+	public fun <init> ()V
+	public fun <init> (ILjava/util/List;)V
+	public synthetic fun <init> (ILjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun byLanguage (Ljava/lang/String;)Ljava/util/List;
+	public final fun byTier (Lvideo/kernel/voice/VoiceTier;)Ljava/util/List;
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (ILjava/util/List;)Lvideo/kernel/voice/VoiceCatalog;
+	public static synthetic fun copy$default (Lvideo/kernel/voice/VoiceCatalog;ILjava/util/List;ILjava/lang/Object;)Lvideo/kernel/voice/VoiceCatalog;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun find (Ljava/lang/String;)Lvideo/kernel/voice/VoiceSpec;
+	public final fun getSchemaVersion ()I
+	public final fun getVoices ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun local ()Ljava/util/List;
+	public final fun neural ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/voice/VoiceMapping {
+	public static final field INSTANCE Lvideo/kernel/voice/VoiceMapping;
+	public final fun codeByEspeakVoice (Ljava/lang/String;)Ljava/lang/String;
+	public final fun codeByPiperModel (Ljava/lang/String;)Ljava/lang/String;
+	public final fun espeakVoice (Ljava/lang/String;)Ljava/lang/String;
+	public final fun piperModel (Ljava/lang/String;)Ljava/lang/String;
+	public final fun supportedCodes ()Ljava/util/Set;
+	public final fun voiceCatalog ()Lvideo/kernel/voice/VoiceCatalog;
+}
+
+public final class video/kernel/voice/VoiceQualityGate {
+	public static final field INSTANCE Lvideo/kernel/voice/VoiceQualityGate;
+	public final fun evaluate (Lvideo/kernel/voice/VoiceScore;Ljava/lang/Double;Lvideo/kernel/voice/VoiceQualityThresholds;)Lvideo/kernel/voice/VoiceQualityVerdict;
+	public static synthetic fun evaluate$default (Lvideo/kernel/voice/VoiceQualityGate;Lvideo/kernel/voice/VoiceScore;Ljava/lang/Double;Lvideo/kernel/voice/VoiceQualityThresholds;ILjava/lang/Object;)Lvideo/kernel/voice/VoiceQualityVerdict;
+}
+
+public final class video/kernel/voice/VoiceQualityThresholds {
+	public fun <init> ()V
+	public fun <init> (DD)V
+	public synthetic fun <init> (DDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun copy (DD)Lvideo/kernel/voice/VoiceQualityThresholds;
+	public static synthetic fun copy$default (Lvideo/kernel/voice/VoiceQualityThresholds;DDILjava/lang/Object;)Lvideo/kernel/voice/VoiceQualityThresholds;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxWordErrorRate ()D
+	public final fun getMinSnrDb ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class video/kernel/voice/VoiceQualityVerdict {
+}
+
+public final class video/kernel/voice/VoiceQualityVerdict$Degraded : video/kernel/voice/VoiceQualityVerdict {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lvideo/kernel/voice/VoiceQualityVerdict$Degraded;
+	public static synthetic fun copy$default (Lvideo/kernel/voice/VoiceQualityVerdict$Degraded;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/voice/VoiceQualityVerdict$Degraded;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/voice/VoiceQualityVerdict$Fail : video/kernel/voice/VoiceQualityVerdict {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lvideo/kernel/voice/VoiceQualityVerdict$Fail;
+	public static synthetic fun copy$default (Lvideo/kernel/voice/VoiceQualityVerdict$Fail;Ljava/util/List;ILjava/lang/Object;)Lvideo/kernel/voice/VoiceQualityVerdict$Fail;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReasons ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/voice/VoiceQualityVerdict$Pass : video/kernel/voice/VoiceQualityVerdict {
+	public static final field INSTANCE Lvideo/kernel/voice/VoiceQualityVerdict$Pass;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/voice/VoiceScore {
+	public fun <init> (DIII)V
+	public final fun component1 ()D
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun copy (DIII)Lvideo/kernel/voice/VoiceScore;
+	public static synthetic fun copy$default (Lvideo/kernel/voice/VoiceScore;DIIIILjava/lang/Object;)Lvideo/kernel/voice/VoiceScore;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDistance ()I
+	public final fun getHypothesisWordCount ()I
+	public final fun getReferenceWordCount ()I
+	public final fun getSurplus ()I
+	public final fun getWordErrorRate ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class video/kernel/voice/VoiceSelection {
+}
+
+public final class video/kernel/voice/VoiceSelection$Rejected : video/kernel/voice/VoiceSelection {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lvideo/kernel/voice/VoiceSelection$Rejected;
+	public static synthetic fun copy$default (Lvideo/kernel/voice/VoiceSelection$Rejected;Ljava/lang/String;ILjava/lang/Object;)Lvideo/kernel/voice/VoiceSelection$Rejected;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/voice/VoiceSelection$Selected : video/kernel/voice/VoiceSelection {
+	public fun <init> (Lvideo/kernel/voice/VoiceSpec;)V
+	public final fun component1 ()Lvideo/kernel/voice/VoiceSpec;
+	public final fun copy (Lvideo/kernel/voice/VoiceSpec;)Lvideo/kernel/voice/VoiceSelection$Selected;
+	public static synthetic fun copy$default (Lvideo/kernel/voice/VoiceSelection$Selected;Lvideo/kernel/voice/VoiceSpec;ILjava/lang/Object;)Lvideo/kernel/voice/VoiceSelection$Selected;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getVoice ()Lvideo/kernel/voice/VoiceSpec;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/voice/VoiceSelector {
+	public static final field INSTANCE Lvideo/kernel/voice/VoiceSelector;
+	public final fun select (Lvideo/kernel/voice/VoiceCatalog;Ljava/lang/String;Ljava/lang/String;Z)Lvideo/kernel/voice/VoiceSelection;
+	public static synthetic fun select$default (Lvideo/kernel/voice/VoiceSelector;Lvideo/kernel/voice/VoiceCatalog;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Lvideo/kernel/voice/VoiceSelection;
+}
+
+public final class video/kernel/voice/VoiceSpec {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcontracts/i18n/SupportedLanguage;Ljava/lang/String;Lvideo/kernel/voice/VoiceTier;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcontracts/i18n/SupportedLanguage;Ljava/lang/String;Lvideo/kernel/voice/VoiceTier;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcontracts/i18n/SupportedLanguage;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Lvideo/kernel/voice/VoiceTier;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcontracts/i18n/SupportedLanguage;Ljava/lang/String;Lvideo/kernel/voice/VoiceTier;)Lvideo/kernel/voice/VoiceSpec;
+	public static synthetic fun copy$default (Lvideo/kernel/voice/VoiceSpec;Ljava/lang/String;Ljava/lang/String;Lcontracts/i18n/SupportedLanguage;Ljava/lang/String;Lvideo/kernel/voice/VoiceTier;ILjava/lang/Object;)Lvideo/kernel/voice/VoiceSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCloud ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLanguage ()Lcontracts/i18n/SupportedLanguage;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNeural ()Z
+	public final fun getProvider ()Ljava/lang/String;
+	public final fun getTier ()Lvideo/kernel/voice/VoiceTier;
+	public fun hashCode ()I
+	public final fun speaks (Ljava/lang/String;)Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/kernel/voice/VoiceTier : java/lang/Enum {
+	public static final field CLOUD Lvideo/kernel/voice/VoiceTier;
+	public static final field FORMANT Lvideo/kernel/voice/VoiceTier;
+	public static final field NEURAL Lvideo/kernel/voice/VoiceTier;
+	public final fun getCloud ()Z
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getNeural ()Z
+	public static fun valueOf (Ljava/lang/String;)Lvideo/kernel/voice/VoiceTier;
+	public static fun values ()[Lvideo/kernel/voice/VoiceTier;
+}
+
+public final class video/kernel/voice/WordAligner {
+	public static final field INSTANCE Lvideo/kernel/voice/WordAligner;
+	public final fun align (Ljava/util/List;Ljava/util/List;)Lvideo/kernel/voice/Alignment;
+}
+

@@ -11,7 +11,7 @@ package video.kernel.publish
  * @property headers request headers.
  * @property body    raw request body bytes (empty for a body-less request).
  */
-data class PublishHttpRequest(
+public data class PublishHttpRequest(
     val method: String,
     val url: String,
     val headers: Map<String, String> = emptyMap(),
@@ -34,7 +34,7 @@ data class PublishHttpRequest(
  * Response headers are exposed because the resumable upload session URL is
  * returned in the `Location` header of the init response.
  */
-data class PublishHttpResponse(
+public data class PublishHttpResponse(
     val statusCode: Int,
     val body: String = "",
     val headers: Map<String, String> = emptyMap(),
@@ -45,6 +45,6 @@ data class PublishHttpResponse(
  * unit tests inject a fake that returns canned responses, so **no test ever
  * touches the network**.
  */
-fun interface HttpTransport {
-    fun send(request: PublishHttpRequest): PublishHttpResponse
+public fun interface HttpTransport {
+    public fun send(request: PublishHttpRequest): PublishHttpResponse
 }

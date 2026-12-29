@@ -9,9 +9,9 @@ package video.auth
  * disturbing any other line** (comments, apiKey, channelId, …). Pure — no I/O;
  * the caller owns file reading/writing.
  */
-object CredentialsFileRewriter {
+public object CredentialsFileRewriter {
     /** Returns [content] with its `refreshToken:` value set to [refreshToken]. */
-    fun withRefreshToken(
+    public fun withRefreshToken(
         content: String,
         refreshToken: String,
     ): String {
@@ -26,16 +26,16 @@ object CredentialsFileRewriter {
     }
 
     /** Reads the `clientId` value, or `null` when absent/blank. */
-    fun clientId(content: String): String? = field(content, "clientId")
+    public fun clientId(content: String): String? = field(content, "clientId")
 
     /** Reads the `clientSecret` value, or `null` when absent/blank. */
-    fun clientSecret(content: String): String? = field(content, "clientSecret")
+    public fun clientSecret(content: String): String? = field(content, "clientSecret")
 
     /** Reads the `refreshToken` value, or `null` when absent/blank. */
-    fun refreshToken(content: String): String? = field(content, "refreshToken")
+    public fun refreshToken(content: String): String? = field(content, "refreshToken")
 
     /** Reads the `channelId` value, or `null` when absent/blank. */
-    fun channelId(content: String): String? = field(content, "channelId")
+    public fun channelId(content: String): String? = field(content, "channelId")
 
     private fun field(
         content: String,

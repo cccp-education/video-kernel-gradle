@@ -12,8 +12,8 @@ package video.kernel.voice
  * Never throws: a transport failure yields a negative status so the caller
  * degrades instead of crashing the build.
  */
-fun interface TtsHttpTransport {
-    fun post(
+public fun interface TtsHttpTransport {
+    public fun post(
         url: String,
         headers: Map<String, String>,
         body: ByteArray,
@@ -21,7 +21,7 @@ fun interface TtsHttpTransport {
 }
 
 /** Outcome of a cloud TTS HTTP call: an HTTP status and the raw audio bytes. */
-data class TtsHttpResponse(
+public data class TtsHttpResponse(
     val statusCode: Int,
     val body: ByteArray = ByteArray(0),
 ) {

@@ -1,25 +1,28 @@
-= PROMPT_REPRISE — youtube-auth-plugin (Session 008 TERMINÉE → 009)
-:session: 010
+= PROMPT_REPRISE — youtube-auth-plugin (Session 010 TERMINÉE → 011)
+:session: 011
 :date: 2026-12-29
 :borough: video-kernel — module `youtube-auth-plugin`
-:session_precedente: 009 — CNV-21-5 adoption conventions 0.0.57 + settings plugin `build.workspace` ✅
+:session_precedente: 010 — CNV-21-4 adoption convention `quality` ✅
 _note_ : fichier canonique `.agents/PROMPT_REPRISE.adoc`.
 
-== Session 009 (TERMINÉE) — 2026-12-29
+== Session 010 (TERMINÉE) — 2026-12-29
 
-* `settings.gradle.kts` : settings plugin `education.cccp.build.workspace`
-  `0.0.57` (`workspaceConventions` : `catalogVersion = "0.0.268"`,
-  `jitpackCatalogVersion = "0.0.136"`, `jitpackConventionsVersion = "0.0.19"`,
-  `projectName = "youtube-auth-plugin"`) ; `nmcpSettings` tolérant conservé.
-  Canal, dépôts DRM, catalogue `ws`, shim et `rootProject.name` supprimés.
-* `build.gradle.kts` : `id("org.jetbrains.kotlin.jvm")` sans version ;
-  conventions `education.cccp.build.*` sans version ; `plugin-publish` versionné ;
-  plateforme centrale `workspace-bom` `0.0.251 → 0.0.268` (JitPack `0.0.251`
-  conservée).
+* `build.gradle.kts` : ajout de `id("education.cccp.build.quality")` dans
+  `plugins {}` (aucun autre changement).
+* Explicit API strict (`compileKotlin`, `src/main/kotlin`, 13 fichiers) :
+  **93** `public` explicites. Aucun changement de comportement.
+* Aucun warning Kotlin avec `allWarningsAsErrors = true` (main, test,
+  functionalTest).
+* ABI : `api/youtube-auth-plugin.api` (277 lignes, `updateKotlinAbi`).
+* Lockfiles (`dependencies --write-locks`) : `gradle.lockfile` +
+  `settings-gradle.lockfile` (`workspace-catalog:0.0.268`) dans le sous-build.
 * Local = Build : `compileKotlin compileTestKotlin compileFunctionalTestKotlin
-  ktlintCheck validatePlugins` ✅. Aucun test/check/build local, zéro publication,
-  zéro tag, zéro bump. Surface consommateur **non** modifiée.
-* Rapport : `.agents/sessions/009-cnv-21-5-adoption-conventions.adoc`.
+  ktlintCheck validatePlugins checkKotlinAbi` ✅ ; `verifyChannel` +
+  `verifyNoDeprecatedBuildScripts` ✅. `PublishedKotlinStdBoundaryTest` inchangé.
+* Aucun test/check/build local, zéro publication, zéro tag, zéro bump.
+* Surface consommateur modifiée ? **non**.
+* CI manuelle `test.yml` (job `youtube-auth`) : run à consigner (rapport 010).
+* Rapport : `.agents/sessions/010-cnv-21-4-quality-adoption.adoc`.
 
 == État
 
@@ -27,7 +30,7 @@ _note_ : fichier canonique `.agents/PROMPT_REPRISE.adoc`.
 * Déploiement YouTube réel **bloqué** : verrou Google + `refreshToken` vide dans
   les `youtube.yaml` des consommateurs.
 
-== Mission Session 010 — au choix pilote
+== Mission Session 011 — au choix pilote
 
 . Reprise du consentement quand le lien Google arrive (voir rapport 005).
 . Consommer le backlog du module ; prochains bumps en `0.0.z`.
@@ -39,3 +42,7 @@ _note_ : fichier canonique `.agents/PROMPT_REPRISE.adoc`.
 * Client OAuth : **Desktop app** recommandé (loopback sans déclaration).
 * `PublishedKotlinStdBoundaryTest` lit `build.gradle.kts` : garder le BOM en
   `compileOnly(platform(...))` et la stdlib en `compileOnly(kotlin("stdlib-jdk8"))`.
+* Convention `quality` : explicit API strict sur `compileKotlin` (nouveau
+  `public` du main = `public` + type explicite), `allWarningsAsErrors` toutes
+  compilations (main/test/functionalTest), ABI gelée
+  (`api/youtube-auth-plugin.api`), dépendances lockées.

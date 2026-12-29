@@ -1,0 +1,277 @@
+public final class video/auth/CredentialsFileRewriter {
+	public static final field INSTANCE Lvideo/auth/CredentialsFileRewriter;
+	public final fun channelId (Ljava/lang/String;)Ljava/lang/String;
+	public final fun clientId (Ljava/lang/String;)Ljava/lang/String;
+	public final fun clientSecret (Ljava/lang/String;)Ljava/lang/String;
+	public final fun refreshToken (Ljava/lang/String;)Ljava/lang/String;
+	public final fun withRefreshToken (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract class video/auth/ObtainYouTubeRefreshTokenTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getBrowserExecutable ()Lorg/gradle/api/provider/Property;
+	public abstract fun getBrowserProfileDir ()Lorg/gradle/api/provider/Property;
+	public abstract fun getCredentialsFile ()Lorg/gradle/api/provider/Property;
+	public abstract fun getExchanger ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFreshBrowserProfile ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOpenBrowser ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPort ()Lorg/gradle/api/provider/Property;
+	public abstract fun getReceiver ()Lorg/gradle/api/provider/Property;
+	public abstract fun getScope ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTimeoutSeconds ()Lorg/gradle/api/provider/Property;
+	public final fun obtain ()V
+}
+
+public abstract class video/auth/VerifyYouTubeCredentialsTask : org/gradle/api/DefaultTask {
+	public static final field CHANNELS_LIST_URL Ljava/lang/String;
+	public static final field Companion Lvideo/auth/VerifyYouTubeCredentialsTask$Companion;
+	public fun <init> ()V
+	public abstract fun getChannelTransport ()Lorg/gradle/api/provider/Property;
+	public abstract fun getCredentialsFile ()Lorg/gradle/api/provider/Property;
+	public abstract fun getExchanger ()Lorg/gradle/api/provider/Property;
+	public abstract fun getExpectedChannelId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getStrict ()Lorg/gradle/api/provider/Property;
+	public final fun verify ()V
+}
+
+public final class video/auth/VerifyYouTubeCredentialsTask$Companion {
+}
+
+public abstract class video/auth/YouTubeAuthExtension {
+	public fun <init> ()V
+	public abstract fun getBrowserExecutable ()Lorg/gradle/api/provider/Property;
+	public abstract fun getBrowserProfileDir ()Lorg/gradle/api/provider/Property;
+	public abstract fun getChannelTransport ()Lorg/gradle/api/provider/Property;
+	public abstract fun getCredentialsFile ()Lorg/gradle/api/provider/Property;
+	public abstract fun getExchanger ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFreshBrowserProfile ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOpenBrowser ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPort ()Lorg/gradle/api/provider/Property;
+	public abstract fun getReceiver ()Lorg/gradle/api/provider/Property;
+	public abstract fun getScope ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTimeoutSeconds ()Lorg/gradle/api/provider/Property;
+	public abstract fun getVerifyChannelId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getVerifyStrict ()Lorg/gradle/api/provider/Property;
+}
+
+public final class video/auth/YouTubeAuthPlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+
+public final class video/auth/YouTubeChannel {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lvideo/auth/YouTubeChannel;
+	public static synthetic fun copy$default (Lvideo/auth/YouTubeChannel;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lvideo/auth/YouTubeChannel;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/auth/YouTubeChannelCheck {
+	public fun <init> (Ljava/lang/String;Lvideo/auth/YouTubeChannel;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lvideo/auth/YouTubeChannel;
+	public final fun copy (Ljava/lang/String;Lvideo/auth/YouTubeChannel;)Lvideo/auth/YouTubeChannelCheck;
+	public static synthetic fun copy$default (Lvideo/auth/YouTubeChannelCheck;Ljava/lang/String;Lvideo/auth/YouTubeChannel;ILjava/lang/Object;)Lvideo/auth/YouTubeChannelCheck;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActual ()Lvideo/auth/YouTubeChannel;
+	public final fun getExpectedChannelId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isConfigured ()Z
+	public final fun matches ()Z
+	public final fun summary ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/auth/YouTubeChannelProbe {
+	public static final field INSTANCE Lvideo/auth/YouTubeChannelProbe;
+	public final fun parse (Ljava/lang/String;)Lvideo/auth/YouTubeChannel;
+}
+
+public final class video/auth/YouTubeConsentUrl {
+	public static final field AUTH_ENDPOINT Ljava/lang/String;
+	public static final field INSTANCE Lvideo/auth/YouTubeConsentUrl;
+	public static final field YOUTUBE_UPLOAD_SCOPE Ljava/lang/String;
+	public final fun build (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun build$default (Lvideo/auth/YouTubeConsentUrl;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun loopbackRedirect (I)Ljava/lang/String;
+}
+
+public final class video/auth/YouTubeRefreshRequest {
+	public static final field INSTANCE Lvideo/auth/YouTubeRefreshRequest;
+	public final fun form (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/Map;
+}
+
+public final class video/auth/YouTubeTokenParser {
+	public static final field INSTANCE Lvideo/auth/YouTubeTokenParser;
+	public final fun parse (Ljava/lang/String;)Lvideo/auth/YouTubeTokenResponse;
+}
+
+public final class video/auth/YouTubeTokenResponse {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lvideo/auth/YouTubeTokenResponse;
+	public static synthetic fun copy$default (Lvideo/auth/YouTubeTokenResponse;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lvideo/auth/YouTubeTokenResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccessToken ()Ljava/lang/String;
+	public final fun getError ()Ljava/lang/String;
+	public final fun getErrorDescription ()Ljava/lang/String;
+	public final fun getRefreshToken ()Ljava/lang/String;
+	public final fun hasRefreshToken ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/auth/oauth/BrowserExecutableResolver {
+	public static final field INSTANCE Lvideo/auth/oauth/BrowserExecutableResolver;
+	public final fun candidates (Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun candidates$default (Lvideo/auth/oauth/BrowserExecutableResolver;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+	public final fun defaultProbe (Ljava/lang/String;)Z
+	public final fun resolve (Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function1;)Ljava/lang/String;
+}
+
+public final class video/auth/oauth/BrowserLaunchOptions {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/io/File;ZLjava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/io/File;ZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/io/File;
+	public final fun component3 ()Z
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/io/File;ZLjava/util/List;)Lvideo/auth/oauth/BrowserLaunchOptions;
+	public static synthetic fun copy$default (Lvideo/auth/oauth/BrowserLaunchOptions;Ljava/lang/String;Ljava/io/File;ZLjava/util/List;ILjava/lang/Object;)Lvideo/auth/oauth/BrowserLaunchOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExecutable ()Ljava/lang/String;
+	public final fun getExtraArgs ()Ljava/util/List;
+	public final fun getFreshProfile ()Z
+	public final fun getProfileDir ()Ljava/io/File;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class video/auth/oauth/BrowserLaunchResult {
+}
+
+public final class video/auth/oauth/BrowserLaunchResult$OpenedInDefaultBrowser : video/auth/oauth/BrowserLaunchResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lvideo/auth/oauth/BrowserLaunchResult$OpenedInDefaultBrowser;
+	public static synthetic fun copy$default (Lvideo/auth/oauth/BrowserLaunchResult$OpenedInDefaultBrowser;Ljava/lang/String;ILjava/lang/Object;)Lvideo/auth/oauth/BrowserLaunchResult$OpenedInDefaultBrowser;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBrowser ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/auth/oauth/BrowserLaunchResult$OpenedInIsolatedProfile : video/auth/oauth/BrowserLaunchResult {
+	public fun <init> (Ljava/lang/String;Ljava/io/File;Z)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/io/File;
+	public final fun component3 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/io/File;Z)Lvideo/auth/oauth/BrowserLaunchResult$OpenedInIsolatedProfile;
+	public static synthetic fun copy$default (Lvideo/auth/oauth/BrowserLaunchResult$OpenedInIsolatedProfile;Ljava/lang/String;Ljava/io/File;ZILjava/lang/Object;)Lvideo/auth/oauth/BrowserLaunchResult$OpenedInIsolatedProfile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEphemeral ()Z
+	public final fun getExecutable ()Ljava/lang/String;
+	public final fun getProfileDir ()Ljava/io/File;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/auth/oauth/BrowserLaunchResult$Unavailable : video/auth/oauth/BrowserLaunchResult {
+	public static final field INSTANCE Lvideo/auth/oauth/BrowserLaunchResult$Unavailable;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class video/auth/oauth/BrowserLauncher {
+	public static final field INSTANCE Lvideo/auth/oauth/BrowserLauncher;
+	public final fun open (Ljava/lang/String;Lvideo/auth/oauth/BrowserLaunchOptions;)Lvideo/auth/oauth/BrowserLaunchResult;
+	public static synthetic fun open$default (Lvideo/auth/oauth/BrowserLauncher;Ljava/lang/String;Lvideo/auth/oauth/BrowserLaunchOptions;ILjava/lang/Object;)Lvideo/auth/oauth/BrowserLaunchResult;
+}
+
+public final class video/auth/oauth/ChromiumLaunchCommand {
+	public static final field INSTANCE Lvideo/auth/oauth/ChromiumLaunchCommand;
+	public static final field USER_DATA_DIR Ljava/lang/String;
+	public final fun build (Ljava/lang/String;Ljava/io/File;Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
+	public static synthetic fun build$default (Lvideo/auth/oauth/ChromiumLaunchCommand;Ljava/lang/String;Ljava/io/File;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
+	public final fun getISOLATION_FLAGS ()Ljava/util/List;
+}
+
+public final class video/auth/oauth/GoogleTokenExchanger {
+	public static final field Companion Lvideo/auth/oauth/GoogleTokenExchanger$Companion;
+	public static final field TOKEN_ENDPOINT Ljava/lang/String;
+	public fun <init> ()V
+	public fun <init> (Lvideo/auth/oauth/HttpFormPoster;)V
+	public synthetic fun <init> (Lvideo/auth/oauth/HttpFormPoster;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun exchange (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun refresh (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class video/auth/oauth/GoogleTokenExchanger$Companion {
+}
+
+public abstract interface class video/auth/oauth/HttpFormPoster {
+	public abstract fun post (Ljava/lang/String;Ljava/util/Map;)Ljava/lang/String;
+}
+
+public final class video/auth/oauth/JdkHttpFormPoster : video/auth/oauth/HttpFormPoster {
+	public fun <init> ()V
+	public fun <init> (Ljava/time/Duration;)V
+	public synthetic fun <init> (Ljava/time/Duration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun post (Ljava/lang/String;Ljava/util/Map;)Ljava/lang/String;
+}
+
+public final class video/auth/oauth/JdkJsonGetTransport : video/auth/oauth/JsonGetTransport {
+	public fun <init> ()V
+	public fun <init> (Ljava/time/Duration;)V
+	public synthetic fun <init> (Ljava/time/Duration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun get (Ljava/lang/String;Ljava/lang/String;)Lvideo/auth/oauth/JsonGetResponse;
+}
+
+public final class video/auth/oauth/JsonGetResponse {
+	public fun <init> (ILjava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;)Lvideo/auth/oauth/JsonGetResponse;
+	public static synthetic fun copy$default (Lvideo/auth/oauth/JsonGetResponse;ILjava/lang/String;ILjava/lang/Object;)Lvideo/auth/oauth/JsonGetResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBody ()Ljava/lang/String;
+	public final fun getStatusCode ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class video/auth/oauth/JsonGetTransport {
+	public abstract fun get (Ljava/lang/String;Ljava/lang/String;)Lvideo/auth/oauth/JsonGetResponse;
+}
+
+public final class video/auth/oauth/LoopbackOAuthReceiver : video/auth/oauth/OAuthRedirectReceiver {
+	public static final field Companion Lvideo/auth/oauth/LoopbackOAuthReceiver$Companion;
+	public fun <init> ()V
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun awaitCode (IJ)Ljava/lang/String;
+}
+
+public final class video/auth/oauth/LoopbackOAuthReceiver$Companion {
+	public final fun parseQuery (Ljava/lang/String;)Ljava/util/Map;
+}
+
+public abstract interface class video/auth/oauth/OAuthRedirectReceiver {
+	public abstract fun awaitCode (IJ)Ljava/lang/String;
+}
+

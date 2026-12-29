@@ -7,7 +7,7 @@ package video.kernel.voice
  * @property schemaVersion manifest schema version (`>= 1`).
  * @property voices all declared voices, in no particular order.
  */
-data class VoiceCatalog(
+public data class VoiceCatalog(
     val schemaVersion: Int = 1,
     val voices: List<VoiceSpec> = emptyList(),
 ) {
@@ -19,17 +19,17 @@ data class VoiceCatalog(
     }
 
     /** The voice with [id], or `null`. */
-    fun find(id: String): VoiceSpec? = voices.firstOrNull { it.id == id.trim() }
+    public fun find(id: String): VoiceSpec? = voices.firstOrNull { it.id == id.trim() }
 
     /** Voices that speak [languageCode] (case-insensitive), document order preserved. */
-    fun byLanguage(languageCode: String): List<VoiceSpec> = voices.filter { it.speaks(languageCode) }
+    public fun byLanguage(languageCode: String): List<VoiceSpec> = voices.filter { it.speaks(languageCode) }
 
     /** Voices of [tier], document order preserved. */
-    fun byTier(tier: VoiceTier): List<VoiceSpec> = voices.filter { it.tier == tier }
+    public fun byTier(tier: VoiceTier): List<VoiceSpec> = voices.filter { it.tier == tier }
 
     /** Neural voices (local or cloud). */
-    fun neural(): List<VoiceSpec> = voices.filter { it.neural }
+    public fun neural(): List<VoiceSpec> = voices.filter { it.neural }
 
     /** Voices served locally (no metering). */
-    fun local(): List<VoiceSpec> = voices.filter { !it.cloud }
+    public fun local(): List<VoiceSpec> = voices.filter { !it.cloud }
 }

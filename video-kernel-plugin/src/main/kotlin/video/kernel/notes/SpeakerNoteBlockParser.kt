@@ -15,7 +15,7 @@ package video.kernel.notes
  * @property title title of the enclosing section, must be non-blank.
  * @property text  note body, must be non-blank.
  */
-data class SpeakerNoteBlock(
+public data class SpeakerNoteBlock(
     val title: String,
     val text: String,
 ) {
@@ -57,15 +57,15 @@ data class SpeakerNoteBlock(
  *   heading is dropped — legacy parity with the capsule adapter);
  * - a note that is never closed is still emitted at end of input.
  */
-object SpeakerNoteBlockParser {
+public object SpeakerNoteBlockParser {
     /** Default heading level (`2`, i.e. `== `). */
-    const val DEFAULT_HEADING_LEVEL: Int = 2
+    public const val DEFAULT_HEADING_LEVEL: Int = 2
 
     /** Default marker line (`[NOTE.speaker]`). */
-    const val DEFAULT_NOTE_MARKER: String = "[NOTE.speaker]"
+    public const val DEFAULT_NOTE_MARKER: String = "[NOTE.speaker]"
 
     /** Block delimiter line prefix (`--`). */
-    const val BLOCK_DELIMITER: String = "--"
+    public const val BLOCK_DELIMITER: String = "--"
 
     /**
      * Extracts every speaker-note block of [source], in document order.
@@ -75,7 +75,7 @@ object SpeakerNoteBlockParser {
      * @param noteMarker   marker line that opens a note block.
      * @return the note blocks in document order (empty when nothing is authored).
      */
-    fun parse(
+    public fun parse(
         source: String,
         headingLevel: Int = DEFAULT_HEADING_LEVEL,
         noteMarker: String = DEFAULT_NOTE_MARKER,

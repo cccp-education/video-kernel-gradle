@@ -18,7 +18,7 @@ import java.io.File
  * `false` on any degradation (tool absent, missing subtitle file) so the caller
  * keeps the original video instead of failing the build.
  */
-fun interface SubtitleBurnIn {
+public fun interface SubtitleBurnIn {
     /**
      * Burns [subtitles] into [video] and writes the result to [output].
      *
@@ -27,7 +27,7 @@ fun interface SubtitleBurnIn {
      * @param output    the video file with burned-in subtitles to write.
      * @return `true` when [output] was produced, `false` on degradation.
      */
-    fun burnIn(
+    public fun burnIn(
         video: File,
         subtitles: File,
         output: File,

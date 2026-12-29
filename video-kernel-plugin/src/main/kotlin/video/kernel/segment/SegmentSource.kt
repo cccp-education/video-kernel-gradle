@@ -11,9 +11,9 @@ import java.io.File
  * yields the narration segments a [VideoEngine] will render. The format-specific
  * parsing lives in the adapters.
  */
-interface SegmentSource {
+public interface SegmentSource {
     /** Human-readable source name (diagnostics only). */
-    fun name(): String
+    public fun name(): String
 
     /**
      * Extracts the narration segments from [source].
@@ -21,5 +21,5 @@ interface SegmentSource {
      * @return ordered segments (possibly empty when the source carries no
      *         narration); never `null`.
      */
-    fun segments(source: File): List<VideoSegment>
+    public fun segments(source: File): List<VideoSegment>
 }

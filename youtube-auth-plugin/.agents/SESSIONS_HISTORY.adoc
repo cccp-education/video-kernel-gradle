@@ -51,3 +51,8 @@ Workspace Gradle 9.9.4 (wrapper + conventions 0.0.29), dépendances sûres align
 
 Titre:: CNV-21-5 — adoption conventions 0.0.57 + settings plugin `build.workspace`
 Settings plugin `education.cccp.build.workspace` `0.0.57` ; catalogue/BOM `0.0.268` ; conventions sans version ; `org.jetbrains.kotlin.jvm` sans version ; `plugin-publish` versionné. Local = Build VERTS (compiles ×3 + ktlint + validatePlugins). Rapport `.agents/sessions/009-cnv-21-5-adoption-conventions.adoc`.
+
+== Session 010 — 2026-12-29
+
+Titre:: CNV-21-4 — adoption convention `quality` (explicit API, ABI, locking)
+Convention `education.cccp.build.quality` `0.0.57` (explicit API strict 93 `public`, 13 fichiers ; `allWarningsAsErrors` ; ABI `api/youtube-auth-plugin.api` ; `gradle.lockfile` + `settings-gradle.lockfile`). Gates Local = Build VERTS (compiles ×3, ktlint, validatePlugins, checkKotlinAbi). Surface consommateur **non** modifiée. Rapport `.agents/sessions/010-cnv-21-4-quality-adoption.adoc`.

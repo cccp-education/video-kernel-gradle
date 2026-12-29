@@ -20,15 +20,15 @@ package video.kernel.publish
  * produced description can never be rejected for an angle bracket. Strict
  * rejection is [VideoPublicationValidator]'s job.
  */
-object VideoDescriptionComposer {
+public object VideoDescriptionComposer {
     /** Section label introducing the chapter timeline. */
-    const val CHAPTERS_LABEL: String = "Chapters"
+    public const val CHAPTERS_LABEL: String = "Chapters"
 
     /** Section label introducing the identity/navigation links. */
-    const val LINKS_LABEL: String = "Links"
+    public const val LINKS_LABEL: String = "Links"
 
     /** Composes the full description, free of forbidden characters. */
-    fun compose(
+    public fun compose(
         publication: VideoPublication,
         header: String = "",
     ): String {
@@ -50,7 +50,7 @@ object VideoDescriptionComposer {
      * Formats a chapter start as `M:SS`, or `H:MM:SS` once it reaches one hour —
      * the two forms video platforms accept.
      */
-    fun chapterTimestamp(startSeconds: Int): String {
+    public fun chapterTimestamp(startSeconds: Int): String {
         val total = startSeconds.coerceAtLeast(0)
         val hours = total / 3600
         val minutes = (total % 3600) / 60
@@ -63,7 +63,7 @@ object VideoDescriptionComposer {
     }
 
     /** Removes every [VideoPublicationLimits.FORBIDDEN_CHARS] character. */
-    fun sanitize(text: String): String = text.filterNot { it in VideoPublicationLimits.FORBIDDEN_CHARS }
+    public fun sanitize(text: String): String = text.filterNot { it in VideoPublicationLimits.FORBIDDEN_CHARS }
 
     private fun chapterBlock(chapters: List<VideoChapter>): String? {
         if (chapters.isEmpty()) return null

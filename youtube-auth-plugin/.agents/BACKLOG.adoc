@@ -1,0 +1,12 @@
+= BACKLOG — youtube-auth-plugin
+:last_update: 2026-12-29 (S-010 — CNV-21-4 adoption convention `quality`)
+
+== ✅ CNV-21-4 — Adoption convention `quality` (S-010, 2026-12-29)
+
+* Cadré : `.agents/CADRAGE_CNV_21_4_QUALITY.adoc`.
+* Périmètre : `education.cccp.build.quality` (conventions `0.0.57`) —
+  `allWarningsAsErrors`, explicit API strict (`compileKotlin`), `abiValidation()`,
+  `dependencyLocking.lockAllConfigurations()`.
+* Priorité : P2 (rollout pilote `bureau-gradle` / `asciidoc-kernel`).
+* Statut : ✅ TERMINÉ (S-010) — module seul, `youtube-auth-plugin` ; clôture
+  session 010 ; CI manuelle `test.yml` (job `youtube-auth`).

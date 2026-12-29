@@ -3,14 +3,14 @@ package video.kernel.voice
 /**
  * Outcome of a voice selection (HF-VOICE-PROVIDER EPIC A US-A-1).
  */
-sealed interface VoiceSelection {
+public sealed interface VoiceSelection {
     /** A voice was resolved. */
-    data class Selected(
+    public data class Selected(
         val voice: VoiceSpec,
     ) : VoiceSelection
 
     /** Nothing can be selected; [reason] is actionable and secret-free. */
-    data class Rejected(
+    public data class Rejected(
         val reason: String,
     ) : VoiceSelection
 }
@@ -29,8 +29,8 @@ sealed interface VoiceSelection {
  * Ties are broken by `id` (stable, locale-independent) so a build is
  * reproducible.
  */
-object VoiceSelector {
-    fun select(
+public object VoiceSelector {
+    public fun select(
         catalog: VoiceCatalog,
         voiceId: String = "",
         languageCode: String = "",

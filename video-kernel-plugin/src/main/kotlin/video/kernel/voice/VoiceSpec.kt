@@ -18,7 +18,7 @@ import contracts.i18n.SupportedLanguage
  *   opaque to the kernel.
  * @property tier the class of the voice ([VoiceTier]).
  */
-data class VoiceSpec(
+public data class VoiceSpec(
     val id: String,
     val name: String,
     val language: SupportedLanguage,
@@ -38,5 +38,5 @@ data class VoiceSpec(
     val cloud: Boolean get() = tier.cloud
 
     /** `true` when [candidate] is this voice's language code (case-insensitive). */
-    fun speaks(candidate: String): Boolean = language.code.equals(candidate.trim(), ignoreCase = true)
+    public fun speaks(candidate: String): Boolean = language.code.equals(candidate.trim(), ignoreCase = true)
 }

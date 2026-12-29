@@ -18,12 +18,12 @@ package video.kernel.publish
  * outcome — [VideoPublicationResult.Degraded] when publication was safely
  * skipped, [VideoPublicationResult.Failed] when the platform refused it.
  */
-fun interface VideoPublisher {
+public fun interface VideoPublisher {
     /**
      * Publishes [publication].
      *
      * @param publication the neutral publication to send to the platform.
      * @return the outcome of the attempt (never `null`, never an exception).
      */
-    fun publish(publication: VideoPublication): VideoPublicationResult
+    public fun publish(publication: VideoPublication): VideoPublicationResult
 }

@@ -15,7 +15,7 @@ import contracts.i18n.SupportedLanguage
  *
  * @property entries non-empty list of per-language production units.
  */
-data class VideoProductionPlan(
+public data class VideoProductionPlan(
     val entries: List<VideoProductionEntry>,
 ) {
     init {
@@ -25,12 +25,12 @@ data class VideoProductionPlan(
     }
 
     /** Number of per-language video productions in this plan. */
-    fun size(): Int = entries.size
+    public fun size(): Int = entries.size
 
     /** `true` only when the plan holds zero entries (never reachable — the
      *  invariant throws before construction completes). */
-    fun isEmpty(): Boolean = entries.isEmpty()
+    public fun isEmpty(): Boolean = entries.isEmpty()
 
     /** Target languages covered by this plan, in entry order. */
-    fun languages(): List<SupportedLanguage> = entries.map { it.language }
+    public fun languages(): List<SupportedLanguage> = entries.map { it.language }
 }

@@ -10,7 +10,7 @@ package video.kernel.voice
  * redundantly (a stored flag that can drift from its class is the split-brain
  * this EPIC removes).
  */
-enum class VoiceTier {
+public enum class VoiceTier {
     /** Legacy formant synthesis — always local, lowest quality, default. */
     FORMANT,
 
@@ -22,8 +22,8 @@ enum class VoiceTier {
     ;
 
     /** `true` when the voice is synthesized by a neural network (not formant). */
-    val neural: Boolean get() = this != FORMANT
+    public val neural: Boolean get() = this != FORMANT
 
     /** `true` when the voice is served by a metered cloud provider (not local). */
-    val cloud: Boolean get() = this == CLOUD
+    public val cloud: Boolean get() = this == CLOUD
 }

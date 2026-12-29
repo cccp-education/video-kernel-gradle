@@ -15,7 +15,7 @@ import java.util.UUID
  *                         profile — an account already signed in there is kept.
  * @property extraArgs     additional Chromium command-line arguments.
  */
-data class BrowserLaunchOptions(
+public data class BrowserLaunchOptions(
     val executable: String? = null,
     val profileDir: File? = null,
     val freshProfile: Boolean = true,
@@ -25,25 +25,25 @@ data class BrowserLaunchOptions(
 /**
  * Result of an attempt to open the consent URL (HF-YOUTUBE-AUTH US-4).
  */
-sealed interface BrowserLaunchResult {
+public sealed interface BrowserLaunchResult {
     /**
      * The URL was opened in a Chromium-based browser with a dedicated profile — it
      * carries **none** of the cookies of the default browser profile, so Google shows
      * its account picker instead of silently reusing the session currently open.
      */
-    data class OpenedInIsolatedProfile(
+    public data class OpenedInIsolatedProfile(
         val executable: String,
         val profileDir: File,
         val ephemeral: Boolean,
     ) : BrowserLaunchResult
 
     /** No Chromium binary was found: the URL was handed to the platform default browser. */
-    data class OpenedInDefaultBrowser(
+    public data class OpenedInDefaultBrowser(
         val browser: String?,
     ) : BrowserLaunchResult
 
     /** Neither a Chromium binary nor a desktop browser is available. */
-    data object Unavailable : BrowserLaunchResult
+    public data object Unavailable : BrowserLaunchResult
 }
 
 /**
@@ -54,11 +54,11 @@ sealed interface BrowserLaunchResult {
  * the consent flow cannot be answered with an already signed-in (wrong) Google
  * account.
  */
-object ChromiumLaunchCommand {
-    const val USER_DATA_DIR: String = "--user-data-dir"
+public object ChromiumLaunchCommand {
+    public const val USER_DATA_DIR: String = "--user-data-dir"
 
     /** Flags that keep the fresh profile from stopping on first-run / default-browser prompts. */
-    val ISOLATION_FLAGS: List<String> =
+    public val ISOLATION_FLAGS: List<String> =
         listOf(
             "--no-first-run",
             "--no-default-browser-check",
@@ -70,7 +70,7 @@ object ChromiumLaunchCommand {
      * Builds the argv for [executable] with [profileDir] as isolated profile and
      * [url] as the last argument.
      */
-    fun build(
+    public fun build(
         executable: String,
         profileDir: File,
         url: String,
@@ -94,7 +94,7 @@ object ChromiumLaunchCommand {
  * Pure with respect to [resolve]: the existence check is injected, so the precedence
  * is unit-testable without touching the host.
  */
-object BrowserExecutableResolver {
+public object BrowserExecutableResolver {
     private val LINUX_CANDIDATES: List<String> =
         listOf(
             "google-chrome",
@@ -116,7 +116,7 @@ object BrowserExecutableResolver {
         )
 
     /** Candidates for the host OS (or [osName], for tests). */
-    fun candidates(osName: String = System.getProperty("os.name").orEmpty()): List<String> =
+    public fun candidates(osName: String = System.getProperty("os.name").orEmpty()): List<String> =
         when {
             osName.startsWith("Mac", ignoreCase = true) -> MAC_CANDIDATES
             osName.startsWith("Windows", ignoreCase = true) -> windowsCandidates()
@@ -127,7 +127,7 @@ object BrowserExecutableResolver {
      * Returns the configured binary when it is executable, otherwise the first
      * executable candidate. Never falls back to a non-executable entry.
      */
-    fun resolve(
+    public fun resolve(
         configured: String?,
         candidates: List<String>,
         isExecutable: (String) -> Boolean,
@@ -141,7 +141,7 @@ object BrowserExecutableResolver {
     }
 
     /** Default probe: absolute paths are checked directly, bare names are looked up on `PATH`. */
-    fun defaultProbe(candidate: String): Boolean {
+    public fun defaultProbe(candidate: String): Boolean {
         val file = File(candidate)
         if (file.isAbsolute) return file.canExecute()
         return onPath(candidate)
@@ -187,14 +187,14 @@ object BrowserExecutableResolver {
  * The default browser is only a last resort (headless host, no Chromium installed) and
  * the caller must warn the user in that case.
  */
-object BrowserLauncher {
+public object BrowserLauncher {
     /**
      * Opens [url] with the host browser, using a fresh isolated profile by default.
      *
      * @param url     the consent URL to open
      * @param options browser selection and profile isolation options
      */
-    fun open(
+    public fun open(
         url: String,
         options: BrowserLaunchOptions = BrowserLaunchOptions(),
     ): BrowserLaunchResult =

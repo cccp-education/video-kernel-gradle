@@ -11,15 +11,15 @@ package video.kernel.publish
  * **The secret never leaks**: [toString] is overridden to redact the access
  * token so a careless log line cannot print it.
  */
-data class TikTokCredentials(
+public data class TikTokCredentials(
     val accessToken: String,
     val openId: String = "",
     val privacyLevel: String = "SELF_ONLY",
 ) {
-    fun canPublish(): Boolean = missingFields().isEmpty()
+    public fun canPublish(): Boolean = missingFields().isEmpty()
 
     /** Names of the missing fields (never their values) — actionable, secret-free. */
-    fun missingFields(): List<String> = buildList { if (accessToken.isBlank()) add("access_token") }
+    public fun missingFields(): List<String> = buildList { if (accessToken.isBlank()) add("access_token") }
 
     override fun toString(): String = "TikTokCredentials(accessToken=***, openId=$openId, privacyLevel=$privacyLevel)"
 }

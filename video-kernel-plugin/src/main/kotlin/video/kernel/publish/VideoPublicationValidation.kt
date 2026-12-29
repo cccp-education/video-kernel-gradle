@@ -10,18 +10,18 @@ package video.kernel.publish
  * @property valid   `true` when no rule was violated.
  * @property reasons human-readable rule violations (empty when [valid]).
  */
-data class VideoPublicationValidation(
+public data class VideoPublicationValidation(
     val valid: Boolean,
     val reasons: List<String>,
 ) {
-    companion object {
+    public companion object {
         /** The canonical valid outcome. */
-        val VALID: VideoPublicationValidation = VideoPublicationValidation(true, emptyList())
+        public val VALID: VideoPublicationValidation = VideoPublicationValidation(true, emptyList())
 
         /** An invalid outcome from one or more [reasons]. */
-        fun invalid(vararg reasons: String): VideoPublicationValidation = VideoPublicationValidation(false, reasons.toList())
+        public fun invalid(vararg reasons: String): VideoPublicationValidation = VideoPublicationValidation(false, reasons.toList())
 
         /** An invalid outcome from a [reasons] list. */
-        fun invalid(reasons: List<String>): VideoPublicationValidation = VideoPublicationValidation(false, reasons)
+        public fun invalid(reasons: List<String>): VideoPublicationValidation = VideoPublicationValidation(false, reasons)
     }
 }

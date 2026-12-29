@@ -10,7 +10,7 @@ package video.kernel.publish
  * @property label human-readable link label (e.g. `"Site"`).
  * @property url   the link target.
  */
-data class VideoLink(
+public data class VideoLink(
     val label: String,
     val url: String,
 ) {
@@ -32,11 +32,11 @@ data class VideoLink(
  * @property nextVideo     URL of the next video in the series (`""` = none).
  * @property previousVideo URL of the previous video in the series (`""` = none).
  */
-data class VideoLinks(
+public data class VideoLinks(
     val entries: List<VideoLink> = emptyList(),
     val nextVideo: String = "",
     val previousVideo: String = "",
 ) {
     /** `true` when no link at all is configured. */
-    fun isEmpty(): Boolean = entries.isEmpty() && nextVideo.isBlank() && previousVideo.isBlank()
+    public fun isEmpty(): Boolean = entries.isEmpty() && nextVideo.isBlank() && previousVideo.isBlank()
 }

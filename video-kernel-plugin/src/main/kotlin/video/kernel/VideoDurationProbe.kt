@@ -21,12 +21,12 @@ import java.io.File
  * missing, prober absent, unparsable output) — a build must never fail because
  * an optional prober is unavailable.
  */
-fun interface VideoDurationProbe {
+public fun interface VideoDurationProbe {
     /**
      * @param video the produced video file.
      * @return the duration in seconds, or `0.0` when unknown.
      */
-    fun probeSeconds(video: File): Double
+    public fun probeSeconds(video: File): Double
 }
 
 /**
@@ -40,8 +40,8 @@ fun interface VideoDurationProbe {
  * @return the duration in seconds if the output is a finite decimal >= 0, else
  *         `null` (unknown — the caller degrades to `0.0`).
  */
-object FfprobeDurationParser {
-    fun parse(stdout: String): Double? {
+public object FfprobeDurationParser {
+    public fun parse(stdout: String): Double? {
         val line = stdout.lineSequence().map { it.trim() }.firstOrNull { it.isNotEmpty() } ?: return null
         val value = line.toDoubleOrNull() ?: return null
         return if (value.isFinite() && value >= 0.0) value else null

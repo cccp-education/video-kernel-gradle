@@ -134,3 +134,18 @@ versionné ; plateforme centrale `workspace-bom` `0.0.268` (JitPack `0.0.251`
 conservée). Local = Build : compiles + ktlint + validatePlugins VERTS. Aucun
 code/test modifié ; surface consommateur **non** modifiée. Rapport
 `.agents/sessions/220-cnv-21-5-adoption-conventions.adoc`.
+
+== Session 221 (2026-12-29) — CNV-21-4 : adoption convention `quality`
+
+Convention gelée `education.cccp.build.quality` (conventions `0.0.57`) adoptée
+dans les deux sous-builds : `allWarningsAsErrors`, explicit API strict sur
+`compileKotlin`, `abiValidation()`, `dependencyLocking.lockAllConfigurations()`.
+Explicit API : **202** `public` explicites (46 fichiers `video-kernel-plugin`)
++ **93** (13 fichiers `youtube-auth-plugin`), zéro changement de comportement.
+ABI générée (`api/video-kernel.api`, `api/youtube-auth-plugin.api`) ; lockfiles
+(`gradle.lockfile` + `settings-gradle.lockfile`) dans chaque sous-build. Gates
+Local = Build VERTS (compiles ×3, ktlint, validatePlugins YT, checkKotlinAbi,
+verifyChannel, verifyNoDeprecatedBuildScripts). Aucun test local, zéro
+publication, zéro tag, zéro bump ; surface consommateur **non** modifiée.
+Rapports `.agents/sessions/221-cnv-21-4-quality-adoption.adoc` +
+`youtube-auth-plugin/.agents/sessions/010-cnv-21-4-quality-adoption.adoc`.

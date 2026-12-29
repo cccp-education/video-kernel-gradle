@@ -15,13 +15,13 @@ import java.util.concurrent.atomic.AtomicReference
  * listener; unit/functional tests inject a fake that returns a canned code, so
  * the OAuth flow is exercised without a browser.
  */
-fun interface OAuthRedirectReceiver {
+public fun interface OAuthRedirectReceiver {
     /**
      * Blocks until Google redirects the authorization `code` to `http://localhost:port/`.
      *
      * @return the `code` (or the `error` value), or `null` on timeout.
      */
-    fun awaitCode(
+    public fun awaitCode(
         port: Int,
         timeoutMillis: Long,
     ): String?
@@ -35,7 +35,7 @@ fun interface OAuthRedirectReceiver {
  *   Tests inject an **already-bound** server (port `0`) so the port is known
  *   atomically — no probe/rebind race between the free-port lookup and the bind.
  */
-class LoopbackOAuthReceiver(
+public class LoopbackOAuthReceiver(
     private val serverFactory: (Int) -> HttpServer = { port ->
         HttpServer.create(InetSocketAddress("127.0.0.1", port), 0)
     },
@@ -87,9 +87,9 @@ class LoopbackOAuthReceiver(
         return if (received) captured.get() else null
     }
 
-    companion object {
+    public companion object {
         /** Parses a URL query string into a decoded key/value map. */
-        fun parseQuery(query: String): Map<String, String> =
+        public fun parseQuery(query: String): Map<String, String> =
             query
                 .split("&")
                 .mapNotNull { pair ->

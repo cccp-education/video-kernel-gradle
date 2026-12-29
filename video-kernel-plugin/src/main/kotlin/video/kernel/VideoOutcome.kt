@@ -18,7 +18,7 @@ package video.kernel
  * @property sizeBytes       size of the produced file in bytes.
  * @property codec           video codec (`"h264"`, `"vp8"`, …), or `null` when unknown.
  */
-data class VideoOutcome(
+public data class VideoOutcome(
     val durationSeconds: Double = 0.0,
     val width: Int = 0,
     val height: Int = 0,

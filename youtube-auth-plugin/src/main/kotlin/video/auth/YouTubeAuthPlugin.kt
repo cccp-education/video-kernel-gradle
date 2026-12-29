@@ -22,7 +22,7 @@ import org.gradle.api.Project
  * ./gradlew obtainYouTubeRefreshToken
  * ```
  */
-class YouTubeAuthPlugin : Plugin<Project> {
+public class YouTubeAuthPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         val extension = target.extensions.create("youtubeAuth", YouTubeAuthExtension::class.java)
 

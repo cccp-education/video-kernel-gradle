@@ -6,7 +6,7 @@ package video.auth
  * @property id the channel id (`UC…`).
  * @property title the channel display title (diagnostic only, may be blank).
  */
-data class YouTubeChannel(
+public data class YouTubeChannel(
     val id: String,
     val title: String = "",
 )
@@ -20,12 +20,12 @@ data class YouTubeChannel(
  * a JSON library. The channel id is matched by its `UC` prefix: a `videos.list`
  * response would carry a `videoId`, never a bare `"id":"UC…"`.
  */
-object YouTubeChannelProbe {
+public object YouTubeChannelProbe {
     private val CHANNEL_ID = Regex("\"id\"\\s*:\\s*\"(UC[^\"]+)\"")
     private val TITLE = Regex("\"title\"\\s*:\\s*\"([^\"]*)\"")
 
     /** Returns the first channel of [json], or `null` when the response carries none. */
-    fun parse(json: String): YouTubeChannel? {
+    public fun parse(json: String): YouTubeChannel? {
         if (json.isBlank()) return null
         val id =
             CHANNEL_ID
@@ -52,18 +52,18 @@ object YouTubeChannelProbe {
  * expectation (blank) is never a mismatch — the preflight then only reports the
  * channel the token actually targets.
  */
-data class YouTubeChannelCheck(
+public data class YouTubeChannelCheck(
     val expectedChannelId: String,
     val actual: YouTubeChannel,
 ) {
     /** `true` when the credentials file (or the extension) declares a target channel. */
-    fun isConfigured(): Boolean = expectedChannelId.isNotBlank()
+    public fun isConfigured(): Boolean = expectedChannelId.isNotBlank()
 
     /** `true` when nothing is configured or the token targets the configured channel. */
-    fun matches(): Boolean = !isConfigured() || expectedChannelId == actual.id
+    public fun matches(): Boolean = !isConfigured() || expectedChannelId == actual.id
 
     /** Actionable, secret-free one-line diagnosis. */
-    fun summary(): String =
+    public fun summary(): String =
         if (!isConfigured()) {
             "authenticated channel '${actual.title}' (${actual.id})"
         } else if (matches()) {
@@ -81,8 +81,8 @@ data class YouTubeChannelCheck(
  * Pure: the exact wire keys are unit-tested, so the preflight and the token
  * acquisition build the same grant.
  */
-object YouTubeRefreshRequest {
-    fun form(
+public object YouTubeRefreshRequest {
+    public fun form(
         clientId: String,
         clientSecret: String,
         refreshToken: String,

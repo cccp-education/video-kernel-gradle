@@ -10,9 +10,9 @@ import java.io.File
  * resolves to a [file] the engine adapter can consume. The concrete source
  * kinds (deck HTML, composition HTML, …) are adapter concerns.
  */
-interface VisualSource {
+public interface VisualSource {
     /** The file the engine adapter consumes to produce the visuals. */
-    val file: File
+    public val file: File
 }
 
 /**
@@ -24,6 +24,6 @@ interface VisualSource {
  * @property file the visual file, must exist on disk (checked by
  * [VideoProductionEntry]).
  */
-data class FileVisualSource(
+public data class FileVisualSource(
     override val file: File,
 ) : VisualSource

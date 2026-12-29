@@ -3,14 +3,14 @@ package video.kernel.music
 /**
  * Outcome of a music selection (HF-MUSIC-LIBRARY US-2).
  */
-sealed interface MusicSelection {
+public sealed interface MusicSelection {
     /** A usable track was found. */
-    data class Selected(
+    public data class Selected(
         val track: MusicTrack,
     ) : MusicSelection
 
     /** Nothing can be selected; [reason] is actionable and secret-free. */
-    data class Rejected(
+    public data class Rejected(
         val reason: String,
     ) : MusicSelection
 }
@@ -27,8 +27,8 @@ sealed interface MusicSelection {
  * Ties are broken by `id` (stable, locale-independent) so a build is
  * reproducible.
  */
-object MusicTrackSelector {
-    fun select(
+public object MusicTrackSelector {
+    public fun select(
         library: MusicLibrary,
         trackId: String = "",
         mood: String = "",

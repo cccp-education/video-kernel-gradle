@@ -12,4 +12,4 @@ package video.kernel.segment
  * - [ANIMATION] : a programmatic animation scene (scene name carried by
  *                 [VideoSegment.scene]).
  */
-enum class VideoKind { VISUAL, ANIMATION }
+public enum class VideoKind { VISUAL, ANIMATION }

@@ -1,0 +1,70 @@
+= Cadrage CNV-21-4 — Adoption de la convention `quality` (video-kernel)
+:session: 221
+:date: 2026-12-29
+:statut: ✅ TERMINÉ (S-221)
+:pilote: asciidoc-kernel (S-020) / bureau-gradle (S-009)
+
+== Contexte
+
+La convention gelée `education.cccp.build.quality` (conventions `0.0.57`,
+`QualityConventionsPlugin`) applique, sans knob par build :
+
+* `allWarningsAsErrors = true` sur toutes les compilations Kotlin ;
+* `-Xexplicit-api=strict` sur `compileKotlin` (API publique explicite du
+  `main` publié : visibilité + types de retour/propriétés) ;
+* validation ABI Kotlin (`abiValidation()`, dump `api/<projet>.api`) ;
+* verrouillage des dépendances (`dependencyLocking.lockAllConfigurations()`).
+
+Le borough `video-kernel-gradle` a déjà adopté le settings plugin
+`education.cccp.build.workspace` (`0.0.57`, catalogue `ws` `v0.0.268`) en
+session 220 (CNV-21-5) dans les deux sous-builds (`video-kernel-plugin`,
+`youtube-auth-plugin`). Les pilotes `bureau-gradle` (commit `f57f6c7`) et
+`asciidoc-kernel-gradle` (commit `03938b4`) ont déjà adopté la convention.
+
+== Décision
+
+* Ajouter `id("education.cccp.build.quality")` dans le bloc `plugins {}` de
+  chaque `build.gradle.kts` (`video-kernel-plugin` et `youtube-auth-plugin`).
+* Rendre l'API publique du `main` explicite (visibilité `public` + types
+  explicites) sans changer le comportement.
+* Corriger tous les warnings Kotlin (main, test, functionalTest si présent) —
+  `allWarningsAsErrors` s'applique à toutes les compilations.
+* Générer le dump ABI (`./gradlew updateKotlinAbi`) et committer
+  `api/*.api` dans chaque sous-build.
+* Générer les lockfiles (`./gradlew dependencies --write-locks`) dans chaque
+  sous-build ; vérifier `gradle.lockfile` + `settings-gradle.lockfile`.
+* Adapter, si nécessaire et à minima, les gardes locales (lecture de
+  `build.gradle.kts`/`settings.gradle.kts`) sans les affaiblir.
+
+== Périmètre
+
+* `video-kernel-plugin/build.gradle.kts` (ajout du plugin `quality` uniquement).
+* `video-kernel-plugin/src/main/kotlin/video/kernel/**` (API explicite).
+* `video-kernel-plugin/src/test/**` (warnings éventuels uniquement).
+* `video-kernel-plugin/api/video-kernel.api`, `gradle.lockfile`,
+  `settings-gradle.lockfile` (générés).
+* `youtube-auth-plugin/build.gradle.kts` (ajout du plugin `quality` uniquement).
+* `youtube-auth-plugin/src/main/kotlin/video/auth/**` (API explicite).
+* `youtube-auth-plugin/src/test/**` et `src/functionalTest/**` (warnings
+  éventuels uniquement).
+* `youtube-auth-plugin/api/youtube-auth-plugin.api`, `gradle.lockfile`,
+  `settings-gradle.lockfile` (générés).
+* Gouvernance clôture session 221 (video-kernel) et 010 (youtube-auth).
+
+== Hors périmètre
+
+* Aucun bump de version, aucune publication, aucun tag.
+* Aucune modification de comportement fonctionnel.
+* Aucune suite de tests lancée en local (Local = Build, Tests = CI).
+
+== Vérifications (Local = Build)
+
+`compileKotlin compileTestKotlin` (+ `compileFunctionalTestKotlin` pour
+youtube-auth), `ktlintCheck`, `validatePlugins` (youtube-auth ; absent pour
+`video-kernel-plugin`, bibliothèque pure), `checkKotlinAbi`.
+Preuve finale = CI manuelle `test.yml` verte (deux jobs).
+
+== Surface consommateur
+
+Non modifiée (convention de build interne ; API publique rendue explicite à
+l'identique).

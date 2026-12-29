@@ -10,7 +10,7 @@ package video.kernel.music
  * allowed to reuse; the licence is therefore a mandatory piece of the model, not
  * a decoration.
  */
-enum class MusicLicence {
+public enum class MusicLicence {
     /** The producer owns the track (own composition, own recording). */
     OWN,
 
@@ -31,14 +31,14 @@ enum class MusicLicence {
     ;
 
     /** `true` when the licence obliges the video description to credit the author. */
-    val requiresAttribution: Boolean get() = this == CC_BY
+    public val requiresAttribution: Boolean get() = this == CC_BY
 
-    companion object {
+    public companion object {
         /**
          * Parses a declared licence (`own`, `cc0`, `cc-by`, `royalty-free`,
          * `licensed`), case/`_`/`-` insensitive. Anything else is [UNKNOWN].
          */
-        fun parse(raw: String): MusicLicence =
+        public fun parse(raw: String): MusicLicence =
             when (raw.trim().lowercase().replace('_', '-')) {
                 "own" -> OWN
                 "cc0" -> CC0

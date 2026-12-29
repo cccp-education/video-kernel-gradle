@@ -12,12 +12,12 @@ import java.text.Normalizer
  */
 
 /** Normalises text for voice-quality comparison (lower-case, no diacritics, words). */
-object TextNormalizer {
+public object TextNormalizer {
     private val DIACRITICS = Regex("\\p{Mn}+")
     private val NON_ALPHANUMERIC = Regex("[^a-z0-9 ]")
     private val WHITESPACE = Regex("\\s+")
 
-    fun normalize(text: String): List<String> {
+    public fun normalize(text: String): List<String> {
         var s =
             text
                 .lowercase()
@@ -32,7 +32,7 @@ object TextNormalizer {
 }
 
 /** Spells integer numerals as French words (capsule PRT-02 residual). */
-object NumberSpeller {
+public object NumberSpeller {
     private val NUMBER = Regex("\\d+")
     private val UNITS =
         arrayOf(
@@ -57,7 +57,7 @@ object NumberSpeller {
     private val TENS = arrayOf("", "", "vingt", "trente", "quarante", "cinquante", "soixante")
 
     /** Replaces every integer token by its French spelling; other languages unchanged. */
-    fun spell(
+    public fun spell(
         text: String,
         language: String = "fr",
     ): String {
@@ -68,7 +68,7 @@ object NumberSpeller {
         }
     }
 
-    fun french(n: Long): String {
+    public fun french(n: Long): String {
         if (n < 0) return "moins " + french(-n)
         if (n == 0L) return UNITS[0]
         val parts = mutableListOf<String>()
@@ -120,24 +120,24 @@ object NumberSpeller {
 }
 
 /** Kind of one [AlignmentOp]. */
-enum class OpKind { MATCH, SUBSTITUTE, DELETE, INSERT }
+public enum class OpKind { MATCH, SUBSTITUTE, DELETE, INSERT }
 
 /** One word-level operation of an edit alignment. */
-data class AlignmentOp(
+public data class AlignmentOp(
     val kind: OpKind,
     val reference: String?,
     val hypothesis: String?,
 )
 
 /** A word-level edit alignment: the [distance] plus the ordered [operations]. */
-data class Alignment(
+public data class Alignment(
     val distance: Int,
     val operations: List<AlignmentOp>,
 )
 
 /** Word-level edit-distance aligner (Levenshtein over words, with operation list). */
-object WordAligner {
-    fun align(
+public object WordAligner {
+    public fun align(
         reference: List<String>,
         hypothesis: List<String>,
     ): Alignment {
@@ -184,7 +184,7 @@ object WordAligner {
 }
 
 /** Fidelity of one synthesised take against its expected text. */
-data class VoiceScore(
+public data class VoiceScore(
     val wordErrorRate: Double,
     val distance: Int,
     val referenceWordCount: Int,
@@ -195,8 +195,8 @@ data class VoiceScore(
 }
 
 /** Scores a take's fidelity from the expected text and an ASR transcription. */
-object FidelityScorer {
-    fun score(
+public object FidelityScorer {
+    public fun score(
         expected: String,
         transcribed: String,
         language: String = "fr",
@@ -206,7 +206,7 @@ object FidelityScorer {
             TextNormalizer.normalize(NumberSpeller.spell(transcribed, language)),
         )
 
-    fun score(
+    public fun score(
         referenceWords: List<String>,
         hypothesisWords: List<String>,
     ): VoiceScore {
@@ -223,11 +223,11 @@ object FidelityScorer {
 }
 
 /** Estimates the background-noise headroom (SNR) of a take, in dB. */
-object SnrEstimator {
+public object SnrEstimator {
     private const val FLOOR = 1e-9
 
     /** @return the estimated SNR in dB, or 0.0 when [frameRms] is empty. */
-    fun estimate(frameRms: DoubleArray): Double {
+    public fun estimate(frameRms: DoubleArray): Double {
         if (frameRms.isEmpty()) return 0.0
         val noiseFloor = frameRms.min()
         val sorted = frameRms.sortedArray()
@@ -246,31 +246,31 @@ object SnrEstimator {
         return 20.0 * kotlin.math.log10(voice / maxOf(noiseFloor, FLOOR))
     }
 
-    const val VOICE_PERCENTILE: Double = 0.6
+    public const val VOICE_PERCENTILE: Double = 0.6
 }
 
 /** Verdict of the narration quality gate. */
-sealed interface VoiceQualityVerdict {
-    data object Pass : VoiceQualityVerdict
+public sealed interface VoiceQualityVerdict {
+    public data object Pass : VoiceQualityVerdict
 
-    data class Fail(
+    public data class Fail(
         val reasons: List<String>,
     ) : VoiceQualityVerdict
 
-    data class Degraded(
+    public data class Degraded(
         val reason: String,
     ) : VoiceQualityVerdict
 }
 
 /** Thresholds of the quality gate. */
-data class VoiceQualityThresholds(
+public data class VoiceQualityThresholds(
     val maxWordErrorRate: Double = 0.15,
     val minSnrDb: Double = 20.0,
 )
 
 /** Pure gate over a take's WER + SNR (both optional; never fabricates "clean"). */
-object VoiceQualityGate {
-    fun evaluate(
+public object VoiceQualityGate {
+    public fun evaluate(
         score: VoiceScore?,
         snrDb: Double?,
         thresholds: VoiceQualityThresholds = VoiceQualityThresholds(),

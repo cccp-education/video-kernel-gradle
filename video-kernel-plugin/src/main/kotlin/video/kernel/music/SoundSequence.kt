@@ -18,7 +18,7 @@ package video.kernel.music
  * @property loop loop the track across the scene (default `true`).
  * @property stop explicitly stop the running music at this scene.
  */
-data class SoundCue(
+public data class SoundCue(
     val sceneId: String,
     val trackId: String = "",
     val mood: String = "",
@@ -47,23 +47,23 @@ data class SoundCue(
  * The ordered sound cues of a composition, in document order
  * (HF-MUSIC-LIBRARY US-2).
  */
-data class SoundSequence(
+public data class SoundSequence(
     val cues: List<SoundCue> = emptyList(),
 ) {
     /** `true` when there is no cue at all (no sound layer). */
-    fun isEmpty(): Boolean = cues.isEmpty()
+    public fun isEmpty(): Boolean = cues.isEmpty()
 
     /** Cues in document order (the constructor order is the timeline order). */
-    fun ordered(): List<SoundCue> = cues
+    public fun ordered(): List<SoundCue> = cues
 }
 
 /**
  * Verdict of the sound-sequence validation (HF-MUSIC-LIBRARY US-2).
  */
-sealed interface SoundSequenceValidation {
-    data object Valid : SoundSequenceValidation
+public sealed interface SoundSequenceValidation {
+    public data object Valid : SoundSequenceValidation
 
-    data class Invalid(
+    public data class Invalid(
         val reasons: List<String>,
     ) : SoundSequenceValidation
 }
@@ -76,8 +76,8 @@ sealed interface SoundSequenceValidation {
  * of a silent video: unknown track, unusable licence, no match for a mood, or
  * two cues competing for the same scene. `stop` cues are always valid.
  */
-object SoundSequenceValidator {
-    fun validate(
+public object SoundSequenceValidator {
+    public fun validate(
         sequence: SoundSequence,
         library: MusicLibrary,
     ): SoundSequenceValidation {

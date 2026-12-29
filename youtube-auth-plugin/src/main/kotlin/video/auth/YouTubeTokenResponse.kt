@@ -4,14 +4,14 @@ package video.auth
  * The subset of a Google OAuth 2.0 token response this flow cares about
  * (HF-YOUTUBE-AUTH US-1).
  */
-data class YouTubeTokenResponse(
+public data class YouTubeTokenResponse(
     val refreshToken: String?,
     val accessToken: String?,
     val error: String? = null,
     val errorDescription: String? = null,
 ) {
     /** `true` when a durable refresh token was returned. */
-    fun hasRefreshToken(): Boolean = !refreshToken.isNullOrBlank()
+    public fun hasRefreshToken(): Boolean = !refreshToken.isNullOrBlank()
 }
 
 /**
@@ -22,8 +22,8 @@ data class YouTubeTokenResponse(
  * plugin carries no extra runtime dependency; the token endpoint returns a flat
  * object whose three relevant fields are simple quoted strings.
  */
-object YouTubeTokenParser {
-    fun parse(json: String): YouTubeTokenResponse {
+public object YouTubeTokenParser {
+    public fun parse(json: String): YouTubeTokenResponse {
         require(json.isNotBlank()) { "token response must not be blank" }
         return YouTubeTokenResponse(
             refreshToken = extract(json, "refresh_token"),

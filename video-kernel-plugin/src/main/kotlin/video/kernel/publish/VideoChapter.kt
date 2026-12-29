@@ -15,7 +15,7 @@ package video.kernel.publish
  * @property startSeconds offset from the start of the video, in seconds.
  * @property title        the chapter label shown on the timeline.
  */
-data class VideoChapter(
+public data class VideoChapter(
     val startSeconds: Int,
     val title: String,
 ) {

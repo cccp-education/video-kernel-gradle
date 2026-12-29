@@ -37,28 +37,28 @@ import java.io.File
  * @property outputDir receives `verify.json` (outcome + channel identity).
  */
 @DisableCachingByDefault(because = "Calls the Google OAuth/YouTube APIs (network side effect): never cacheable")
-abstract class VerifyYouTubeCredentialsTask : DefaultTask() {
+public abstract class VerifyYouTubeCredentialsTask : DefaultTask() {
     @get:Input
-    abstract val credentialsFile: Property<String>
+    public abstract val credentialsFile: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val expectedChannelId: Property<String>
+    public abstract val expectedChannelId: Property<String>
 
     @get:Input
-    abstract val strict: Property<Boolean>
+    public abstract val strict: Property<Boolean>
 
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:Internal
-    abstract val exchanger: Property<GoogleTokenExchanger>
+    public abstract val exchanger: Property<GoogleTokenExchanger>
 
     @get:Internal
-    abstract val channelTransport: Property<JsonGetTransport>
+    public abstract val channelTransport: Property<JsonGetTransport>
 
     @TaskAction
-    fun verify() {
+    public fun verify() {
         val outDir = outputDir.asFile.get().apply { mkdirs() }
         val report = File(outDir, "verify.json")
         val file = project.file(credentialsFile.get())
@@ -174,9 +174,9 @@ abstract class VerifyYouTubeCredentialsTask : DefaultTask() {
             append('"')
         }
 
-    companion object {
+    public companion object {
         /** `channels.list` endpoint (the authenticated channel when `mine=true`). */
-        const val CHANNELS_LIST_URL: String =
+        public const val CHANNELS_LIST_URL: String =
             "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true"
     }
 }

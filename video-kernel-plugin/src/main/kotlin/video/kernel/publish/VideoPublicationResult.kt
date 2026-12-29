@@ -13,9 +13,9 @@ package video.kernel.publish
  *   validation refusal): the caller decides to warn or fail per its `strict`
  *   setting.
  */
-sealed interface VideoPublicationResult {
+public sealed interface VideoPublicationResult {
     /** The video was accepted by the platform. */
-    data class Published(
+    public data class Published(
         /** Platform-assigned video identifier. */
         val videoId: String,
         /** Publicly reachable URL of the published video. */
@@ -23,12 +23,12 @@ sealed interface VideoPublicationResult {
     ) : VideoPublicationResult
 
     /** Publication was safely skipped ([reason] explains why). */
-    data class Degraded(
+    public data class Degraded(
         val reason: String,
     ) : VideoPublicationResult
 
     /** The platform refused the publication ([reason] carries the cause). */
-    data class Failed(
+    public data class Failed(
         val reason: String,
     ) : VideoPublicationResult
 }

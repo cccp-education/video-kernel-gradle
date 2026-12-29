@@ -17,12 +17,12 @@ import java.io.File
  * An engine is a stateful resource (a browser, a process pool): callers must
  * invoke [close] once the render is done.
  */
-interface VideoEngine {
+public interface VideoEngine {
     /** Human-readable engine name (diagnostics only). */
-    fun name(): String
+    public fun name(): String
 
     /** `true` when the engine can actually render (binaries/browser present). */
-    fun isAvailable(): Boolean
+    public fun isAvailable(): Boolean
 
     /**
      * Renders the production described by [request].
@@ -30,10 +30,10 @@ interface VideoEngine {
      * Engines report degraded renders through [VideoRenderResult.failedUnits]
      * rather than throwing, so a partial failure never aborts the whole build.
      */
-    fun render(request: VideoRenderRequest): VideoRenderResult
+    public fun render(request: VideoRenderRequest): VideoRenderResult
 
     /** Releases the engine's resources (browser, executor, …). Idempotent. */
-    fun close()
+    public fun close()
 }
 
 /**
@@ -52,7 +52,7 @@ interface VideoEngine {
  * @property timeoutMillis optional render budget in milliseconds (`0` = the
  *                         engine's own default).
  */
-data class VideoRenderRequest(
+public data class VideoRenderRequest(
     val name: String,
     val visual: VisualSource,
     val outputDir: File,
@@ -72,7 +72,7 @@ data class VideoRenderRequest(
  *                       engine. Never fatal — a degraded render still yields
  *                       whatever was produced.
  */
-data class VideoRenderResult(
+public data class VideoRenderResult(
     val produced: File?,
     val outcome: VideoOutcome? = null,
     val failedUnits: List<Int> = emptyList(),

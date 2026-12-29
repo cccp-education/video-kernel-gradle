@@ -14,22 +14,22 @@ import java.nio.charset.StandardCharsets
  * short-lived access token) and `prompt=consent` (Google only emits the refresh
  * token on a fresh consent).
  */
-object YouTubeConsentUrl {
+public object YouTubeConsentUrl {
     /** Google OAuth 2.0 authorization endpoint. */
-    const val AUTH_ENDPOINT: String = "https://accounts.google.com/o/oauth2/v2/auth"
+    public const val AUTH_ENDPOINT: String = "https://accounts.google.com/o/oauth2/v2/auth"
 
     /** Scope required to upload a video and set its thumbnail. */
-    const val YOUTUBE_UPLOAD_SCOPE: String = "https://www.googleapis.com/auth/youtube.upload"
+    public const val YOUTUBE_UPLOAD_SCOPE: String = "https://www.googleapis.com/auth/youtube.upload"
 
     /** The loopback redirect URI for a given [port] (must be registered on the OAuth client). */
-    fun loopbackRedirect(port: Int): String = "http://localhost:$port/"
+    public fun loopbackRedirect(port: Int): String = "http://localhost:$port/"
 
     /**
      * Builds the consent URL for [clientId] redirecting to [redirectUri].
      * Callers open it in a browser; Google redirects the authorization `code` to
      * [redirectUri].
      */
-    fun build(
+    public fun build(
         clientId: String,
         redirectUri: String,
         scope: String = YOUTUBE_UPLOAD_SCOPE,

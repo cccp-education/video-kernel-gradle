@@ -1,0 +1,69 @@
+= Session 221 — CNV-21-4 : adoption de la convention `quality`
+:session: 221
+:date: 2026-12-29
+:borough: video-kernel (N1)
+:type: build / qualité
+
+== Contexte
+
+Cadrage `.agents/CADRAGE_CNV_21_4_QUALITY.adoc` : appliquer la convention gelée
+`education.cccp.build.quality` (conventions `0.0.57`, `QualityConventionsPlugin`)
+aux deux sous-builds `video-kernel-plugin/` et `youtube-auth-plugin/`, selon
+les pilotes `bureau-gradle` (commit `f57f6c7`) et `asciidoc-kernel` (commit
+`03938b4`). La convention active `allWarningsAsErrors`, explicit API strict
+sur `compileKotlin`, `abiValidation()` et `dependencyLocking.lockAllConfigurations()`.
+
+== Changements — `video-kernel-plugin`
+
+* `build.gradle.kts` : ajout de `id("education.cccp.build.quality")` dans
+  `plugins {}` (aucun autre changement du build).
+* Explicit API strict (`src/main/kotlin`, 46 fichiers) : **202 diagnostics**
+  corrigés — 202 `public` explicites (classes, objets, interfaces, énumérations,
+  propriétés, fonctions, membres d'interface, `companion object`). Aucun
+  changement de comportement.
+* Aucun warning Kotlin (main / test) avec `allWarningsAsErrors = true` : zéro
+  correction de warning nécessaire côté tests.
+* Dump ABI généré : `api/video-kernel.api` (1 056 lignes, `updateKotlinAbi`).
+* Lockfiles générés (`dependencies --write-locks`) : `gradle.lockfile` (192
+  lignes) et `settings-gradle.lockfile` (`workspace-catalog:0.0.268`). Les deux
+  atterrissent dans le sous-build (`video-kernel-plugin/`).
+
+== Changements — `youtube-auth-plugin` (même commit)
+
+* `build.gradle.kts` : ajout de `id("education.cccp.build.quality")`.
+* Explicit API strict (`src/main/kotlin`, 13 fichiers) : **93 diagnostics**
+  corrigés — 93 `public` explicites. Aucun changement de comportement.
+* Aucun warning Kotlin (main / test / functionalTest) avec
+  `allWarningsAsErrors = true` : zéro correction de warning nécessaire.
+* Dump ABI généré : `api/youtube-auth-plugin.api` (277 lignes).
+* Lockfiles générés : `gradle.lockfile` (221 lignes) et
+  `settings-gradle.lockfile` (`workspace-catalog:0.0.268`), dans le sous-build.
+* Rapport dédié : `youtube-auth-plugin/.agents/sessions/010-cnv-21-4-quality-adoption.adoc`.
+
+== Vérifications locales (Local = Build, Tests = CI)
+
+* `video-kernel-plugin` :
+  `./gradlew compileKotlin compileTestKotlin ktlintCheck checkKotlinAbi`
+  → **BUILD SUCCESSFUL**. `compileFunctionalTestKotlin` absent (pas de source
+  set `functionalTest`) ; `validatePlugins` absent (bibliothèque pure N1).
+  `verifyChannel` (CHANNEL OK central) et `verifyNoDeprecatedBuildScripts`
+  VERTS.
+* `youtube-auth-plugin` :
+  `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi`
+  → **BUILD SUCCESSFUL**. `verifyChannel` et `verifyNoDeprecatedBuildScripts`
+  VERTS.
+* Aucune suite de tests lancée en local. Zéro secret, zéro Python.
+* Aucun bump de version, aucune publication, aucun tag.
+
+== CI manuelle
+
+* `gh workflow run test.yml --repo cccp-education/video-kernel-gradle` :
+  _à compléter après le run (run id, conclusion des deux jobs)._
+
+== Clôture
+
+* Surface consommateur modifiée ? **non** (convention de build interne ; API
+  publique rendue explicite à l'identique, ABI vérifiée, aucun changement de
+  comportement).
+* Aucun test modifié → `TEST_COVERAGE_ANALYSIS.adoc` note build-only.
+* Aucun blocage.

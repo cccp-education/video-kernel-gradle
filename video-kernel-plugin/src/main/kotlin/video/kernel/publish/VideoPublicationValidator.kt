@@ -21,9 +21,9 @@ package video.kernel.publish
  *   (the last chapter's duration is unknown and therefore unchecked);
  * - the thumbnail, when present, must exist.
  */
-object VideoPublicationValidator {
+public object VideoPublicationValidator {
     /** Validates [publication] and returns the full, ordered list of violations. */
-    fun validate(publication: VideoPublication): VideoPublicationValidation {
+    public fun validate(publication: VideoPublication): VideoPublicationValidation {
         val reasons = mutableListOf<String>()
 
         if (!publication.videoFile.exists()) {

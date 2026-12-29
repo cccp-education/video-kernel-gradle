@@ -21,3 +21,8 @@
 * Settings plugin `education.cccp.build.workspace` `0.0.57` dans les deux sous-builds ; catalogue/BOM `0.0.268` ; ids conventions sans version ; `org.jetbrains.kotlin.jvm` sans version.
 * Local = Build VERTS (compiles ×3 + ktlint + validatePlugins) ; zéro code/test modifié ; surface consommateur **non** modifiée.
 * Rapport `.agents/sessions/220-cnv-21-5-adoption-conventions.adoc`.
+
+== Session 221 — 2026-12-29 — CNV-21-4 convention `quality`
+
+* Convention `education.cccp.build.quality` `0.0.57` dans les deux sous-builds ; explicit API 202 + 93 `public` ; ABI `api/*.api` + lockfiles.
+* Gates Local = Build VERTS ; surface consommateur **non** modifiée. Rapports session 221 + youtube-auth 010.

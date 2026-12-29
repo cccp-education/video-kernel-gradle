@@ -1,30 +1,35 @@
-= PROMPT_REPRISE — video-kernel (Session 220 TERMINÉE → 221)
-:session: 221
+= PROMPT_REPRISE — video-kernel (Session 221 TERMINÉE → 222)
+:session: 222
 :date: 2026-12-29
 :borough: video-kernel
-:session_precedente: 220 — CNV-21-5 adoption conventions 0.0.57 + settings plugin `build.workspace` ✅
-:etat: ✅ S-220 — `video-kernel-plugin` et `youtube-auth-plugin` migrés sur conventions `0.0.57` + catalogue/BOM `0.0.268` ; compiles + ktlint + validatePlugins VERTS (Local = Build) ; aucun code/test modifié ; surface consommateur **non** modifiée.
+:session_precedente: 221 — CNV-21-4 adoption convention `quality` ✅
+:etat: ✅ S-221 — `video-kernel-plugin` et `youtube-auth-plugin` sur `education.cccp.build.quality` (0.0.57) : explicit API strict (202 + 93 diagnostics), ABI (`api/*.api`), lockfiles ; gates Local = Build VERTS ; surface consommateur **non** modifiée.
 :epic_suivant: backlog N1 consommé (hors YouTube, gelé) ; prochains bumps en `0.11.z`.
 
-== Session 220 — CNV-21-5 (2026-12-29)
+== Session 221 — CNV-21-4 (2026-12-29)
 
-* Settings plugin `education.cccp.build.workspace` `0.0.57` dans les deux
-  `settings.gradle.kts` (bootstrap `pluginManagement`, `foojay 1.0.0`,
-  `nmcp.settings 1.5.0`, `nmcpSettings` tolérant, `workspaceConventions` :
-  `catalogVersion = "0.0.268"`, `jitpackCatalogVersion = "0.0.136"`,
-  `jitpackConventionsVersion = "0.0.19"`, `projectName` conservé
-  `video-kernel` / `youtube-auth-plugin`). Canal, dépôts DRM, catalogue `ws`,
-  shim `useModule` et `rootProject.name` supprimés.
-* Plugins `education.cccp.build.*` sans version ; `org.jetbrains.kotlin.jvm`
-  sans version (classpath settings) ; `plugin-publish` conservé versionné.
-* Plateforme `workspace-bom` centrale `0.0.251 → 0.0.268` (branche JitPack
-  `0.0.251` conservée en donnée).
-* Vérifs (Local = Build) : `video-kernel-plugin` `compileKotlin compileTestKotlin
-  ktlintCheck` ✅ ; `youtube-auth-plugin` `compileKotlin compileTestKotlin
-  compileFunctionalTestKotlin ktlintCheck validatePlugins` ✅.
+* `video-kernel-plugin/build.gradle.kts` + `youtube-auth-plugin/build.gradle.kts` :
+  `id("education.cccp.build.quality")` dans `plugins {}` (aucun autre changement).
+* Explicit API strict (`compileKotlin`, `src/main/kotlin`) : `video-kernel-plugin`
+  **202** `public` explicites (46 fichiers) ; `youtube-auth-plugin` **93**
+  `public` explicites (13 fichiers). Zéro changement de comportement.
+* Aucun warning Kotlin avec `allWarningsAsErrors = true` (main, test,
+  functionalTest) : zéro correction de warning nécessaire.
+* ABI : `video-kernel-plugin/api/video-kernel.api` (1 056 l.) et
+  `youtube-auth-plugin/api/youtube-auth-plugin.api` (277 l.) générés
+  (`updateKotlinAbi`).
+* Lockfiles (`dependencies --write-locks`) : `gradle.lockfile` +
+  `settings-gradle.lockfile` dans chaque sous-build (`workspace-catalog:0.0.268`).
+* Vérifs (Local = Build) : `compileKotlin compileTestKotlin ktlintCheck
+  checkKotlinAbi` (VK) ✅ ; `compileKotlin compileTestKotlin
+  compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi` (YT) ✅ ;
+  `verifyChannel` + `verifyNoDeprecatedBuildScripts` ✅ ×2 ; `validatePlugins`
+  absent côté VK (bibliothèque pure).
+* CI manuelle : `test.yml` — run à consigner (voir rapport 221).
 * Aucun test/check/build local, aucune publication, aucun tag, aucun bump.
-* Rapports : `video-kernel-plugin/.agents/sessions/220-cnv-21-5-adoption-conventions.adoc`
-  + `youtube-auth-plugin/.agents/sessions/009-cnv-21-5-adoption-conventions.adoc`.
+* Surface consommateur modifiée ? **non**.
+* Rapports : `video-kernel-plugin/.agents/sessions/221-cnv-21-4-quality-adoption.adoc`
+  + `youtube-auth-plugin/.agents/sessions/010-cnv-21-4-quality-adoption.adoc`.
 
 == Points d'attention
 
@@ -35,9 +40,12 @@
   un tag = un commit.
 * `projectName` de `video-kernel-plugin` reste `video-kernel` (nom d'artefact
   publié `video-kernel`) ; ne pas le changer sans casser la coordonnée.
+* Convention `quality` : `-Xexplicit-api=strict` sur `compileKotlin` (tout
+  nouveau `public` du main exige `public` + type explicite), `allWarningsAsErrors`
+  toutes compilations, ABI gelée (`api/video-kernel.api`), dépendances lockées.
 * Zéro secret ; zéro Python ; English only code/tests/features.
 
-== Mission Session 221
+== Mission Session 222
 
 . Consommer le backlog N1 (hors YouTube, gelé).
 . Prochains changements additifs/consolidation : incrémenter le **patch** (`z`),

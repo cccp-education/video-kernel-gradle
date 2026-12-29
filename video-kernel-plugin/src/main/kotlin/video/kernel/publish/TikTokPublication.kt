@@ -10,7 +10,7 @@ import java.io.File
  * produced by the campaign renderer, and the metadata is the one authored
  * upstream.
  */
-data class TikTokPublication(
+public data class TikTokPublication(
     val videoFile: File,
     val title: String,
     val caption: String = "",
@@ -18,17 +18,17 @@ data class TikTokPublication(
 )
 
 /** Outcome of one TikTok publication attempt (the publisher never throws). */
-sealed interface TikTokPublicationResult {
-    data class Published(
+public sealed interface TikTokPublicationResult {
+    public data class Published(
         val publishId: String,
         val status: String,
     ) : TikTokPublicationResult
 
-    data class Degraded(
+    public data class Degraded(
         val reason: String,
     ) : TikTokPublicationResult
 
-    data class Failed(
+    public data class Failed(
         val reason: String,
     ) : TikTokPublicationResult
 }

@@ -14,7 +14,7 @@ package video.kernel.segment
  * @property name     production name (without extension), must be non-blank.
  * @property segments ordered segments (may be empty when nothing is narrated).
  */
-data class VideoScript(
+public data class VideoScript(
     val name: String,
     val segments: List<VideoSegment>,
 ) {

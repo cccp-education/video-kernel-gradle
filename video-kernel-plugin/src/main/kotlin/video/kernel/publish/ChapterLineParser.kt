@@ -16,11 +16,11 @@ package video.kernel.publish
  * Pure — no I/O. Lines that are blank, comment-only (`#`) or whose timestamp
  * cannot be parsed are ignored (defensive: a typo never breaks the build).
  */
-object ChapterLineParser {
-    fun parse(lines: List<String>): List<VideoChapter> = lines.mapNotNull(::parseLine)
+public object ChapterLineParser {
+    public fun parse(lines: List<String>): List<VideoChapter> = lines.mapNotNull(::parseLine)
 
     /** Parses one line, or `null` when it carries no usable timestamp/title. */
-    fun parseLine(line: String): VideoChapter? {
+    public fun parseLine(line: String): VideoChapter? {
         val trimmed = line.trim()
         if (trimmed.isEmpty() || trimmed.startsWith("#")) return null
 

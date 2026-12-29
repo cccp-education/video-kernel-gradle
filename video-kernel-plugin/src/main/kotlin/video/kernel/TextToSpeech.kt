@@ -21,7 +21,7 @@ import java.io.File
  * The spoken language is a property of the implementation (a Piper voice or an
  * espeak voice is language-bound), never of this neutral contract.
  */
-fun interface TextToSpeech {
+public fun interface TextToSpeech {
     /**
      * Synthesizes [text] into [output].
      *
@@ -29,7 +29,7 @@ fun interface TextToSpeech {
      * @param output the audio file to write (the engine chooses the container).
      * @return `true` when [output] was produced, `false` on degradation.
      */
-    fun synthesize(
+    public fun synthesize(
         text: String,
         output: File,
     ): Boolean

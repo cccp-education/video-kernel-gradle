@@ -20,9 +20,9 @@ import java.io.File
  * The parser is deliberately minimal (top-level `youtube:` map of `key: value`
  * lines) — no YAML library dependency. It **never logs the values**.
  */
-object YouTubeCredentialsLoader {
+public object YouTubeCredentialsLoader {
     /** Loads credentials from [file], or `null` when the file is absent/empty. */
-    fun load(file: File): YouTubeCredentials? {
+    public fun load(file: File): YouTubeCredentials? {
         if (!file.exists() || !file.isFile) return null
         val values = parse(file.readText())
         if (values.isEmpty()) return null
@@ -43,7 +43,7 @@ object YouTubeCredentialsLoader {
      * (`#`) and blank lines are ignored. The `youtube:` section header is optional
      * (keys may appear at top level).
      */
-    fun parse(text: String): Map<String, String> {
+    public fun parse(text: String): Map<String, String> {
         val values = linkedMapOf<String, String>()
         for (raw in text.lineSequence()) {
             val line = raw.substringBefore('#').trim()

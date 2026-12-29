@@ -17,3 +17,10 @@
 Total : 10 unit + 4 BDD + 3 fonctionnels. Local = Build
 (`compileKotlin compileTestKotlin compileFunctionalTestKotlin`) ; les tests
 s'exécutent en CI.
+
+== Session 010 (2026-12-29) — CNV-21-4 convention `quality` (build-only)
+
+Aucun test ajouté/modifié/supprimé. Seule la visibilité `public` explicite du
+`main` (93 déclarations) et la configuration de build (`quality` : explicit API,
+ABI, lockfiles) changent ; l'ABI Kotlin est vérifiée par `checkKotlinAbi`.
+Preuve = CI `test.yml` (job `youtube-auth`).

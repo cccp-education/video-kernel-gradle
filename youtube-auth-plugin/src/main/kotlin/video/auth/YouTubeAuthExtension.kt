@@ -34,35 +34,35 @@ import video.auth.oauth.OAuthRedirectReceiver
  * @property exchanger       token-exchange seam (test-injectable).
  * @property channelTransport authenticated JSON GET seam (test-injectable).
  */
-abstract class YouTubeAuthExtension {
-    abstract val credentialsFile: Property<String>
+public abstract class YouTubeAuthExtension {
+    public abstract val credentialsFile: Property<String>
 
-    abstract val port: Property<Int>
+    public abstract val port: Property<Int>
 
-    abstract val scope: Property<String>
+    public abstract val scope: Property<String>
 
-    abstract val openBrowser: Property<Boolean>
+    public abstract val openBrowser: Property<Boolean>
 
-    abstract val browserExecutable: Property<String>
+    public abstract val browserExecutable: Property<String>
 
-    abstract val browserProfileDir: Property<String>
+    public abstract val browserProfileDir: Property<String>
 
-    abstract val freshBrowserProfile: Property<Boolean>
+    public abstract val freshBrowserProfile: Property<Boolean>
 
-    abstract val timeoutSeconds: Property<Long>
+    public abstract val timeoutSeconds: Property<Long>
 
-    abstract val verifyChannelId: Property<String>
+    public abstract val verifyChannelId: Property<String>
 
-    abstract val verifyStrict: Property<Boolean>
-
-    @get:Internal
-    abstract val receiver: Property<OAuthRedirectReceiver>
+    public abstract val verifyStrict: Property<Boolean>
 
     @get:Internal
-    abstract val exchanger: Property<GoogleTokenExchanger>
+    public abstract val receiver: Property<OAuthRedirectReceiver>
 
     @get:Internal
-    abstract val channelTransport: Property<JsonGetTransport>
+    public abstract val exchanger: Property<GoogleTokenExchanger>
+
+    @get:Internal
+    public abstract val channelTransport: Property<JsonGetTransport>
 
     init {
         credentialsFile.convention("youtube.yaml")

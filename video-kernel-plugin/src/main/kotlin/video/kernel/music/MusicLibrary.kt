@@ -21,7 +21,7 @@ package video.kernel.music
  * @property mood primary aesthetic intent (`calm`, `epic`, `documentary`…).
  * @property energy intensity in `0..100` (selection hint).
  */
-data class MusicTrack(
+public data class MusicTrack(
     val id: String,
     val title: String,
     val artist: String = "",
@@ -48,13 +48,13 @@ data class MusicTrack(
      * `true` when the track may be selected: a declared, allowed licence **and**
      * an audio file reference.
      */
-    fun isUsable(): Boolean = licence != MusicLicence.UNKNOWN && file.isNotBlank()
+    public fun isUsable(): Boolean = licence != MusicLicence.UNKNOWN && file.isNotBlank()
 
     /** `true` when the licence obliges an attribution line. */
-    fun requiresAttribution(): Boolean = licence.requiresAttribution
+    public fun requiresAttribution(): Boolean = licence.requiresAttribution
 
     /** `true` when [mood] matches [candidate] (case-insensitive, blank never matches). */
-    fun hasMood(candidate: String): Boolean = mood.isNotBlank() && mood.equals(candidate.trim(), ignoreCase = true)
+    public fun hasMood(candidate: String): Boolean = mood.isNotBlank() && mood.equals(candidate.trim(), ignoreCase = true)
 }
 
 /**
@@ -64,7 +64,7 @@ data class MusicTrack(
  * @property schemaVersion manifest schema version (`>= 1`).
  * @property tracks all declared tracks, usable or not.
  */
-data class MusicLibrary(
+public data class MusicLibrary(
     val schemaVersion: Int = 1,
     val tracks: List<MusicTrack> = emptyList(),
 ) {
@@ -73,11 +73,11 @@ data class MusicLibrary(
     }
 
     /** The track with [id], or `null`. */
-    fun find(id: String): MusicTrack? = tracks.firstOrNull { it.id == id.trim() }
+    public fun find(id: String): MusicTrack? = tracks.firstOrNull { it.id == id.trim() }
 
     /** Tracks that may actually be selected (declared licence + audio file). */
-    fun usable(): List<MusicTrack> = tracks.filter { it.isUsable() }
+    public fun usable(): List<MusicTrack> = tracks.filter { it.isUsable() }
 
     /** Usable tracks whose mood matches [mood]. */
-    fun byMood(mood: String): List<MusicTrack> = usable().filter { it.hasMood(mood) }
+    public fun byMood(mood: String): List<MusicTrack> = usable().filter { it.hasMood(mood) }
 }
