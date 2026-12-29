@@ -277,3 +277,9 @@ défaut `jitpack`) sur `video-kernel-plugin` et `youtube-auth-plugin` +
 `cccp-ci-base` re-pinée `sha256:03ead378…` (Node 26.13.1) (`e9358dd`,
 `0714bcb`). **✅ TERMINÉ (S-207)** — CI `Test` verte sur les 4 commits. Rapport
 `.agents/sessions/207-gbl-014-5-channel-rollout.adoc`.
+
+== 🟡 CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (planifié 2026-12-29)
+
+* Cadré : `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`.
+* Périmètre : `video-kernel-plugin + youtube-auth-plugin` — settings plugin `education.cccp.build.workspace` 0.0.57, catalogue/BOM `0.0.268`, ids conventions sans version, gardes alignées, clôture session.
+* Priorité : P1 (généralisation CNV-21-4 ; vague 2 après les 10 boroughs CNV-21-2).
