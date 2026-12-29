@@ -11,8 +11,8 @@
 * `video-kernel-plugin/build.gradle.kts` + `youtube-auth-plugin/build.gradle.kts` :
   `id("education.cccp.build.quality")` dans `plugins {}` (aucun autre changement).
 * Explicit API strict (`compileKotlin`, `src/main/kotlin`) : `video-kernel-plugin`
-  **202** `public` explicites (46 fichiers) ; `youtube-auth-plugin` **93**
-  `public` explicites (13 fichiers). Zéro changement de comportement.
+  **202** `public` explicites (47 fichiers) ; `youtube-auth-plugin` **93**
+  `public` explicites (12 fichiers). Zéro changement de comportement.
 * Aucun warning Kotlin avec `allWarningsAsErrors = true` (main, test,
   functionalTest) : zéro correction de warning nécessaire.
 * ABI : `video-kernel-plugin/api/video-kernel.api` (1 056 l.) et

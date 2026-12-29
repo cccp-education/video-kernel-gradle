@@ -17,7 +17,7 @@ sur le build autonome `youtube-auth-plugin/`, selon les pilotes `bureau-gradle`
 
 * `build.gradle.kts` : ajout de `id("education.cccp.build.quality")` dans
   `plugins {}` (aucun autre changement du build).
-* Explicit API strict (`src/main/kotlin`, 13 fichiers) : **93 diagnostics**
+* Explicit API strict (`src/main/kotlin`, 12 fichiers) : **93 diagnostics**
   corrigés — 93 `public` explicites (classes, objets, interfaces, énumérations,
   propriétés, fonctions, `companion object`, `abstract class`). Aucun
   changement de comportement.

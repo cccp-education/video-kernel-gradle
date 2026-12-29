@@ -55,4 +55,4 @@ Settings plugin `education.cccp.build.workspace` `0.0.57` ; catalogue/BOM `0.0.2
 == Session 010 — 2026-12-29
 
 Titre:: CNV-21-4 — adoption convention `quality` (explicit API, ABI, locking)
-Convention `education.cccp.build.quality` `0.0.57` (explicit API strict 93 `public`, 13 fichiers ; `allWarningsAsErrors` ; ABI `api/youtube-auth-plugin.api` ; `gradle.lockfile` + `settings-gradle.lockfile`). Gates Local = Build VERTS (compiles ×3, ktlint, validatePlugins, checkKotlinAbi). Surface consommateur **non** modifiée. Rapport `.agents/sessions/010-cnv-21-4-quality-adoption.adoc`.
+Convention `education.cccp.build.quality` `0.0.57` (explicit API strict 93 `public`, 12 fichiers ; `allWarningsAsErrors` ; ABI `api/youtube-auth-plugin.api` ; `gradle.lockfile` + `settings-gradle.lockfile`). Gates Local = Build VERTS (compiles ×3, ktlint, validatePlugins, checkKotlinAbi). Surface consommateur **non** modifiée. Rapport `.agents/sessions/010-cnv-21-4-quality-adoption.adoc`.

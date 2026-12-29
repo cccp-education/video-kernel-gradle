@@ -9,7 +9,7 @@ _note_ : fichier canonique `.agents/PROMPT_REPRISE.adoc`.
 
 * `build.gradle.kts` : ajout de `id("education.cccp.build.quality")` dans
   `plugins {}` (aucun autre changement).
-* Explicit API strict (`compileKotlin`, `src/main/kotlin`, 13 fichiers) :
+* Explicit API strict (`compileKotlin`, `src/main/kotlin`, 12 fichiers) :
   **93** `public` explicites. Aucun changement de comportement.
 * Aucun warning Kotlin avec `allWarningsAsErrors = true` (main, test,
   functionalTest).

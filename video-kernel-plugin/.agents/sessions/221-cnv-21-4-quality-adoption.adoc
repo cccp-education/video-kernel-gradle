@@ -17,7 +17,7 @@ sur `compileKotlin`, `abiValidation()` et `dependencyLocking.lockAllConfiguratio
 
 * `build.gradle.kts` : ajout de `id("education.cccp.build.quality")` dans
   `plugins {}` (aucun autre changement du build).
-* Explicit API strict (`src/main/kotlin`, 46 fichiers) : **202 diagnostics**
+* Explicit API strict (`src/main/kotlin`, 47 fichiers) : **202 diagnostics**
   corrigés — 202 `public` explicites (classes, objets, interfaces, énumérations,
   propriétés, fonctions, membres d'interface, `companion object`). Aucun
   changement de comportement.
@@ -31,7 +31,7 @@ sur `compileKotlin`, `abiValidation()` et `dependencyLocking.lockAllConfiguratio
 == Changements — `youtube-auth-plugin` (même commit)
 
 * `build.gradle.kts` : ajout de `id("education.cccp.build.quality")`.
-* Explicit API strict (`src/main/kotlin`, 13 fichiers) : **93 diagnostics**
+* Explicit API strict (`src/main/kotlin`, 12 fichiers) : **93 diagnostics**
   corrigés — 93 `public` explicites. Aucun changement de comportement.
 * Aucun warning Kotlin (main / test / functionalTest) avec
   `allWarningsAsErrors = true` : zéro correction de warning nécessaire.
