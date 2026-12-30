@@ -10,10 +10,21 @@ on:
         description: "Why this validation run (visible in the run)"
         required: false
         default: "manual validation"
+      # GBL-021-4 — scoped dispatch: test one sub-build instead of both.
+      scope:
+        description: "all = both sub-builds; video-kernel / youtube-auth = one component only"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - video-kernel
+          - youtube-auth
 
 jobs:
   video-kernel:
     name: video-kernel (library)
+    if: ${{ github.event.inputs.scope != 'youtube-auth' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
@@ -32,6 +43,7 @@ jobs:
 
   youtube-auth:
     name: youtube-auth (plugin)
+    if: ${{ github.event.inputs.scope != 'video-kernel' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
