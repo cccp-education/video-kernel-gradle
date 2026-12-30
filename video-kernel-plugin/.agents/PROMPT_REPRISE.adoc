@@ -1,10 +1,20 @@
-= PROMPT_REPRISE — video-kernel (Session 221 TERMINÉE → 222)
-:session: 222
-:date: 2026-12-29
+= PROMPT_REPRISE — video-kernel (Session 222 TERMINÉE → 223)
+:session: 223
+:date: 2026-12-30
 :borough: video-kernel
-:session_precedente: 221 — CNV-21-4 adoption convention `quality` ✅
-:etat: ✅ S-221 — `video-kernel-plugin` et `youtube-auth-plugin` sur `education.cccp.build.quality` (0.0.57) : explicit API strict (202 + 93 diagnostics), ABI (`api/*.api`), lockfiles ; gates Local = Build VERTS ; surface consommateur **non** modifiée.
+:session_precedente: 222 — GBL-021-4 scoped CI (`all | video-kernel | youtube-auth`) ✅
+:etat: ✅ S-222 — GBL-021-4 : input `scope` (`all | video-kernel | youtube-auth`, défaut `all`) dans `.github/workflows/test.yml` ; commit `78bae1e`, CI `52740073877` verte (`scope = video-kernel`) ; workflow only, aucun code Kotlin, aucun bump/publication/tag, surface consommateur **non** modifiée.
 :epic_suivant: backlog N1 consommé (hors YouTube, gelé) ; prochains bumps en `0.11.z`.
+
+== Session 222 — GBL-021-4 : scope des workflows manuels CI (2026-12-30)
+
+* `.github/workflows/test.yml` : input `scope` (`choice`, requis, défaut `all`,
+  options `all`/`video-kernel`/`youtube-auth`) ; job `video-kernel` sauté si
+  `scope == youtube-auth`, job `youtube-auth` sauté si `scope == video-kernel`.
+* Commit `78bae1e`, CI `52740073877` **success** (`scope = video-kernel`).
+* Workflow only : aucun code Kotlin, aucun test local, aucun bump/publication/tag ;
+  surface consommateur **non** modifiée.
+* Rapport `.agents/sessions/222-gbl-021-4-scoped-ci.adoc`.
 
 == Session 221 — CNV-21-4 (2026-12-29)
 
@@ -45,7 +55,7 @@
   toutes compilations, ABI gelée (`api/video-kernel.api`), dépendances lockées.
 * Zéro secret ; zéro Python ; English only code/tests/features.
 
-== Mission Session 222
+== Mission Session 223
 
 . Consommer le backlog N1 (hors YouTube, gelé).
 . Prochains changements additifs/consolidation : incrémenter le **patch** (`z`),

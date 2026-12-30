@@ -1,0 +1,45 @@
+= Session 222 — GBL-021-4 : scope des workflows manuels CI (`all | video-kernel | youtube-auth`)
+:session: 222
+:date: 2026-12-30
+:borough: video-kernel (N1)
+:type: documentation / gouvernance CI
+
+== Contexte
+
+GBL-021-4 ajoute un input `scope` au workflow manuel (`workflow_dispatch`)
+pour pouvoir tester un seul sous-build au lieu des deux (`video-kernel-plugin`
+et `youtube-auth-plugin`).
+
+== Changement (commit `78bae1e`)
+
+* Fichier touché : `.github/workflows/test.yml` uniquement
+  (`ci: add scope input to manual workflows (GBL-021-4)`).
+* Nouvel input `scope` (`type: choice`, `required: true`, `default: "all"`,
+  options `all`, `video-kernel`, `youtube-auth`).
+* Job `video-kernel` conditionné à `scope != 'youtube-auth'` ; job
+  `youtube-auth` conditionné à `scope != 'video-kernel'`.
+* `all` reste le défaut : les deux jobs s'exécutent comme auparavant, aucune
+  régression.
+
+== Preuve CI
+
+* Run `52740073877` sur `78bae1e` — **success** (`scope = video-kernel`).
+
+== Limites
+
+* Workflow only : aucun changement de code Kotlin, aucune dépendance, aucun
+  bump de version, aucune publication, aucun tag.
+* Aucun test local (Local = Build, Tests = CI).
+* Le workflow reste manuel (`workflow_dispatch`) ; `all` conserve la
+  validation des deux sous-builds.
+
+== Bilan
+
+* Surface consommateur modifiée : **non**.
+* Zéro secret, zéro Python, aucun autre dépôt touché.
+* `BACKLOG.adoc` : aucune section GBL-021/scope existante dans le borough —
+  non modifié (pas de statut inventé) ; pas de `TODO.adoc` dans le borough.
+
+== Rapport
+
+* `.agents/sessions/222-gbl-021-4-scoped-ci.adoc`.

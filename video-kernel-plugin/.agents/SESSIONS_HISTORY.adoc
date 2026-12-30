@@ -149,3 +149,13 @@ verifyChannel, verifyNoDeprecatedBuildScripts). Aucun test local, zéro
 publication, zéro tag, zéro bump ; surface consommateur **non** modifiée.
 Rapports `.agents/sessions/221-cnv-21-4-quality-adoption.adoc` +
 `youtube-auth-plugin/.agents/sessions/010-cnv-21-4-quality-adoption.adoc`.
+
+== Session 222 (2026-12-30) — GBL-021-4 : scope des workflows manuels CI
+
+Input `scope` (`choice`, requis, défaut `all`, options `all`/`video-kernel`/
+`youtube-auth`) ajouté à `.github/workflows/test.yml` ; job `video-kernel`
+conditionné à `scope != 'youtube-auth'`, job `youtube-auth` conditionné à
+`scope != 'video-kernel'`. Commit `78bae1e`, CI `52740073877` **success**
+(`scope = video-kernel`). Workflow only : aucun code Kotlin, aucun test local,
+aucun bump/publication/tag ; surface consommateur **non** modifiée. Rapport
+`.agents/sessions/222-gbl-021-4-scoped-ci.adoc`.
