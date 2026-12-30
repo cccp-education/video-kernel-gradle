@@ -1,5 +1,5 @@
 = BACKLOG — youtube-auth-plugin
-:last_update: 2026-12-29 (S-010 — CNV-21-4 adoption convention `quality`)
+:last_update: 2026-12-30 (S-011 — CNV-25 Central Portal / nmcp centralisé)
 
 == ✅ CNV-21-4 — Adoption convention `quality` (S-010, 2026-12-29)
 
@@ -10,3 +10,15 @@
 * Priorité : P2 (rollout pilote `bureau-gradle` / `asciidoc-kernel`).
 * Statut : ✅ TERMINÉ (S-010) — module seul, `youtube-auth-plugin` ; clôture
   session 010 ; CI manuelle `test.yml` (job `youtube-auth`).
+
+== ✅ CNV-25 — Central Portal / nmcp centralisé (S-011, 2026-12-30)
+
+* `settings.gradle.kts` : retrait plugin `com.gradleup.nmcp.settings`, `globalProps`,
+  `nmcpSettings` ; `education.cccp.build.workspace` `0.0.57 → 0.0.61` ;
+  `workspaceConventions` inchangé (catalogue `0.0.268`).
+* `gradle.lockfile` : `workspace-bom:0.0.278` sur `functionalTest*`/`test*`,
+  `0.0.268` conservé sur `compileClasspath`.
+* Statut : ✅ TERMINÉ (S-011) — gates Local = Build VERTS +
+  `verifyCentralPortalCentralized` ; CI `52799478498` **success** (`scope=all`) ;
+  aucun bump/publication/tag ; surface consommateur **non** modifiée.
+* Rapport `.agents/sessions/011-nmcp-centralized-rollout.adoc`.

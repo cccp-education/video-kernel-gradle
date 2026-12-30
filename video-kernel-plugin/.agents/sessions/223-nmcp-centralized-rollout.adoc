@@ -1,0 +1,32 @@
+= Session 223 — CNV-25 : Central Portal / nmcp centralisé (conventions 0.0.61)
+
+:date: 2026-12-30
+:statut: ✅ TERMINÉE
+
+== Mission
+
+Vague E du rollout CNV-25 (volet `video-kernel-plugin`) : le settings plugin
+`education.cccp.build.workspace` 0.0.61 applique et configure
+`com.gradleup.nmcp.settings` par défaut.
+
+== Changements
+
+* `video-kernel-plugin/settings.gradle.kts` : retrait
+  `id("com.gradleup.nmcp.settings").version("1.5.0")`, du bloc `globalProps` et du
+  bloc `nmcpSettings { centralPortal { ... } }` ; bump
+  `id("education.cccp.build.workspace")` `0.0.57 → 0.0.61` ;
+  `workspaceConventions` (catalogue `0.0.268`, JitPack `0.0.136`/`0.0.19`,
+  `projectName = "video-kernel"`) conservé tel quel.
+* `gradle.lockfile` inchangé (bibliothèque pure, aucune plateforme BOM sur les
+  classpaths de test du sous-build).
+* Volet jumeau `youtube-auth-plugin` livré dans la même session (session 011
+  côté `.agents/` du module) : même retrait, `gradle.lockfile` réaligné
+  (`workspace-bom:0.0.278` sur `functionalTest*`/`test*`).
+
+== Gates locales (Local = Build, aucun test local)
+
+* `grep -n "nmcpSettings\|globalProps\|com.gradleup.nmcp.settings\|ossrhUsername\|ossrhPassword" settings.gradle.kts` → 0 (les deux sous-builds).
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck checkKotlinAbi --no-daemon --console=plain` → BUILD SUCCESSFUL (video-kernel).
+* `./gradlew verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true` → `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed` (×2).
+* CI manuelle `test.yml` run **`52799478498`** (`scope=all`, commit `eda884f`) : **success** (jobs `video-kernel` et `youtube-auth`).
+* Aucun bump, aucune publication, aucun tag. Surface consommateur modifiée ? **non**.

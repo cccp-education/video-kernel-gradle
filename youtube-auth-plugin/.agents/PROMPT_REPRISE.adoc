@@ -1,9 +1,24 @@
-= PROMPT_REPRISE — youtube-auth-plugin (Session 010 TERMINÉE → 011)
-:session: 011
-:date: 2026-12-29
+= PROMPT_REPRISE — youtube-auth-plugin (Session 011 TERMINÉE → 012)
+:session: 012
+:date: 2026-12-30
 :borough: video-kernel — module `youtube-auth-plugin`
-:session_precedente: 010 — CNV-21-4 adoption convention `quality` ✅
+:session_precedente: 011 — CNV-25 Central Portal / nmcp centralisé (conventions 0.0.61) ✅
 _note_ : fichier canonique `.agents/PROMPT_REPRISE.adoc`.
+
+== Session 011 (TERMINÉE) — 2026-12-30
+
+* `settings.gradle.kts` : retrait plugin `com.gradleup.nmcp.settings`, bloc
+  `globalProps`, bloc `nmcpSettings` ; bump `education.cccp.build.workspace`
+  `0.0.57 → 0.0.61` ; `workspaceConventions` inchangé (catalogue `0.0.268`).
+* `gradle.lockfile` : `workspace-bom:0.0.268` conservé sur `compileClasspath`,
+  `workspace-bom:0.0.278` injecté par conventions 0.0.61 sur
+  `functionalTest*`/`test*`.
+* Local = Build : compiles ×3 + `ktlintCheck` + `validatePlugins` +
+  `checkKotlinAbi` + `verifyCentralPortalCentralized` VERTS.
+* CI manuelle `test.yml` run **`52799478498`** (`scope=all`, commit `eda884f`) :
+  **success** (`video-kernel` + `youtube-auth`).
+* Aucun bump/publication/tag ; surface consommateur : **non**.
+* Rapport : `.agents/sessions/011-nmcp-centralized-rollout.adoc`.
 
 == Session 010 (TERMINÉE) — 2026-12-29
 

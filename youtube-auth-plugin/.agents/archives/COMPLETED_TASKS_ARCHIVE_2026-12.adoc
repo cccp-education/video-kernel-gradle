@@ -17,3 +17,8 @@
 
 * Convention `education.cccp.build.quality` `0.0.57` ; explicit API 93 `public` ; ABI `api/youtube-auth-plugin.api` + lockfiles.
 * Gates Local = Build VERTS ; surface consommateur **non** modifiée. Rapport `.agents/sessions/010-cnv-21-4-quality-adoption.adoc`.
+
+== Session 011 — 2026-12-30 — CNV-25 Central Portal / nmcp centralisé (conventions 0.0.61)
+
+* Retrait plugin nmcp/`globalProps`/`nmcpSettings` ; `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `gradle.lockfile` réaligné (`workspace-bom:0.0.278` sur `functionalTest*`/`test*`).
+* Gates Local = Build VERTS + `verifyCentralPortalCentralized` ; CI `52799478498` **success** (`scope=all`) ; aucun bump/publication/tag ; surface consommateur **non** modifiée. Rapport `.agents/sessions/011-nmcp-centralized-rollout.adoc`.
