@@ -1,3 +1,5 @@
+import build.workspace.WorkspaceCatalogCoordinates
+
 plugins {
     // CNV-27 — ergonomic borough facade for contract libraries: library,
     // quality, lint and kover composed from the conventions source tree.
@@ -33,7 +35,18 @@ version = providers.gradleProperty("version").getOrElse("0.11.2")
 // for JVM 24 while the rest of the workspace targets 25.
 kotlin.jvmToolchain(25)
 
+// PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
+val workspaceBomPlatform: String =
+    WorkspaceCatalogCoordinates.workspaceBomNotation(
+        providers.gradleProperty("channel").getOrElse("central"),
+        ws.versions.workspace.bom
+            .get(),
+    )
+
 dependencies {
+    compileOnly(platform(workspaceBomPlatform))
+    testImplementation(platform(workspaceBomPlatform))
+
     // Neutral ports/model expose the pure N0 i18n contract (SupportedLanguage).
     api(ws.i18n.contracts)
     implementation(kotlin("stdlib-jdk8"))

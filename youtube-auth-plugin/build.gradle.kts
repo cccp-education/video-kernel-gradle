@@ -1,4 +1,6 @@
 
+import build.workspace.WorkspaceCatalogCoordinates
+
 plugins {
     alias(libs.plugins.plugin.publish)
     // CNV-27 — ergonomic borough facade: gradle-plugin, publishing, quality,
@@ -32,20 +34,21 @@ version = providers.gradleProperty("version").orElse(ws.versions.youtube.auth.pl
 // GBL-014 — the Central BOM is a real platform; the JitPack BOM POM loses
 // `dependencyManagement` (not a valid platform) so the platform coordinate is
 // channel-projected (same pattern as bakery-gradle, S-272).
-val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
+// PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
+val workspaceBomPlatform: String =
+    WorkspaceCatalogCoordinates.workspaceBomNotation(
+        providers.gradleProperty("channel").getOrElse("central"),
+        ws.versions.workspace.bom
+            .get(),
+    )
 
 dependencies {
     // Cross-borough versions (kotlin/cucumber/junit) ride the workspace BOM.
     // GBL-014 — channel-projected platform (Central = real platform, JitPack = POM-only).
     // Issue #5 — build-time only: publishing the platform pushed its
     // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
-    if (centralChannel) {
-        compileOnly(platform("education.cccp:workspace-bom:0.0.268"))
-        testImplementation(platform("education.cccp:workspace-bom:0.0.268"))
-    } else {
-        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.251"))
-        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.251"))
-    }
+    compileOnly(platform(workspaceBomPlatform))
+    testImplementation(platform(workspaceBomPlatform))
     // Issue #5 — the stdlib is provided by the Gradle runtime; never publish it.
     compileOnly(kotlin("stdlib-jdk8"))
 

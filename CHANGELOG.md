@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   for `youtube-auth-plugin`, composing `library`/`gradle-plugin`, `publishing`,
   `quality`, `lint`, `kover` and `hygiene` from a single plugin id while
   keeping `publishing`, `hygiene` and `functional-test` explicit where required.
+- Aligned the workspace catalogue pin on `0.0.279` in both sub-builds,
+  refreshed the dependency locks, and replaced the hardcoded BOM platform
+  literals in `youtube-auth-plugin` with the channel-aware
+  `WorkspaceCatalogCoordinates.workspaceBomNotation` helper.
+- Durably activated `verifyWorkspaceBomPin` and
+  `verifyCentralPortalCentralized` in both sub-build `gradle.properties`.
 
 ### Added
 
