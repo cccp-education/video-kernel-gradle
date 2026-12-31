@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Durable activation of `verifyNoGuardDuplication` guard.
 - Adoption of the CNV-27 convention facades: `education.cccp.build.borough.library`
   for `video-kernel-plugin` (N1 library) and `education.cccp.build.borough.plugin`
   for `youtube-auth-plugin`, composing `library`/`gradle-plugin`, `publishing`,
