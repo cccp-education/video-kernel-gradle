@@ -31,3 +31,8 @@
 
 * Retrait plugin nmcp/`globalProps`/`nmcpSettings` dans les deux sous-builds ; `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `youtube-auth-plugin/gradle.lockfile` réaligné (`workspace-bom:0.0.278` sur `functionalTest*`/`test*`).
 * Gates Local = Build VERTS + `verifyCentralPortalCentralized` ; CI `52799478498` **success** (`scope=all`) ; aucun bump/publication/tag ; surface consommateur **non** modifiée. Rapport `.agents/sessions/223-nmcp-centralized-rollout.adoc` (+ YT session 011).
+
+== Session 224 — 2026-12-31 — Rollout catalogue workspace 0.0.281 + settings plugin 0.0.62
+
+* Catalogue `0.0.281`, settings plugin `education.cccp.build.workspace` `0.0.62` dans les deux sous-builds ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`) ; `CHANGELOG.md` mis à jour.
+* Gardes `verifyWorkspaceBomPin` (`WORKSPACE BOM PIN OK: expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; compiles VERTS ; CI verte ; aucun bump/publication/tag. Rapports `.agents/sessions/224-rollout-bom-0.0.281.adoc` + `youtube-auth-plugin/.agents/sessions/012-rollout-bom-0.0.281.adoc`.

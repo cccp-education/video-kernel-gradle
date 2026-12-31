@@ -1,10 +1,16 @@
-= PROMPT_REPRISE — video-kernel (Session 223 TERMINÉE → 224)
-:session: 224
-:date: 2026-12-30
+= PROMPT_REPRISE — video-kernel (Session 224 TERMINÉE → 225)
+:session: 225
+:date: 2026-12-31
 :borough: video-kernel
-:session_precedente: 223 — CNV-25 Central Portal / nmcp centralisé (conventions 0.0.61) ✅
-:etat: ✅ S-223 — CNV-25 : settings plugin `education.cccp.build.workspace` `0.0.61` (nmcp centralisé) dans les deux sous-builds ; gates Local = Build VERTS + `verifyCentralPortalCentralized` ; CI `52799478498` verte (`scope=all`) ; aucun bump/publication/tag, surface consommateur **non** modifiée.
+:session_precedente: 224 — rollout catalogue 0.0.281 + settings plugin 0.0.62 ✅
+:etat: ✅ S-224 — rollout catalogue workspace `0.0.281` + settings plugin `education.cccp.build.workspace` `0.0.62` dans les deux sous-builds ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`) ; gardes et compiles VERTS ; CI verte ; aucun bump/publication/tag.
 :epic_suivant: backlog N1 consommé (hors YouTube, gelé) ; prochains bumps en `0.11.z`.
+
+== Session 224 — rollout catalogue 0.0.281 + settings plugin 0.0.62 (2026-12-31)
+
+* `video-kernel-plugin/settings.gradle.kts` + `youtube-auth-plugin/settings.gradle.kts` : catalogue workspace `0.0.281`, settings plugin `education.cccp.build.workspace` `0.0.62` ; locks rafraîchis dans les deux sous-builds (`workspace-bom` `0.279 → 0.281`).
+* Gardes vertes : `verifyWorkspaceBomPin` (`WORKSPACE BOM PIN OK: expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` ; `compileKotlin compileTestKotlin` VERTS ; `CHANGELOG.md` mis à jour.
+* CI verte (`video-kernel` + `youtube-auth`). Aucun bump/publication/tag, aucun test local. Rapports `.agents/sessions/224-rollout-bom-0.0.281.adoc` + `youtube-auth-plugin/.agents/sessions/012-rollout-bom-0.0.281.adoc`.
 
 == Session 223 — CNV-25 : Central Portal / nmcp centralisé (2026-12-30)
 

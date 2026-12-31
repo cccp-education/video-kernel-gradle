@@ -171,3 +171,13 @@ VERTS (compiles ×3 + ktlint + validatePlugins + checkKotlinAbi +
 commit `eda884f`). Aucun bump/publication/tag ; surface consommateur **non**
 modifiée. Rapports `.agents/sessions/223-nmcp-centralized-rollout.adoc` +
 `youtube-auth-plugin/.agents/sessions/011-nmcp-centralized-rollout.adoc`.
+
+== Session 224 (2026-12-31) — Rollout catalogue workspace 0.0.281 + settings plugin 0.0.62
+
+Catalogue `0.0.281` + settings plugin `education.cccp.build.workspace` `0.0.62`
+dans les deux sous-builds ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`) ;
+`verifyWorkspaceBomPin` (`WORKSPACE BOM PIN OK: expected '0.0.281'`),
+`verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; compiles
+VERTS ; CI verte (`video-kernel` + `youtube-auth`) ; aucun bump/publication/tag.
+Rapports `.agents/sessions/224-rollout-bom-0.0.281.adoc` +
+`youtube-auth-plugin/.agents/sessions/012-rollout-bom-0.0.281.adoc`.
