@@ -1,14 +1,26 @@
 
 plugins {
-    `java-library`
-    id("org.jetbrains.kotlin.jvm")
     alias(libs.plugins.plugin.publish)
-    id("education.cccp.build.gradle-plugin")
-    id("education.cccp.build.publishing")
-    id("education.cccp.build.lint")
+    // CNV-27 — ergonomic borough facade: gradle-plugin, publishing, quality,
+    // lint, kover and hygiene composed from the conventions source tree.
+    id("education.cccp.build.borough.plugin")
     id("education.cccp.build.functional-test")
-    // CNV-21-4 — frozen quality convention (explicit API, ABI, locking).
-    id("education.cccp.build.quality")
+}
+
+// CNV-HYG-3 — `youtube-auth-plugin/` is the Gradle build directory while the
+// git repository root holds `.github/` and `CHANGELOG.md`.
+hygieneConventions {
+    actionsPinned {
+        enabled = true
+        rootDir = rootProject.projectDir.parentFile
+    }
+    changelog {
+        enabled = true
+        file = "../CHANGELOG.md"
+    }
+    evals {
+        enabled = true
+    }
 }
 
 group = "education.cccp"
