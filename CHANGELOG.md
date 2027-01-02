@@ -11,8 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Re-pinned workspace catalogue to 0.0.281 and conventions workspace plugin to 0.0.62; locks refreshed.
 - Durable activation of `verifyNoGuardDuplication` guard.
-- Adoption of the CNV-27 convention facades: `education.cccp.build.borough.library`
-  for `video-kernel-plugin` (N1 library) and `education.cccp.build.borough.plugin`
+- Adoption of the CNV-27 convention facades: `education.cccp.build.components.library`
+  for `video-kernel-plugin` (N1 library) and `education.cccp.build.components.plugin`
   for `youtube-auth-plugin`, composing `library`/`gradle-plugin`, `publishing`,
   `quality`, `lint`, `kover` and `hygiene` from a single plugin id while
   keeping `publishing`, `hygiene` and `functional-test` explicit where required.

@@ -1,70 +1,18 @@
-= PROMPT_REPRISE — youtube-auth-plugin (Session 012 TERMINÉE → 013)
+= PROMPT_REPRISE — youtube-auth-plugin — Session 013 (close) → 14
 :session: 013
-:date: 2026-12-31
-:borough: video-kernel — module `youtube-auth-plugin`
-:session_precedente: 012 — rollout catalogue 0.0.281 + settings plugin 0.0.62 ✅
-:etat: ✅ S-012 — rollout catalogue workspace `0.0.281` + settings plugin `education.cccp.build.workspace` `0.0.62` ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`) ; gardes et compiles VERTS ; CI verte ; aucun bump/publication/tag.
-_note_ : fichier canonique `.agents/PROMPT_REPRISE.adoc`.
+:date: 2027-01-02
+:etat: ✅ S-013 — Renommage façade conventions `borough` → `components` : `education.cccp.build.components.plugin` / `.components.library` dans `build.gradle.kts` ; `CHANGELOG.md` aligné ; aucun bump/publication/tag ; surface artefact **non**
+:epic_actif: aucun
+:epic_suivant: instruction pilote
 
-== Session 012 — rollout catalogue 0.0.281 + settings plugin 0.0.62 (2026-12-31)
+== Session 013 — Renommage façade components (2027-01-02)
 
-* `settings.gradle.kts` : catalogue workspace `0.0.281`, settings plugin `education.cccp.build.workspace` `0.0.62` ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`).
-* Gardes vertes : `verifyWorkspaceBomPin` (`WORKSPACE BOM PIN OK: expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` ; `compileKotlin compileTestKotlin` VERTS ; `CHANGELOG.md` mis à jour.
-* CI verte (`video-kernel` + `youtube-auth`). Aucun bump/publication/tag, aucun test local. Rapport `.agents/sessions/012-rollout-bom-0.0.281.adoc`.
+* `build.gradle.kts` : `education.cccp.build.components.plugin` / `.components.library` (ex-`borough.*`), commentaires alignés.
+* `CHANGELOG.md` : référence plugin id alignée.
+* Aucun code métier ni test modifié ; aucun test local ; aucun bump/publication/tag ; surface artefact **non**.
+* Rapport `.agents/sessions/013-components-facade-rename.adoc`.
 
-== Session 011 (TERMINÉE) — 2026-12-30
+== Rappels
 
-* `settings.gradle.kts` : retrait plugin `com.gradleup.nmcp.settings`, bloc
-  `globalProps`, bloc `nmcpSettings` ; bump `education.cccp.build.workspace`
-  `0.0.57 → 0.0.61` ; `workspaceConventions` inchangé (catalogue `0.0.268`).
-* `gradle.lockfile` : `workspace-bom:0.0.268` conservé sur `compileClasspath`,
-  `workspace-bom:0.0.278` injecté par conventions 0.0.61 sur
-  `functionalTest*`/`test*`.
-* Local = Build : compiles ×3 + `ktlintCheck` + `validatePlugins` +
-  `checkKotlinAbi` + `verifyCentralPortalCentralized` VERTS.
-* CI manuelle `test.yml` run **`52799478498`** (`scope=all`, commit `eda884f`) :
-  **success** (`video-kernel` + `youtube-auth`).
-* Aucun bump/publication/tag ; surface consommateur : **non**.
-* Rapport : `.agents/sessions/011-nmcp-centralized-rollout.adoc`.
-
-== Session 010 (TERMINÉE) — 2026-12-29
-
-* `build.gradle.kts` : ajout de `id("education.cccp.build.quality")` dans
-  `plugins {}` (aucun autre changement).
-* Explicit API strict (`compileKotlin`, `src/main/kotlin`, 12 fichiers) :
-  **93** `public` explicites. Aucun changement de comportement.
-* Aucun warning Kotlin avec `allWarningsAsErrors = true` (main, test,
-  functionalTest).
-* ABI : `api/youtube-auth-plugin.api` (277 lignes, `updateKotlinAbi`).
-* Lockfiles (`dependencies --write-locks`) : `gradle.lockfile` +
-  `settings-gradle.lockfile` (`workspace-catalog:0.0.268`) dans le sous-build.
-* Local = Build : `compileKotlin compileTestKotlin compileFunctionalTestKotlin
-  ktlintCheck validatePlugins checkKotlinAbi` ✅ ; `verifyChannel` +
-  `verifyNoDeprecatedBuildScripts` ✅. `PublishedKotlinStdBoundaryTest` inchangé.
-* Aucun test/check/build local, zéro publication, zéro tag, zéro bump.
-* Surface consommateur modifiée ? **non**.
-* CI manuelle `test.yml` run **`52470002153`** (commit `fc7fe4a`) — **success** (jobs `video-kernel` + `youtube-auth`).
-* Rapport : `.agents/sessions/010-cnv-21-4-quality-adoption.adoc`.
-
-== État
-
-* Source **0.0.6** (publiée Central + Portal, tag `v0.0.6`, train `0.0.250`).
-* Déploiement YouTube réel **bloqué** : verrou Google + `refreshToken` vide dans
-  les `youtube.yaml` des consommateurs.
-
-== Mission Session 011 — au choix pilote
-
-. Reprise du consentement quand le lien Google arrive (voir rapport 005).
-. Consommer le backlog du module ; prochains bumps en `0.0.z`.
-
-== Points d'attention
-
-* **Local = Build, Tests = CI**. **Règle PUBLISH** : accord permanent.
-* Secrets : `youtube.yaml` gitignoré, jamais lu ni journalisé.
-* Client OAuth : **Desktop app** recommandé (loopback sans déclaration).
-* `PublishedKotlinStdBoundaryTest` lit `build.gradle.kts` : garder le BOM en
-  `compileOnly(platform(...))` et la stdlib en `compileOnly(kotlin("stdlib-jdk8"))`.
-* Convention `quality` : explicit API strict sur `compileKotlin` (nouveau
-  `public` du main = `public` + type explicite), `allWarningsAsErrors` toutes
-  compilations (main/test/functionalTest), ABI gelée
-  (`api/youtube-auth-plugin.api`), dépendances lockées.
+- Local = Build, Tests = CI ; zéro secret.
+- GBL-022 D22.7 : aucune publication/bump/tag sans instruction pilote.

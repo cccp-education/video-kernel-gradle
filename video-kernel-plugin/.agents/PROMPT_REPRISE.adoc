@@ -1,84 +1,18 @@
-= PROMPT_REPRISE — video-kernel (Session 224 TERMINÉE → 225)
+= PROMPT_REPRISE — video-kernel-plugin — Session 225 (close) → 226
 :session: 225
-:date: 2026-12-31
-:borough: video-kernel
-:session_precedente: 224 — rollout catalogue 0.0.281 + settings plugin 0.0.62 ✅
-:etat: ✅ S-224 — rollout catalogue workspace `0.0.281` + settings plugin `education.cccp.build.workspace` `0.0.62` dans les deux sous-builds ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`) ; gardes et compiles VERTS ; CI verte ; aucun bump/publication/tag.
-:epic_suivant: backlog N1 consommé (hors YouTube, gelé) ; prochains bumps en `0.11.z`.
+:date: 2027-01-02
+:etat: ✅ S-225 — Renommage façade conventions `borough` → `components` : `education.cccp.build.components.plugin` / `.components.library` dans `build.gradle.kts` ; `CHANGELOG.md` aligné ; aucun bump/publication/tag ; surface artefact **non**
+:epic_actif: aucun
+:epic_suivant: instruction pilote
 
-== Session 224 — rollout catalogue 0.0.281 + settings plugin 0.0.62 (2026-12-31)
+== Session 225 — Renommage façade components (2027-01-02)
 
-* `video-kernel-plugin/settings.gradle.kts` + `youtube-auth-plugin/settings.gradle.kts` : catalogue workspace `0.0.281`, settings plugin `education.cccp.build.workspace` `0.0.62` ; locks rafraîchis dans les deux sous-builds (`workspace-bom` `0.279 → 0.281`).
-* Gardes vertes : `verifyWorkspaceBomPin` (`WORKSPACE BOM PIN OK: expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` ; `compileKotlin compileTestKotlin` VERTS ; `CHANGELOG.md` mis à jour.
-* CI verte (`video-kernel` + `youtube-auth`). Aucun bump/publication/tag, aucun test local. Rapports `.agents/sessions/224-rollout-bom-0.0.281.adoc` + `youtube-auth-plugin/.agents/sessions/012-rollout-bom-0.0.281.adoc`.
+* `build.gradle.kts` : `education.cccp.build.components.plugin` / `.components.library` (ex-`borough.*`), commentaires alignés.
+* `CHANGELOG.md` : référence plugin id alignée.
+* Aucun code métier ni test modifié ; aucun test local ; aucun bump/publication/tag ; surface artefact **non**.
+* Rapport `.agents/sessions/225-components-facade-rename.adoc`.
 
-== Session 223 — CNV-25 : Central Portal / nmcp centralisé (2026-12-30)
+== Rappels
 
-* `video-kernel-plugin/settings.gradle.kts` + `youtube-auth-plugin/settings.gradle.kts` :
-  retrait `com.gradleup.nmcp.settings`, `globalProps`, `nmcpSettings` ; bump
-  `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions`
-  inchangé (catalogue `0.0.268`).
-* `youtube-auth-plugin/gradle.lockfile` : `workspace-bom:0.0.278` sur
-  `functionalTest*`/`test*` (`0.0.268` conservé sur `compileClasspath`) ;
-  `video-kernel-plugin/gradle.lockfile` inchangé.
-* Gates Local = Build : compiles ×3 + `ktlintCheck` + `validatePlugins` +
-  `checkKotlinAbi` + `verifyCentralPortalCentralized` VERTS (×2).
-* CI manuelle `test.yml` run **`52799478498`** (`scope=all`, commit `eda884f`) : **success**.
-* Aucun bump/publication/tag ; surface consommateur : **non**.
-* Rapports : `.agents/sessions/223-nmcp-centralized-rollout.adoc` +
-  `youtube-auth-plugin/.agents/sessions/011-nmcp-centralized-rollout.adoc`.
-
-== Session 222 — GBL-021-4 : scope des workflows manuels CI (2026-12-30)
-
-* `.github/workflows/test.yml` : input `scope` (`choice`, requis, défaut `all`,
-  options `all`/`video-kernel`/`youtube-auth`) ; job `video-kernel` sauté si
-  `scope == youtube-auth`, job `youtube-auth` sauté si `scope == video-kernel`.
-* Commit `78bae1e`, CI `52740073877` **success** (`scope = video-kernel`).
-* Workflow only : aucun code Kotlin, aucun test local, aucun bump/publication/tag ;
-  surface consommateur **non** modifiée.
-* Rapport `.agents/sessions/222-gbl-021-4-scoped-ci.adoc`.
-
-== Session 221 — CNV-21-4 (2026-12-29)
-
-* `video-kernel-plugin/build.gradle.kts` + `youtube-auth-plugin/build.gradle.kts` :
-  `id("education.cccp.build.quality")` dans `plugins {}` (aucun autre changement).
-* Explicit API strict (`compileKotlin`, `src/main/kotlin`) : `video-kernel-plugin`
-  **202** `public` explicites (47 fichiers) ; `youtube-auth-plugin` **93**
-  `public` explicites (12 fichiers). Zéro changement de comportement.
-* Aucun warning Kotlin avec `allWarningsAsErrors = true` (main, test,
-  functionalTest) : zéro correction de warning nécessaire.
-* ABI : `video-kernel-plugin/api/video-kernel.api` (1 056 l.) et
-  `youtube-auth-plugin/api/youtube-auth-plugin.api` (277 l.) générés
-  (`updateKotlinAbi`).
-* Lockfiles (`dependencies --write-locks`) : `gradle.lockfile` +
-  `settings-gradle.lockfile` dans chaque sous-build (`workspace-catalog:0.0.268`).
-* Vérifs (Local = Build) : `compileKotlin compileTestKotlin ktlintCheck
-  checkKotlinAbi` (VK) ✅ ; `compileKotlin compileTestKotlin
-  compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi` (YT) ✅ ;
-  `verifyChannel` + `verifyNoDeprecatedBuildScripts` ✅ ×2 ; `validatePlugins`
-  absent côté VK (bibliothèque pure).
-* CI manuelle : `test.yml` run **`52470002153`** (commit `fc7fe4a`) — **success** (2 jobs).
-* Aucun test/check/build local, aucune publication, aucun tag, aucun bump.
-* Surface consommateur modifiée ? **non**.
-* Rapports : `video-kernel-plugin/.agents/sessions/221-cnv-21-4-quality-adoption.adoc`
-  + `youtube-auth-plugin/.agents/sessions/010-cnv-21-4-quality-adoption.adoc`.
-
-== Points d'attention
-
-* **Local = Build, Tests = CI** ; **Règle 2** accord permanent.
-* Frontière : `video.kernel` n'importe que `java/kotlin/contracts/video.kernel` ;
-  pas de `processbuilder`, pas de vocabulaire `slide/deck/asciidoc/reveal`.
-* Canal = propriété du build (`-Pchannel`), défaut `central` ; version = tag ;
-  un tag = un commit.
-* `projectName` de `video-kernel-plugin` reste `video-kernel` (nom d'artefact
-  publié `video-kernel`) ; ne pas le changer sans casser la coordonnée.
-* Convention `quality` : `-Xexplicit-api=strict` sur `compileKotlin` (tout
-  nouveau `public` du main exige `public` + type explicite), `allWarningsAsErrors`
-  toutes compilations, ABI gelée (`api/video-kernel.api`), dépendances lockées.
-* Zéro secret ; zéro Python ; English only code/tests/features.
-
-== Mission Session 223
-
-. Consommer le backlog N1 (hors YouTube, gelé).
-. Prochains changements additifs/consolidation : incrémenter le **patch** (`z`),
-  jamais le mineur (`y`) (`AGENT.adoc`).
+- Local = Build, Tests = CI ; zéro secret.
+- GBL-022 D22.7 : aucune publication/bump/tag sans instruction pilote.
