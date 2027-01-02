@@ -182,4 +182,4 @@ VERTS ; CI verte (`video-kernel` + `youtube-auth`) ; aucun bump/publication/tag.
 Rapports `.agents/sessions/224-rollout-bom-0.0.281.adoc` +
 `youtube-auth-plugin/.agents/sessions/012-rollout-bom-0.0.281.adoc`.
 
-[2027-01-02] Session 225 — **Renommage façade conventions `borough` → `components`* : `build.gradle.kts` plugin id `education.cccp.build.components.plugin`/`.components.library`, `CHANGELOG.md` aligné ; aucun code/test modifié ; aucun bump/publication/tag ; surface artefact non modifiée. Rapport `.agents/sessions/225-components-facade-rename.adoc`.
+[2027-01-02] Session 225 — **Renommage façade conventions `borough` → `components`** : `build.gradle.kts` plugin id `education.cccp.build.components.plugin`/`.components.library`, `CHANGELOG.md` aligné ; aucun code/test modifié ; aucun bump/publication/tag ; surface artefact non modifiée. Rapport `.agents/sessions/225-components-facade-rename.adoc`.
